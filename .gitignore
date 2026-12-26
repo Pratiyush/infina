@@ -1,0 +1,9 @@
+build/
+.gradle/
+local.properties
+*.apk
+.DS_Store
+app/src/main/jniLibs/
+app/src/main/assets/rootfs.tar.gz
+.claude/
+app/src/main/assets/debian.tgz

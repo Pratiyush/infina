@@ -1,0 +1,35 @@
+#!/bin/bash
+# The infinna command: everything the app's menus do, usable from scripts and by agents.
+ROOT=/opt/infinna
+. "$ROOT/lib/common.sh"
+
+usage() { cat <<'U'
+Infinna: control this phone's Linux environment
+
+  infinna status                  Storage, processes and open terminals
+  infinna doctor [--fix]          Check Linux for problems, optionally repair them
+  infinna tools                   List tools with status and size
+  infinna install [--yes] TOOL..  Install a tool, or update it if installed
+  infinna remove TOOL..           Remove a tool
+  infinna tab new [COMMAND..]     Open a terminal, optionally running a command
+  infinna tab list|switch N|close N
+  infinna font SIZE|+|-|reset     Change text size (8 to 32)
+  infinna copy                    Copy standard input to the phone's clipboard
+  infinna show tools|system       Open a screen in the app
+
+Resetting Linux needs a tap in the app: infinna show system
+U
+}
+
+cmd="${1:-help}"; [ $# -gt 0 ] && shift
+case "$cmd" in
+  help|-h|--help) usage ;;
+  status|tab|font|show) app "$cmd" "$@" ;;
+  copy) head -c 1000000 | app_stdin copy ;;
+  tools) . "$ROOT/lib/tools.sh"; tools_list "$@" ;;
+  install) . "$ROOT/lib/tools.sh"; tools_install "$@" ;;
+  remove) . "$ROOT/lib/tools.sh"; tools_remove "$@" ;;
+  doctor) . "$ROOT/lib/doctor.sh"; doctor "$@" ;;
+  reset) echo "Resetting Linux deletes every installed tool, so it needs a tap in the app."; app show system ;;
+  *) echo "infinna: unknown command '$cmd'. Run 'infinna help'." >&2; exit 2 ;;
+esac

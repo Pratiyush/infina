@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Infinna</string>
+    <string name="installing">Setting up Debian…</string>
+    <string name="install_failed">Setup did not finish</string>
+    <string name="retry">Try again</string>
+    <string name="no_sessions">No open terminals</string>
+    <string name="new_terminal">New terminal</string>
+    <string name="close_terminal">Close terminal %1$d</string>
+    <string name="terminal_tab">Terminal %1$d</string>
+    <string name="paste">Paste</string>
+    <string name="channel_sessions">Open terminals</string>
+    <string name="tools_and_system">Tools and system</string>
+    <string name="tools">Tools</string>
+    <string name="system">System</string>
+    <string name="back">Back to terminal</string>
+    <string name="loading">Checking…</string>
+    <string name="linux_not_answering">Linux is not answering. Try Repair, then Reset.</string>
+    <string name="install">Install</string>
+    <string name="update">Update</string>
+    <string name="remove">Remove</string>
+    <string name="cancel">Cancel</string>
+    <string name="size_mb">%1$d MB</string>
+    <string name="install_title">Install %1$s?</string>
+    <string name="install_detail">About %1$d MB, from %2$s. The phone has %3$d MB free. Anything it needs is installed too.</string>
+    <string name="remove_title">Remove %1$s?</string>
+    <string name="remove_detail">Your projects, settings and logins stay in your home folder.</string>
+    <string name="status_debian">Debian</string>
+    <string name="status_storage">Storage used</string>
+    <string name="status_free">Free on phone</string>
+    <string name="status_processes">Processes</string>
+    <string name="status_cpu">Processor</string>
+    <string name="of_limit">%1$d of %2$d</string>
+    <string name="health_check">Health check</string>
+    <string name="repair">Repair</string>
+    <string name="reset">Reset Linux</string>
+    <string name="reset_title">Reset Linux?</string>
+    <string name="reset_detail">This closes every terminal and deletes Debian with all installed tools, including Claude Code and Codex. It cannot be undone.
+
+Your home folder (/root) is kept: projects, SSH keys, settings and agent logins.</string>
+    <string name="reset_confirm">Delete Linux, keep my files</string>
+    <string name="still_running">Some programs did not stop, so nothing was deleted. Close Infinna fully and try again.</string>
+    <string name="boundary">Linux here can reach your home folder and the internet. It cannot read your photos, other apps or phone settings. Programs inside are not separated from each other, so an agent can read everything in your home folder, including SSH keys.</string>
+    <plurals name="sessions_running">
+        <item quantity="one">%1$d terminal open</item>
+        <item quantity="other">%1$d terminals open</item>
+    </plurals>
+    <style name="Theme.Infinna" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/background</item>
+    </style>
+    <color name="background">#1A1B26</color>
+</resources>
