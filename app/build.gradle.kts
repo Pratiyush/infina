@@ -7,12 +7,11 @@ android {
     namespace = "dev.infina"
     compileSdk = 36
     defaultConfig {
-        // Throwaway ID. The real one is permanent once on Play, so the owner picks it first.
-        applicationId = "dev.infinna.spike"
+        applicationId = "dev.infina.app"
         minSdk = 30
         targetSdk = 36
-        versionCode = 10
-        versionName = "0.7.2"
+        versionCode = 11
+        versionName = "0.8.0"
         ndk { abiFilters += "arm64-v8a" }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -25,6 +24,9 @@ android {
             matchingFallbacks += "debug"
         }
         release {
+            // Beta releases use the build machine's debug key. The final release gets its own key, so
+            // Android will ask beta users to reinstall once.
+            signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

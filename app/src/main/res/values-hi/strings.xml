@@ -175,6 +175,8 @@
     <string name="did_open">%1$s खोल रहा हूँ</string>
     <string name="did_search">%1$s खोज रहा हूँ</string>
     <string name="did_dial">%1$s डायलर में है। कॉल के लिए दबाएँ।</string>
+    <string name="did_contact">%1$s को यहाँ चुनें। Infina आपके संपर्क नहीं पढ़ सकता।</string>
+    <string name="did_clock">यहाँ घड़ी में लगाएँ।</string>
     <string name="did_event">कैलेंडर में बाकी भर दें।</string>
     <string name="did_share">चुनें कि कहाँ भेजना है।</string>
     <string name="do_phone">अभी करें: “%1$s”</string>

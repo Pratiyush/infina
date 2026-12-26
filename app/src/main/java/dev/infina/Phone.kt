@@ -26,9 +26,13 @@ sealed interface PhoneAction {
     class Event(val title: String) : PhoneAction
     class Share(val text: String) : PhoneAction
     class Page(val name: String) : PhoneAction
+    /** Infina may not read contacts, so the user picks the person. */
+    class Contact(val name: String) : PhoneAction
+    object Clock : PhoneAction
 }
 
 private const val SPAN = """(\d{1,4}\s*(?:hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)(?:\s*(?:and\s*)?\d{1,2}\s*(?:minutes?|mins?|m|seconds?|secs?|s))?)"""
+private const val CLOCK = """(\d{1,2}(?::\d{2})?\s*(?:am|pm)?)"""
 private val ADDRESS = Regex("""(?:https?://)?(?:localhost|(?:[a-z0-9-]+\.)+[a-z]{2,})(?::\d{1,5})?(?:/\S*)?""", RegexOption.IGNORE_CASE)
 val SETTINGS_PAGES = mapOf(
     "wifi" to Settings.ACTION_WIFI_SETTINGS, "bluetooth" to Settings.ACTION_BLUETOOTH_SETTINGS, "battery" to Intent.ACTION_POWER_USAGE_SUMMARY,
@@ -41,28 +45,61 @@ fun webAddress(text: String): String? {
     return if (!ADDRESS.matches(t)) null else if (t.startsWith("http", true)) t else if (t.startsWith("localhost", true)) "http://$t" else "https://$t"
 }
 
-private fun seconds(text: String) = parseWhen(text.replace(Regex("\\band\\b"), " "), 0)?.let { (it / 1000).toInt() }?.takeIf { it in 1..86400 }
+private fun seconds(text: String) = parseWhen(plainTime(text).replace(Regex("\\band\\b"), " "), 0)?.let { (it / 1000).toInt() }?.takeIf { it in 1..86400 }
 private fun clock(text: String): Pair<Int, Int>? {
-    val t = Regex("""^(\d{1,2})\s*(am|pm)$""", RegexOption.IGNORE_CASE).replace(text.trim()) { "${it.groupValues[1]}:00 ${it.groupValues[2]}" }
-    if (':' !in t) return null
+    // A bare hour is read as on a 24-hour clock. What was set is always shown.
+    val t = text.trim().let { if (Regex("\\d{1,2}").matches(it)) "$it:00" else it }
+    if (':' !in t && !t.contains("m", true)) return null
     val at = parseWhen(t, System.currentTimeMillis()) ?: return null
     return Calendar.getInstance().apply { timeInMillis = at }.let { it.get(Calendar.HOUR_OF_DAY) to it.get(Calendar.MINUTE) }
 }
 
-/** Plain requests that need no agent. Anything it is not sure of is left alone, for the agent. */
-fun parsePhone(text: String): PhoneAction? {
-    val t = text.trim().trimEnd('.', '!', '?').replace(Regex("^(?:hey |ok )?(?:mithu,? )?(?:please |can you |could you )?", RegexOption.IGNORE_CASE), "")
+/** Words that mean the request is about the user's work, so it belongs to the agent. */
+private val WORK = Regex("""\b(code|repo|repository|project|files?|folder|branch|commit|pull request|pr|bug|tests?|function|class|readme|logs?|server|script|terminal)\b""", RegexOption.IGNORE_CASE)
+
+/**
+ * Plain requests that need no agent. Anything it is not sure of is left alone, for the agent:
+ * a wrong guess is worse than none.
+ */
+fun parsePhone(text: String, now: Long = System.currentTimeMillis()): PhoneAction? {
+    val t = plainTime(text.trim().trimEnd('.', '!', '?')).replace(POLITE, "").replace(Regex(",? please$", RegexOption.IGNORE_CASE), "").trim()
     fun m(p: String) = Regex("^$p$", RegexOption.IGNORE_CASE).find(t)?.groupValues
-    m("(?:set|start)(?: a| an)? timer (?:for |of )?$SPAN(?: (?:for|to|called) (.+))?")?.let { g -> seconds(g[1])?.let { return PhoneAction.Timer(it, g[2]) } }
-    m("(?:set|start)(?: a| an)? $SPAN timer(?: (?:for|to|called) (.+))?")?.let { g -> seconds(g[1])?.let { return PhoneAction.Timer(it, g[2]) } }
-    m("""(?:set(?: an?)? alarm|wake me(?: up)?)(?: for| at)? (\d{1,2}(?::\d{2})?\s*(?:am|pm)?)(?: (?:for|to|called) (.+))?""")?.let { g -> clock(g[1])?.let { return PhoneAction.Alarm(it.first, it.second, g[2]) } }
-    m("""(?:open|go to|visit)(?: up)? (\S+)(?: in (?:the |my )?browser)?""")?.let { g -> webAddress(g[1])?.let { return PhoneAction.Web(it) } }
-    m("(?:search(?: the web| google)?(?: for)?|google) (.+)")?.let { return PhoneAction.Search(it[1]) }
-    m("(?:navigate|directions|take me|show me the way) to (.+)")?.let { return PhoneAction.Map(it[1]) }
-    m("""(?:call|dial) ([+\d][\d\s()/-]{2,20})""")?.let { return PhoneAction.Dial(it[1]) }
-    m("(?:open|show)(?: the)? (\\w+) settings")?.let { g -> if (g[1].lowercase() in SETTINGS_PAGES) return PhoneAction.Page(g[1].lowercase()) }
-    m("(?:open|launch|start) (.+)")?.let { return PhoneAction.App(it[1]) }
+    val named = """(?:\s+(?:for|to|called|named) (.+))?"""
+    (m("""(?:(?:set|start)\s+)?(?:an? |the |my )?timer\s+(?:for |of |to )?$SPAN$named""") ?: m("""(?:(?:set|start)\s+)?(?:an? )?$SPAN timer$named"""))
+        ?.let { g -> seconds(g[1])?.let { return PhoneAction.Timer(it, g[2]) } }
+    m("""(?:(?:set\s+)?(?:an? |the |my )?alarm|wake me(?: up)?)(?:\s+(?:for|at|to))?(?: (tomorrow)(?: at)?)? $CLOCK(?: (tomorrow))?$named""")?.let { g ->
+        clock(g[2])?.let { (h, min) ->
+            // The clock app rings at the next such time. That is today when it is still to come, so "tomorrow" is left to the user.
+            val next = parseWhen("%d:%02d".format(java.util.Locale.ROOT, h, min), now)
+            return if ((g[1] + g[3]).isNotEmpty() && next != null && sameDay(next, now)) PhoneAction.Clock else PhoneAction.Alarm(h, min, g[4])
+        }
+    }
+    m("(?:show|open|see)(?: me)?(?: my| the)? (?:alarms|timers)")?.let { return PhoneAction.Clock }
+    m("""(?:open|go to|visit|show me)(?: up)? (\S+(?:\s+dot\s+\w+)*(?:\s+slash\s+\S+)*)(?: (?:in|on|with) (?:the |my )?(?:\w+ )?browser)?""")
+        ?.let { g -> webAddress(g[1].replace(Regex("\\s+dot\\s+", RegexOption.IGNORE_CASE), ".").replace(Regex("\\s+slash\\s+", RegexOption.IGNORE_CASE), "/"))?.let { return PhoneAction.Web(it) } }
+    m("(?:search|play|find)? ?(?:on )?youtube (?:for )?(.+)")?.let { return PhoneAction.Web(YOUTUBE + java.net.URLEncoder.encode(it[1], "UTF-8")) }
+    m("(?:search|look) (?:for )?(.+?) on youtube")?.let { return PhoneAction.Web(YOUTUBE + java.net.URLEncoder.encode(it[1], "UTF-8")) }
+    m("google (?!maps|play|drive|photos|docs)(.+)")?.let { return PhoneAction.Search(it[1]) }
+    m("search (?:the (?:web|internet)|google|online)(?: for)? (.+)")?.let { return PhoneAction.Search(it[1]) }
+    m("search(?: for)? (.+)")?.let { if (!WORK.containsMatchIn(it[1])) return PhoneAction.Search(it[1]) }
+    m("(?:navigate|directions|take me|show me the way|drive|how do i get)(?: to)? (.+)")?.let { g -> if (!WORK.containsMatchIn(g[1])) return PhoneAction.Map(g[1].replace(Regex("^the ", RegexOption.IGNORE_CASE), "")) }
+    m("""(?:call|dial|phone) ([+\d][\d\s()/-]{2,20})""")?.let { return PhoneAction.Dial(it[1]) }
+    m("""(?:call|phone) ((?:my )?[\p{L}'-]+(?: [\p{L}'-]+)?)""")?.let { g -> if (!WORK.containsMatchIn(g[1]) && !g[1].startsWith("the ", true)) return PhoneAction.Contact(g[1]) }
+    m("(?:open|show|go to)(?: me)?(?: the| my)? (wi-?fi|\\w+) settings")?.let { g -> g[1].lowercase().replace("-", "").let { if (it in SETTINGS_PAGES) return PhoneAction.Page(it) } }
+    m("(?:open|launch|start) (?:the |my )?(.+?)(?: app| browser)?")?.let { g ->
+        val name = g[1]
+        if (name.split(' ').size <= 4 && !WORK.containsMatchIn(name) && !Regex("^(?:an?|new|this|that|it|working|with) ?|\\b(?:and|then|for|on|in)\\b", RegexOption.IGNORE_CASE).containsMatchIn(name)) return PhoneAction.App(name)
+    }
     return null
+}
+private const val YOUTUBE = "https://www.youtube.com/results?search_query="
+
+/** The app someone means by a name: the exact one, or one with a word that starts so. Never a loose match, as it opens at once. */
+fun <T> named(items: List<T>, name: String, label: (T) -> String): T? {
+    val n = name.trim().lowercase()
+    if (n.isEmpty()) return null
+    return items.firstOrNull { label(it).lowercase() == n } ?: items.filter { label(it).lowercase().let { l -> l.startsWith("$n ") || l.endsWith(" $n") } }.minByOrNull { label(it).length }
+        ?: if (n.length >= 3) items.filter { label(it).lowercase().startsWith(n) || label(it).lowercase().replace(" ", "") == n.replace(" ", "") }.minByOrNull { label(it).length } else null
 }
 
 /** The same, from `infina phone`. Null when it is not understood. */
@@ -90,7 +127,7 @@ fun PhoneAction.run(app: InfinaApp, context: Context): String? {
     fun view(uri: Uri) = Intent(Intent.ACTION_VIEW, uri)
     val (intent, done) = when (this) {
         is PhoneAction.Timer -> Intent(AlarmClock.ACTION_SET_TIMER).putExtra(AlarmClock.EXTRA_LENGTH, seconds).putExtra(AlarmClock.EXTRA_MESSAGE, label).putExtra(AlarmClock.EXTRA_SKIP_UI, true) to s(R.string.did_timer, android.text.format.DateUtils.formatElapsedTime(seconds.toLong()))
-        is PhoneAction.Alarm -> Intent(AlarmClock.ACTION_SET_ALARM).putExtra(AlarmClock.EXTRA_HOUR, hour).putExtra(AlarmClock.EXTRA_MINUTES, minute).putExtra(AlarmClock.EXTRA_MESSAGE, label).putExtra(AlarmClock.EXTRA_SKIP_UI, true) to s(R.string.did_alarm, "%d:%02d".format(hour, minute))
+        is PhoneAction.Alarm -> Intent(AlarmClock.ACTION_SET_ALARM).putExtra(AlarmClock.EXTRA_HOUR, hour).putExtra(AlarmClock.EXTRA_MINUTES, minute).putExtra(AlarmClock.EXTRA_MESSAGE, label).putExtra(AlarmClock.EXTRA_SKIP_UI, true) to s(R.string.did_alarm, android.text.format.DateFormat.getTimeFormat(context).format(Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, hour); set(Calendar.MINUTE, minute) }.time))
         is PhoneAction.Web -> view(Uri.parse(url)) to s(R.string.did_open, url)
         is PhoneAction.Search -> Intent(Intent.ACTION_WEB_SEARCH).putExtra(SearchManager.QUERY, text) to s(R.string.did_search, text)
         is PhoneAction.Map -> view(Uri.parse("geo:0,0?q=" + Uri.encode(place))) to s(R.string.did_open, place)
@@ -98,8 +135,10 @@ fun PhoneAction.run(app: InfinaApp, context: Context): String? {
         is PhoneAction.Event -> Intent(Intent.ACTION_INSERT, CalendarContract.Events.CONTENT_URI).putExtra(CalendarContract.Events.TITLE, title) to s(R.string.did_event)
         is PhoneAction.Share -> Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null) to s(R.string.did_share)
         is PhoneAction.Page -> Intent(SETTINGS_PAGES.getValue(name)) to s(R.string.did_open, name)
+        is PhoneAction.Contact -> Intent(Intent.ACTION_VIEW, android.provider.ContactsContract.Contacts.CONTENT_URI) to s(R.string.did_contact, name)
+        is PhoneAction.Clock -> Intent(AlarmClock.ACTION_SHOW_ALARMS) to s(R.string.did_clock)
         is PhoneAction.App -> {
-            val entry = search(app.launcher.known, name) { it.label }.firstOrNull() ?: return null
+            val entry = named(app.launcher.known, name) { it.label } ?: return null
             return if (app.launcher.start(entry)) s(R.string.did_open, entry.label) else null
         }
     }

@@ -1,0 +1,70 @@
+# Changelog
+
+What each version brought, newest first. Versions before 0.8.0 were private builds.
+
+## 0.8.0 - 2026-12-27 · First public beta
+
+**New**
+- Permanent app ID, `dev.infina.app`.
+- "Show my alarms", "search YouTube for lofi", "take me home" and "remind me tomorrow at 4 pm" are understood.
+- Changelog, privacy page and website.
+
+**Fixed**
+- Everyday phrases that failed before: "ten minutes", "half an hour", "alarm 6:30", "7 p.m.", "open google dot com".
+- Work requests such as "start the server" or "search the code" no longer open an app or the web. They go to your agent.
+- An app opens only when its name matches closely.
+
+**Know before you install**
+- This beta is signed with a test key. The final release needs a reinstall, so copy your projects out first.
+
+## 0.7.2 - 2026-12-27 · Say it
+
+- Say or type a timer, alarm, web page, app, search, place or phone number, and it happens. No AI is involved.
+- Agents can do the same with `infina phone`. Infina never places a call or sends a message for you.
+- Stop an agent from the home screen, and resume earlier conversations.
+- Text size buttons on every terminal.
+- Hindi, German, Spanish, French, Brazilian Portuguese and Simplified Chinese.
+
+## 0.7.0 - 2026-12-26 · A new home screen
+
+- Wallpaper, dock, app list, and live terminals you swipe between.
+- One bar for apps, actions and agents.
+- Menu with every action, shortcut list, reminders, clipboard history, web apps.
+- Pull-down agent over any terminal.
+- Themes from a Git address, coding fonts, hooks, one command to update everything.
+- OpenCode, Antigravity, GitHub CLI, Lazygit, btop and Starship as optional tools.
+- The parrot can speak, using your phone's own voice.
+
+## 0.6.0 - 2026-12-26 · Colour and a parrot
+
+- Eleven themes that recolour the app, terminals and tmux together.
+- Mithu, a pixel parrot who tells you what is running and what has finished.
+
+## 0.5.0 - 2026-12-26 · Agents
+
+- Choose a default agent and start it with one tap.
+- Pick a conversation up again after Android closes the app.
+- Agents learn Infina's commands and limits by themselves.
+- See how much of your plan is left.
+
+## 0.4.0 - 2026-12-26 · Home
+
+- Optional home screen with search over apps and projects.
+
+## 0.3.0 - 2026-12-26 · Projects
+
+- Projects that keep running after you close their tab.
+- Editor, agent and shell side by side, or one at a time in portrait.
+- Git worktrees, saved SSH servers with reconnect, a file browser, and alerts when work finishes.
+- A cleanup that never touches unsaved or unmerged work.
+
+## 0.2.0 - 2026-12-26 · Tools
+
+- Install, update and remove tools, with sizes shown first.
+- Health check, one-tap repair, and a Linux reset that keeps your files.
+- The `infina` command.
+
+## 0.1.0 - 2026-12-26 · A terminal
+
+- Debian 13 on a normal phone, without root.
+- Tabs, a touch key row, copy and paste, pinch to zoom, physical keyboards.

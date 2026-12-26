@@ -7,3 +7,21 @@ app/src/main/jniLibs/
 app/src/main/assets/rootfs.tar.gz
 .claude/
 app/src/main/assets/debian.tgz
+
+# Signing keys and secrets, test ones included. Never commit these.
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+key.properties
+signing.properties
+.env
+.env.*
+
+# Notes that stay on this computer
+private/
+native/build.log
+__pycache__/

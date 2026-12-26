@@ -197,6 +197,8 @@ Your home folder (/root) is kept: projects, SSH keys, settings and agent logins.
     <string name="did_open">Opening %1$s</string>
     <string name="did_search">Searching for %1$s</string>
     <string name="did_dial">%1$s is in the dialler. Tap to call.</string>
+    <string name="did_contact">Pick %1$s here. Infina cannot read your contacts.</string>
+    <string name="did_clock">Set it here in your clock.</string>
     <string name="did_event">Finish the entry in your calendar.</string>
     <string name="did_share">Choose where to share it.</string>
     <string name="do_phone">Do it now: “%1$s”</string>

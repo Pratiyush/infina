@@ -26,13 +26,34 @@ class Reminder(val at: Long, val text: String)
 
 private val UNITS = mapOf("s" to 1L, "m" to 60L, "h" to 3600L, "d" to 86400L)
 
-/** "20m", "1h30m", "2 hours", "18:30" or "6:30 pm" as a time in the future. Null when it is none of those. */
+private val NUMBERS = ("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen").split(" ").withIndex().associate { it.value to it.index + 1 }
+private val TENS = ("twenty thirty forty fifty sixty ninety").split(" ").zip(listOf(20, 30, 40, 50, 60, 90)).toMap()
+private const val UNIT = """(?=\s*-?\s*(?:hours?|hrs?|minutes?|mins?|seconds?|secs?|days?|am|pm|a\.m|p\.m)\b)"""
+
+/** Times the way people say them, as the parsers below read them: "half an hour" is "30 minutes", "ten minutes" is "10 minutes", "7 p.m." is "7 pm". */
+fun plainTime(text: String): String {
+    fun String.sub(p: String, by: (MatchResult) -> String) = Regex(p, RegexOption.IGNORE_CASE).replace(this, by)
+    val tens = TENS.keys.joinToString("|"); val ones = NUMBERS.keys.joinToString("|")
+    return text
+        .sub("""\b(a|p)\.\s?m\b\.?""") { it.groupValues[1].lowercase() + "m" }
+        .sub("""\b($tens)(?:[\s-]($ones))?$UNIT""") { "${TENS.getValue(it.groupValues[1].lowercase()) + (NUMBERS[it.groupValues[2].lowercase()] ?: 0)}" }
+        .sub("""\b($ones)$UNIT""") { "${NUMBERS.getValue(it.groupValues[1].lowercase())}" }
+        .sub("""\b(?:an|1) hour and a half\b""") { "90 minutes" }.sub("""\b(\d{1,2}) and a half hours\b""") { "${it.groupValues[1].toInt() * 60 + 30} minutes" }
+        .sub("""\bhalf an hour\b|\bhalf hour\b""") { "30 minutes" }.sub("""\b(?:a )?quarter of an hour\b""") { "15 minutes" }
+        .sub("""\b(?:a|an) (hour|minute)\b""") { "1 ${it.groupValues[1]}" }
+        .sub("""\b(\d{1,4})-(hour|minute|second|min|sec)""") { "${it.groupValues[1]} ${it.groupValues[2]}" }
+}
+
+/** "20m", "1h30m", "2 hours", "18:30" or "6 pm" as a time in the future. Null when it is none of those. */
 fun parseWhen(text: String, now: Long): Long? {
     val t = text.trim().lowercase()
-    Regex("""(\d{1,2}):(\d{2})\s*(am|pm)?""").matchEntire(t)?.let { m ->
-        var hour = m.groupValues[1].toInt(); val minute = m.groupValues[2].toInt()
-        if (m.groupValues[3] == "pm" && hour < 12) hour += 12
-        if (m.groupValues[3] == "am" && hour == 12) hour = 0
+    Regex("""(\d{1,2})(?::(\d{2}))?\s*(am|pm)?""").matchEntire(t)?.let { m ->
+        val (h, min, half) = m.destructured
+        if (min.isEmpty() && half.isEmpty()) return null
+        var hour = h.toInt(); val minute = min.ifEmpty { "0" }.toInt()
+        if (min.isEmpty() && hour !in 1..12) return null
+        if (half == "pm" && hour < 12) hour += 12
+        if (half == "am" && hour == 12) hour = 0
         if (hour > 23 || minute > 59) return null
         val c = Calendar.getInstance().apply { timeInMillis = now; set(Calendar.HOUR_OF_DAY, hour); set(Calendar.MINUTE, minute); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0) }
         if (c.timeInMillis <= now) c.add(Calendar.DAY_OF_YEAR, 1)
@@ -44,14 +65,29 @@ fun parseWhen(text: String, now: Long): Long? {
     return if (seconds in 1..366 * 86400L) now + seconds * 1000 else null
 }
 
-/** "remind me in 20 min to call home", "remind me to call home at 18:30", "remind 20m tea". */
+/** "remind me in 20 min to call home", "remind me to call home tomorrow at 6 pm", "remind 20m tea". A bare "tomorrow" is 9 in the morning. */
 fun parseReminder(text: String, now: Long): Reminder? {
-    val body = Regex("""^\s*remind(?:\s+me)?\s+(.+)$""", RegexOption.IGNORE_CASE).find(text)?.groupValues?.get(1)?.trim() ?: return null
-    val span = """(?:\d{1,2}:\d{2}(?:\s*(?:am|pm))?|(?:\d{1,4}\s*(?:days?|d|hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)\s*)+)"""
-    val first = Regex("""^(?:in\s+|at\s+)?($span)\s+(?:to\s+|about\s+)?(.+)$""", RegexOption.IGNORE_CASE).find(body)
-    val last = Regex("""^(?:to\s+|about\s+)?(.+?)\s+(?:in|at)\s+($span)$""", RegexOption.IGNORE_CASE).find(body)
-    val (time, what) = when { first != null -> first.groupValues[1] to first.groupValues[2]; last != null -> last.groupValues[2] to last.groupValues[1]; else -> return null }
-    return Reminder(parseWhen(time, now) ?: return null, what.trim().take(140))
+    val said = plainTime(text.trim().trimEnd('.', '!', '?')).replace(POLITE, "").replace(Regex(",? please$", RegexOption.IGNORE_CASE), "")
+    val body = Regex("""^remind(?:\s+me)?\s+(.+)$""", RegexOption.IGNORE_CASE).find(said)?.groupValues?.get(1)?.trim() ?: return null
+    val clock = """\d{1,2}(?::\d{2}(?:\s*(?:am|pm))?|\s*(?:am|pm))"""
+    val span = """(?:\d{1,4}\s*(?:days?|d|hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)\b\s*(?:and\s+)?)+"""
+    val time = """(?:tomorrow(?:\s+at\s+$clock)?|(?:at\s+)?$clock(?:\s+tomorrow)?|(?:in\s+)?$span)"""
+    val first = Regex("""^($time)\s+(?:to\s+|about\s+|that\s+)?(.+)$""", RegexOption.IGNORE_CASE).find(body)
+    val last = Regex("""^(?:to\s+|about\s+|that\s+)?(.+?)\s+(tomorrow(?:\s+at\s+$clock)?|at\s+$clock(?:\s+tomorrow)?|in\s+$span)$""", RegexOption.IGNORE_CASE).find(body)
+    val (whenSaid, what) = when { first != null -> first.groupValues[1] to first.groupValues[2]; last != null -> last.groupValues[2] to last.groupValues[1]; else -> return null }
+    val tomorrow = whenSaid.contains("tomorrow", true)
+    val plain = whenSaid.replace(Regex("""\b(tomorrow|at|in|and)\b""", RegexOption.IGNORE_CASE), " ").replace(Regex("\\s+"), " ").trim()
+    var at = parseWhen(plain.ifEmpty { "9:00" }, now) ?: return null
+    if (tomorrow && sameDay(at, now)) at = Calendar.getInstance().apply { timeInMillis = at; add(Calendar.DAY_OF_YEAR, 1) }.timeInMillis
+    return Reminder(at, what.trim().take(140))
+}
+
+/** Words in front of a request that carry no meaning. */
+val POLITE = Regex("^(?:(?:hey|ok|okay|hi)\\s+)?(?:mithu[,!]?\\s+)?(?:(?:please|can you|could you|would you)\\s+)*", RegexOption.IGNORE_CASE)
+
+fun sameDay(a: Long, b: Long): Boolean {
+    fun day(t: Long) = Calendar.getInstance().apply { timeInMillis = t }.let { it.get(Calendar.YEAR) to it.get(Calendar.DAY_OF_YEAR) }
+    return day(a) == day(b)
 }
 
 /**

@@ -176,6 +176,8 @@
     <string name="did_open">Abriendo %1$s</string>
     <string name="did_search">Buscando %1$s</string>
     <string name="did_dial">%1$s está en el marcador. Toca para llamar.</string>
+    <string name="did_contact">Selecciona %1$s aquí. Infina no puede leer tus contactos.</string>
+    <string name="did_clock">Configúralo aquí en tu reloj.</string>
     <string name="did_event">Finaliza la entrada en tu calendario.</string>
     <string name="did_share">Elige dónde compartirlo.</string>
     <string name="do_phone">Hazlo ahora: “%1$s”</string>

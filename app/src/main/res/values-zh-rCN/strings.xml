@@ -176,6 +176,8 @@
     <string name="did_open">正在打开 %1$s</string>
     <string name="did_search">正在搜索 %1$s</string>
     <string name="did_dial">%1$s 已在拨号器中，点击拨打。</string>
+    <string name="did_contact">在此选择 %1$s。Infina 无法读取您的通讯录。</string>
+    <string name="did_clock">在时钟应用中设置。</string>
     <string name="did_event">在日历中完成此条目。</string>
     <string name="did_share">选择分享位置。</string>
     <string name="do_phone">立即执行：“%1$s”</string>
