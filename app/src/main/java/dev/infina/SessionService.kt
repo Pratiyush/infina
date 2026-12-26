@@ -15,19 +15,23 @@ class SessionService : Service() {
     override fun onBind(i: Intent?) = null
 
     override fun onStartCommand(i: Intent?, flags: Int, id: Int): Int {
-        val count = (application as InfinaApp).sessions.tabs.size
+        val app = application as InfinaApp
+        val count = app.sessions.tabs.size
         getSystemService(NotificationManager::class.java).createNotificationChannel(
             NotificationChannel(CHANNEL, getString(R.string.channel_sessions), NotificationManager.IMPORTANCE_LOW),
         )
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         val n = Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_prompt)
-            .setContentTitle(resources.getQuantityString(R.plurals.sessions_running, count, count))
+            .setContentTitle(
+                if (count == 0) getString(R.string.projects_running)
+                else resources.getQuantityString(R.plurals.sessions_running, count, count),
+            )
             .setContentIntent(open).setOngoing(true).build()
         if (Build.VERSION.SDK_INT >= 34) startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
         else startForeground(1, n)
         if (pending > 0) pending--
         // With the id, this does nothing if a newer start is on its way.
-        if (count == 0) stopSelf(id)
+        if (count == 0 && !app.tmux.isRunning) stopSelf(id)
         return START_NOT_STICKY
     }
 

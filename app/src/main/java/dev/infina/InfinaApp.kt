@@ -19,7 +19,10 @@ class InfinaApp : Application() {
             procFiles = File(guest, "proc"),
         ) { assets.open("debian.tgz") }
     }
-    val sessions by lazy { SessionManager(this, runtime) }
+    val alerts by lazy { Alerts(this) }
+    val sessions: SessionManager by lazy { SessionManager(this, runtime, alerts, { ui.lastOpen = it }) { tmux.isRunning } }
+    val tmux: TmuxHost by lazy { TmuxHost(runtime) { sessions.updateService() } }
+    val files by lazy { HomeFiles(File(filesDir, "home")) }
     val ui by lazy { UiState(this) }
     val linux by lazy { LinuxSystem(filesDir, runtime) }
 
@@ -63,6 +66,8 @@ class InfinaApp : Application() {
         override var fontSize get() = ui.fontSize; set(v) = ui.changeFont(v)
         override fun copy(text: String) = sessions.copy(text)
         override fun show(panel: Panel) { ui.panel = panel }
+        override fun notify(text: String) { alerts.post(text) }
+        override fun startTmux() = tmux.ensure()
     }
 }
 

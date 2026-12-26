@@ -5,6 +5,8 @@ import android.view.WindowInsets
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -16,7 +18,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -25,41 +29,60 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
-private class Confirm(val title: String, val detail: String, val note: String, val button: String, val danger: Boolean, val action: () -> Unit)
+internal class Confirm(val title: String, val detail: String, val note: String, val button: String, val danger: Boolean, val action: () -> Unit)
 
 @Composable
 fun PanelScreen(activity: MainActivity, app: InfinaApp, panel: Panel) {
     var confirm by remember(panel) { mutableStateOf<Confirm?>(null) }
     val view = LocalView.current
     // The terminal's keyboard would cover half the panel, and nothing here takes typing.
-    LaunchedEffect(Unit) { view.windowInsetsController?.hide(WindowInsets.Type.ime()) }
-    BackHandler { if (confirm != null) confirm = null else app.ui.panel = null }
+    LaunchedEffect(panel) { view.windowInsetsController?.hide(WindowInsets.Type.ime()) }
+    BackHandler { app.ui.panel = null }
     Column(Modifier.fillMaxSize().background(Palette.background)) {
         Row(Modifier.fillMaxWidth().height(48.dp).background(Palette.bar), verticalAlignment = Alignment.CenterVertically) {
             val back = stringResource(R.string.back)
             Box(Modifier.size(48.dp).clickable(role = Role.Button) { app.ui.panel = null }.semantics { contentDescription = back }, Alignment.Center) {
                 Label("←", Palette.accent, 20)
             }
-            for ((p, name) in listOf(Panel.Tools to R.string.tools, Panel.System to R.string.system)) {
-                Box(
-                    Modifier.fillMaxHeight().background(if (p == panel) Palette.background else Palette.bar)
-                        .selectable(p == panel, role = Role.Tab) { app.ui.panel = p }.padding(horizontal = 18.dp),
-                    Alignment.Center,
-                ) { Label(stringResource(name), if (p == panel) Palette.text else Palette.dim, 15) }
+            val shown = if (panel == Panel.Clean) Panel.System else panel
+            Row(Modifier.horizontalScroll(rememberScrollState())) {
+                for ((p, name) in listOf(Panel.Projects to R.string.projects, Panel.Files to R.string.files, Panel.Tools to R.string.tools, Panel.System to R.string.system)) {
+                    Box(
+                        Modifier.fillMaxHeight().background(if (p == shown) Palette.background else Palette.bar)
+                            .selectable(p == shown, role = Role.Tab) { app.ui.panel = p }.padding(horizontal = 12.dp),
+                        Alignment.Center,
+                    ) { Label(stringResource(name), if (p == shown) Palette.text else Palette.dim, 15) }
+                }
             }
         }
         val c = confirm
-        when {
-            c != null -> ConfirmView(c) { confirm = null }
-            panel == Panel.Tools -> ToolsView(activity, app) { confirm = it }
-            else -> SystemView(activity, app) { confirm = it }
+        Box(Modifier.fillMaxSize()) {
+            // The screen stays alive under the question. Replacing it would lose its place and cancel
+            // the work the question is about.
+            Box(Modifier.fillMaxSize().then(if (c == null) Modifier else Modifier.clearAndSetSemantics {})) {
+                when (panel) {
+                    Panel.Projects -> ProjectsView(activity, app)
+                    Panel.Files -> FilesView(activity, app) { confirm = it }
+                    Panel.Clean -> CleanView(activity, app) { confirm = it }
+                    Panel.Tools -> ToolsView(activity, app) { confirm = it }
+                    Panel.System -> SystemView(activity, app) { confirm = it }
+                }
+            }
+            if (c != null) {
+                BackHandler { confirm = null }
+                ConfirmView(c) { confirm = null }
+            }
         }
     }
 }
 
 @Composable
 private fun ConfirmView(c: Confirm, onCancel: () -> Unit) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), Arrangement.spacedBy(16.dp)) {
+    Column(
+        Modifier.fillMaxSize().background(Palette.background).pointerInput(Unit) { detectTapGestures {} } // no taps through to the screen below
+            .verticalScroll(rememberScrollState()).padding(20.dp),
+        Arrangement.spacedBy(16.dp),
+    ) {
         Label(c.title, Palette.text, 18, lines = 3)
         Label(c.detail, Palette.text, lines = 20)
         if (c.note.isNotEmpty()) Label(c.note, Palette.warning, lines = 8)
@@ -125,6 +148,9 @@ private fun SystemView(activity: MainActivity, app: InfinaApp, ask: (Confirm) ->
             TextButton(check) { activity.runInTab("doctor", "doctor") }
             TextButton(stringResource(R.string.repair)) { activity.runInTab("repair", "doctor", "--fix") }
         }
+        TextButton(stringResource(R.string.clean_up)) { app.ui.panel = Panel.Clean }
+        TextButton(stringResource(if (app.alerts.enabled) R.string.alerts_on else R.string.alerts_off)) { activity.toggleAlerts() }
+        Label(stringResource(R.string.alerts_detail), Palette.dim, 12, lines = 4)
         val reset = Confirm(
             stringResource(R.string.reset_title), stringResource(R.string.reset_detail), "", stringResource(R.string.reset_confirm), true, activity::resetLinux,
         )

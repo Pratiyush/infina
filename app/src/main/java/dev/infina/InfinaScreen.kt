@@ -86,7 +86,7 @@ private fun TerminalScreen(activity: MainActivity, sessions: SessionManager, ui:
     // Landscape with the keyboard open: give the terminal the room.
     val tight = maxHeight < 260.dp
     Column(Modifier.fillMaxSize()) {
-        if (!tight || tab == null) TabBar(sessions, { ui.panel = Panel.Tools }) { activity.run(Action.NewTab) }
+        if (!tight || tab == null) TabBar(sessions, { ui.panel = Panel.Projects }) { activity.run(Action.NewTab) }
         if (tab == null) {
             Message(stringResource(R.string.no_sessions), button = stringResource(R.string.new_terminal)) { activity.run(Action.NewTab) }
             return@Column
@@ -121,7 +121,7 @@ private fun TerminalScreen(activity: MainActivity, sessions: SessionManager, ui:
                 sessions.onRedraw = null
             },
         )
-        KeyRow(client, if (tight) 40.dp else 48.dp)
+        KeyRow(client, if (tight) 40.dp else 48.dp, tab.project != null)
     }
     }
 }
@@ -163,8 +163,10 @@ private fun TabBar(sessions: SessionManager, onMenu: () -> Unit, onNew: () -> Un
 }
 
 @Composable
-private fun KeyRow(client: TerminalInput, height: Dp) {
+private fun KeyRow(client: TerminalInput, height: Dp, inProject: Boolean) {
     Row(Modifier.fillMaxWidth().height(height).background(Palette.bar).horizontalScroll(rememberScrollState())) {
+        // tmux prefix, then the key our tmux.conf binds.
+        if (inProject) Key("pane", stringResource(R.string.next_pane)) { client.write("\u0000o") }
         Key("esc", "Escape") { client.send(KeyEvent.KEYCODE_ESCAPE) }
         Key("tab", "Tab") { client.send(KeyEvent.KEYCODE_TAB) }
         Key("ctrl", "Control", client.ctrl) { client.ctrl = client.ctrl.tapped() }

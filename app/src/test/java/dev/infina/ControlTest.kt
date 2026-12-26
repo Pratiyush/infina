@@ -15,6 +15,9 @@ class ControlTest {
             set(v) { field = FontSize.clamp(v) }
         override fun copy(text: String) { copied = text }
         override fun show(panel: Panel) { shown = panel }
+        var alert: String? = null; var tmux = true
+        override fun notify(text: String) { alert = text }
+        override fun startTmux() = tmux
     }
     private val f = Fake()
     private fun run(vararg a: String) = control(a.toList(), f)
@@ -40,6 +43,27 @@ class ControlTest {
         assertEquals(2, run("copy", "").code)
         assertEquals(0, run("show", "system").code); assertEquals(Panel.System, f.shown)
         assertEquals(2, run("show", "x").code)
+    }
+
+    @Test fun notifyAndTmux() {
+        assertEquals(0, run("notify", "npm", "finished").code); assertEquals("npm finished", f.alert)
+        assertEquals(2, run("notify").code)
+        assertEquals(0, run("tmux-host").code); f.tmux = false; assertEquals(1, run("tmux-host").code)
+        for (p in Panel.entries) { assertEquals(0, run("show", p.name.lowercase()).code); assertEquals(p, f.shown) }
+    }
+
+    @Test fun cleanupTreatsAnythingUnclearAsKept() {
+        val c = parseClean("apt\tsafe\t2048\tPackages\tagain\nx\tweird\t1\tX\ty\nbroken line\nw\task\t10\tW\tz\n")
+        assertEquals(listOf("safe", "keep", "ask"), c.map { it.kind })
+    }
+
+    @Test fun projectNames() {
+        for (a in listOf("app", "https://github.com/x/app.git", "https://h/x/app/", "git@h:app.git", "git@h:x/app")) assertEquals(a, "app", projectName(a))
+    }
+
+    @Test fun parsesProjects() {
+        val p = parseProjects("site\tmain\t3\t1\nnotes\t\t0\t0\n")
+        assertEquals(3, p[0].changes); assertTrue(p[0].running); assertEquals("", p[1].branch); assertFalse(p[1].running)
     }
 
     @Test fun nothingDestructiveIsReachable() {

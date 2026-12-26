@@ -11,11 +11,22 @@ Infina: control this phone's Linux environment
   infina tools                   List tools with status and size
   infina install [--yes] TOOL..  Install a tool, or update it if installed
   infina remove TOOL..           Remove a tool
+  infina projects                 List projects
+  infina new NAME|GIT-ADDRESS     Make or clone a project, then open it
+  infina open NAME [AGENT..]      Open a project, optionally with claude or codex beside it
+  infina stop NAME                Close a project's terminals
+  infina layout AGENT [AGENT]     Editor, agent and shell in this window (short: tdl)
+  infina worktree add|list|remove [BRANCH]    Work on two branches at once (short: ga, gd)
+  infina clean [--safe|ID..]      See and remove files you no longer need
+  infina ssh [NAME]               List servers, or connect and reconnect to one
+  infina ssh add NAME USER@HOST [PORT] | key
+  infina ssh forward NAME PORT.. | forwards | unforward PORT
+  infina notify TEXT              Phone alert, shown only while Infina is in the background
   infina tab new [COMMAND..]     Open a terminal, optionally running a command
   infina tab list|switch N|close N
   infina font SIZE|+|-|reset     Change text size (8 to 32)
   infina copy                    Copy standard input to the phone's clipboard
-  infina show tools|system       Open a screen in the app
+  infina show projects|files|tools|system|clean  Open a screen in the app
 
 Resetting Linux needs a tap in the app: infina show system
 U
@@ -24,12 +35,20 @@ U
 cmd="${1:-help}"; [ $# -gt 0 ] && shift
 case "$cmd" in
   help|-h|--help) usage ;;
-  status|tab|font|show) app "$cmd" "$@" ;;
+  status|tab|font|show|notify) app "$cmd" "$@" ;;
   copy) head -c 1000000 | app_stdin copy ;;
   tools) . "$ROOT/lib/tools.sh"; tools_list "$@" ;;
   install) . "$ROOT/lib/tools.sh"; tools_install "$@" ;;
   remove) . "$ROOT/lib/tools.sh"; tools_remove "$@" ;;
   doctor) . "$ROOT/lib/doctor.sh"; doctor "$@" ;;
+  projects) . "$ROOT/lib/projects.sh"; projects_list "$@" ;;
+  new) . "$ROOT/lib/projects.sh"; project_new "$@" ;;
+  open) . "$ROOT/lib/projects.sh"; project_open "$@" ;;
+  stop) . "$ROOT/lib/projects.sh"; project_stop "$@" ;;
+  layout) . "$ROOT/lib/projects.sh"; layout_here "$@" ;;
+  worktree) . "$ROOT/lib/projects.sh"; worktree "$@" ;;
+  clean) . "$ROOT/lib/clean.sh"; clean "$@" ;;
+  ssh) . "$ROOT/lib/ssh.sh"; ssh_cmd "$@" ;;
   reset) echo "Resetting Linux deletes every installed tool, so it needs a tap in the app."; app show system ;;
   *) echo "infina: unknown command '$cmd'. Run 'infina help'." >&2; exit 2 ;;
 esac

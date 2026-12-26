@@ -11,26 +11,36 @@ import com.termux.terminal.TerminalSession
 import com.termux.terminal.TerminalSessionClient
 import dev.infina.runtime.LinuxRuntime
 
-class Tab(val number: Int, val session: TerminalSession, val label: String) {
+/** The same rule as project_new in lib/projects.sh. */
+fun projectName(nameOrAddress: String) = nameOrAddress.trimEnd('/').substringAfterLast('/').substringAfterLast(':').removeSuffix(".git")
+
+class Tab(val number: Int, val session: TerminalSession, val label: String, val project: String?) {
     var title by mutableStateOf<String?>(null)
 }
 
 /** Owns every open terminal. Main thread only. Lives as long as the process, so it outlasts the activity. */
-class SessionManager(private val context: Context, private val runtime: LinuxRuntime) : TerminalSessionClient {
+class SessionManager(
+    private val context: Context,
+    private val runtime: LinuxRuntime,
+    private val alerts: Alerts,
+    private val saveOpen: (Set<String>) -> Unit,
+    /** Projects can keep running with no terminal open, and need the service just as much. */
+    private val projectsRunning: () -> Boolean,
+) : TerminalSessionClient {
     val tabs = mutableStateListOf<Tab>()
     var current by mutableStateOf<Tab?>(null)
         private set
     /** Set by the visible screen to redraw when its session changes. */
     var onRedraw: ((TerminalSession) -> Unit)? = null
 
-    fun open(command: List<String> = LinuxRuntime.LOGIN_SHELL, label: String = "bash"): Tab {
+    fun open(command: List<String> = LinuxRuntime.LOGIN_SHELL, label: String = "bash", project: String? = null): Tab {
         val spec = runtime.launch(command)
         val session = TerminalSession(
             spec.argv[0], spec.cwd.path, spec.argv.toTypedArray(),
             spec.env.map { "${it.key}=${it.value}" }.toTypedArray(), SCROLLBACK, this,
         )
         val number = generateSequence(1) { it + 1 }.first { n -> tabs.none { it.number == n } }
-        return Tab(number, session, label).also { tabs += it; current = it; updateService() }
+        return Tab(number, session, label, project).also { tabs += it; current = it; updateService() }
     }
 
     fun select(tab: Tab) { if (tab in tabs) current = tab }
@@ -49,7 +59,23 @@ class SessionManager(private val context: Context, private val runtime: LinuxRun
         updateService()
     }
 
-    private fun updateService() = SessionService.update(context, tabs.isNotEmpty())
+    /** Opens a project in a terminal, or goes to the one already showing it. */
+    fun openProject(name: String, vararg agents: String) {
+        val tab = tabs.firstOrNull { it.project == name }
+        if (tab != null) select(tab)
+        else open(listOf("/bin/bash", "-lc", "exec infina open \"\$@\"", "infina", name) + agents, name, name)
+    }
+
+    /** Makes or clones a project. If that fails, the tab stays open with the reason. */
+    fun newProject(nameOrAddress: String) {
+        val name = projectName(nameOrAddress)
+        open(listOf("/bin/bash", "-lc", "exec infina new \"\$1\"", "infina", nameOrAddress), name, name)
+    }
+
+    fun updateService() {
+        saveOpen(tabs.mapNotNull { it.project }.toSet())
+        SessionService.update(context, tabs.isNotEmpty() || projectsRunning())
+    }
 
     private fun tabOf(s: TerminalSession) = tabs.firstOrNull { it.session === s }
 
@@ -61,7 +87,8 @@ class SessionManager(private val context: Context, private val runtime: LinuxRun
 
     override fun onCopyTextToClipboard(s: TerminalSession, text: String?) = copy(text)
     override fun onPasteTextFromClipboard(s: TerminalSession?) { s?.let(::paste) }
-    override fun onBell(s: TerminalSession) {}
+    /** Programs ring the bell when they want attention. */
+    override fun onBell(s: TerminalSession) { tabOf(s)?.let { alerts.post(context.getString(R.string.bell, it.title ?: it.label)) } }
     override fun onColorsChanged(s: TerminalSession) { onRedraw?.invoke(s) }
     override fun onTerminalCursorStateChange(state: Boolean) {}
 

@@ -12,3 +12,25 @@ if [ -n "$BASH_VERSION" ] && [ -n "$PS1" ] && [ -x /usr/bin/zoxide ]; then
   alias ff="fzf --preview 'batcat --style=numbers --color=always {}'"
   alias ..='cd ..' ...='cd ../..'
 fi
+if [ -n "$BASH_VERSION" ] && [ -n "$PS1" ]; then
+  # Worktrees, named as in Omarchy: ga BRANCH makes one and goes there, gd removes it and comes back.
+  ga() { local d; d=$(infina worktree add "$@") && cd "$d"; }
+  gd() { local d; d=$(infina worktree remove) && cd "$d"; }
+  tdl() { infina layout "$@"; }
+
+  # Phone alert when a command that took 20 seconds or more ends. The app shows it only while you
+  # are elsewhere, and only the command's first word is sent.
+  _infina_none= # must be set, or bash skips the expression
+  PS0='${_infina_none:$((_infina_t0=SECONDS)):0}'
+  _infina_done() {
+    local rc=$? took cmd
+    [ -n "$_infina_t0" ] || return $rc
+    took=$((SECONDS - _infina_t0)); unset _infina_t0
+    if [ $took -ge 20 ]; then
+      cmd=$(HISTTIMEFORMAT= history 1 | awk '{print $2}'); cmd=${cmd##*/}
+      (infina notify "$cmd $([ $rc = 0 ] && echo finished || echo failed) after $((took/60))m $((took%60))s" >/dev/null 2>&1 &)
+    fi
+    return $rc
+  }
+  PROMPT_COMMAND="_infina_done${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+fi

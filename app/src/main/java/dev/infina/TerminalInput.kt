@@ -25,6 +25,7 @@ class TerminalInput(private val ui: UiState, private val sessions: SessionManage
     }
 
     fun type(text: String) { view?.inputCodePoint(TerminalView.KEY_EVENT_SOURCE_SOFT_KEYBOARD, text.codePointAt(0), false, false) }
+    fun write(s: String) { sessions.current?.session?.write(s) }
     fun paste() { sessions.current?.let { sessions.paste(it.session) } }
 
     fun toggleKeyboard() {

@@ -6,4 +6,6 @@ export ANDROID_ADB_SERVER_PORT=${ANDROID_ADB_SERVER_PORT:-5047} JAVA_HOME=${JAVA
 ./gradlew -q assembleDev assembleDevAndroidTest :app:testDevUnitTest :runtime:testDebugUnitTest :terminal-emulator:testDebugUnitTest
 adb install -r app/build/outputs/apk/dev/app-dev.apk | tail -1
 adb install -r app/build/outputs/apk/androidTest/dev/app-dev-androidTest.apk | tail -1
-adb shell am instrument -w dev.infinna.spike.dev.test/androidx.test.runner.AndroidJUnitRunner
+for c in ProjectTest TerminalTest; do # TerminalTest resets Linux, so it goes last
+  adb shell am instrument -w -e class dev.infina.$c dev.infinna.spike.dev.test/androidx.test.runner.AndroidJUnitRunner
+done

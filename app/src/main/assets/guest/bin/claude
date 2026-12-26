@@ -1,0 +1,7 @@
+#!/bin/bash
+# Adds a phone alert when Claude Code finishes or needs you. Your own Claude Code settings are not changed.
+real=/usr/local/bin/claude
+[ -e $real ] || { echo "Claude Code is not installed. Run: infina install claude" >&2; exit 127; }
+case " $* " in *" --settings"*) exec $real "$@" ;; esac
+case "$1" in ""|-c|--continue|-r|--resume|--model|--permission-mode) exec $real --settings /opt/infina/agents/claude.json "$@" ;; esac
+exec $real "$@"

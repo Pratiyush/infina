@@ -163,7 +163,13 @@ class TerminalTest {
             }
             if (Build.VERSION.SDK_INT >= 34) ins.uiAutomation.clearCache()
             walk(ins.uiAutomation.rootInActiveWindow)
-            val expected = if (p == Panel.Tools) listOf("Claude Code", "Install") else listOf("Reset Linux", "Health check", "arm64-v8a")
+            val expected = when (p) {
+                Panel.Projects -> if ("Create" in seen) listOf("Servers") else listOf("Install") // without tmux it offers to install it
+                Panel.Files -> listOf("Terminal here", "Import")
+                Panel.Tools -> listOf("Claude Code", "Install")
+                Panel.System -> listOf("Reset Linux", "Health check", "arm64-v8a", "Clean up")
+                Panel.Clean -> listOf("System")
+            }
             assertTrue("$p showed $seen", seen.containsAll(expected))
         }
         main { app.ui.panel = null }

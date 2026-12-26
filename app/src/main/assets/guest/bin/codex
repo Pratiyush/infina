@@ -1,0 +1,6 @@
+#!/bin/bash
+# Adds a phone alert when Codex finishes or needs you. Your own Codex settings are not changed.
+real=/usr/local/bin/codex
+[ -e $real ] || { echo "Codex is not installed. Run: infina install codex" >&2; exit 127; }
+case "$1" in ""|resume) exec $real -c 'notify=["/opt/infina/bin/infina","notify","Codex is waiting for you"]' "$@" ;; esac
+exec $real "$@"

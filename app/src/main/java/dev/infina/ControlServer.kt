@@ -40,7 +40,7 @@ class ControlServer(private val socketFile: File, private val target: ControlTar
                 val args = read(it)
                 reply(it, when {
                     args == null -> Reply(2, "Request is too large\n")
-                    args.firstOrNull() == "status" -> control(args, target)
+                    args.firstOrNull() in OFF_MAIN -> control(args, target)
                     else -> onMain { control(args, target) }
                 })
             }
@@ -68,5 +68,9 @@ class ControlServer(private val socketFile: File, private val target: ControlTar
         return task.get(5, TimeUnit.SECONDS)
     }
 
-    private companion object { const val MAX_REQUEST = 1_100_000 }
+    private companion object {
+        const val MAX_REQUEST = 1_100_000
+        /** These block, so they must not hold up the interface. */
+        val OFF_MAIN = setOf("status", "tmux-host")
+    }
 }

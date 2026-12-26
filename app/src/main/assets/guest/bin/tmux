@@ -1,0 +1,10 @@
+#!/bin/bash
+# Android ends a terminal's programs when its tab closes, so the app runs the tmux server separately.
+# This makes sure that server is up, then hands over to the real tmux.
+real=/usr/bin/tmux
+[ -x $real ] || { echo "tmux is not installed. Run: infina install tmux" >&2; exit 127; }
+case "$1" in -*) exec $real "$@" ;; esac
+if [ -z "$TMUX" ] && ! $real has-session 2>/dev/null; then
+  . /opt/infina/lib/common.sh; app tmux-host >/dev/null || echo "This session will end when its tab closes." >&2
+fi
+exec $real "$@"

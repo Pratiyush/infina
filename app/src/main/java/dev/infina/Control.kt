@@ -1,8 +1,10 @@
 package dev.infina
 
+private val PANELS = Panel.entries.associateBy { it.name.lowercase() }
+
 class Reply(val code: Int, val text: String)
 
-/** What the `infina` command may ask the app to do. Called on the main thread, except [status]. */
+/** What the `infina` command may ask the app to do. Called on the main thread, except where noted. */
 interface ControlTarget {
     fun status(): String
     /** Number, title, and whether it is the visible one. */
@@ -13,6 +15,9 @@ interface ControlTarget {
     var fontSize: Int
     fun copy(text: String)
     fun show(panel: Panel)
+    fun notify(text: String)
+    /** Blocking, called off the main thread. */
+    fun startTmux(): Boolean
 }
 
 /** Parses requests from inside Linux. Destructive actions are deliberately absent: they need a tap. */
@@ -42,10 +47,11 @@ fun control(args: List<String>, target: ControlTarget): Reply {
             ok("Text size ${target.fontSize}")
         }
         "copy" -> rest.firstOrNull()?.takeIf { it.isNotEmpty() }?.let { target.copy(it); ok() } ?: bad("Nothing to copy")
+        "tmux-host" -> if (target.startTmux()) ok() else Reply(1, "tmux did not start\n")
+        "notify" -> rest.joinToString(" ").takeIf { it.isNotBlank() }?.let { target.notify(it); ok() } ?: bad("usage: infina notify TEXT")
         "show" -> when (rest.firstOrNull()) {
-            "tools" -> { target.show(Panel.Tools); ok() }
-            "system" -> { target.show(Panel.System); ok() }
-            else -> bad("usage: infina show tools|system")
+            in PANELS -> { target.show(PANELS.getValue(rest[0])); ok() }
+            else -> bad("usage: infina show ${PANELS.keys.joinToString("|")}")
         }
         else -> bad("Unknown request")
     }

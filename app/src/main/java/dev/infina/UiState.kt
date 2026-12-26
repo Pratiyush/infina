@@ -6,13 +6,17 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
-enum class Panel { Tools, System }
+enum class Panel { Projects, Files, Tools, System, Clean }
 
 /** Screen state that both the interface and the `infina` command can change. Main thread only. */
 class UiState(context: Context) {
     private val prefs = context.getSharedPreferences("terminal", Context.MODE_PRIVATE)
     /** The open panel, or null while the terminal is showing. */
     var panel by mutableStateOf<Panel?>(null)
+    /** Projects open when the app last stopped, so they can be offered again. */
+    var lastOpen: Set<String>
+        get() = prefs.getStringSet("open", emptySet()).orEmpty().toSet()
+        set(v) = prefs.edit().putStringSet("open", v).apply()
     var fontSize by mutableIntStateOf(FontSize.clamp(prefs.getInt("fontSize", FontSize.DEFAULT)))
         private set
 

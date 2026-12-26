@@ -1,5 +1,6 @@
 package dev.infina
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.util.Log
@@ -8,6 +9,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -24,6 +26,8 @@ class MainActivity : ComponentActivity() {
     private val app get() = application as InfinaApp
     var setup by mutableStateOf<Setup>(Setup.Working)
         private set
+    /** Projects that were open when Android closed the app. */
+    var stoppedProjects by mutableStateOf<Set<String>>(emptySet())
     private var installing = false
     /** Set by the terminal screen while it is showing. */
     var terminal: TerminalView? = null
@@ -54,7 +58,20 @@ class MainActivity : ComponentActivity() {
 
     private fun ready() {
         setup = Setup.Ready
-        if (app.sessions.tabs.isEmpty()) app.sessions.open()
+        if (app.sessions.tabs.isNotEmpty()) return
+        // Android may have closed the app with projects open. Offer them instead of an empty shell.
+        val lost = if (app.tmux.isRunning) emptySet() else app.ui.lastOpen
+        if (lost.isEmpty()) app.sessions.open() else { stoppedProjects = lost; app.ui.panel = Panel.Projects }
+    }
+
+    override fun onStart() { super.onStart(); app.alerts.appVisible = true; app.alerts.clear() }
+    override fun onStop() { app.alerts.appVisible = false; super.onStop() }
+
+    private val askNotifications = registerForActivityResult(ActivityResultContracts.RequestPermission()) { app.alerts.enable(it) }
+    fun toggleAlerts() {
+        if (app.alerts.enabled) app.alerts.enable(false)
+        else if (app.alerts.allowed()) app.alerts.enable(true)
+        else askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 
     /** Opens a terminal showing an infina command, and waits so the result can be read. */
@@ -69,6 +86,7 @@ class MainActivity : ComponentActivity() {
         app.ui.panel = null
         setup = Setup.Working
         app.sessions.tabs.toList().forEach(app.sessions::close)
+        app.tmux.stop()
         thread(name = "reset") {
             val result = runCatching {
                 check(app.linux.awaitQuiet()) { getString(R.string.still_running) }

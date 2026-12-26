@@ -17,6 +17,18 @@ fun parseTools(tsv: String) = tsv.lineSequence().mapNotNull { line ->
     if (f.size < 8) null else Tool(f[0], f[1], f[2] == "installed", f[3], f[4].toIntOrNull() ?: 0, f[5], f[6], f[7])
 }.toList()
 
+class Project(val name: String, val branch: String, val changes: Int, val running: Boolean)
+
+/** Reads `infina projects --tsv`. */
+fun parseProjects(tsv: String) = tsv.lineSequence().map { it.split('\t') }.filter { it.size == 4 }
+    .map { Project(it[0], it[1], it[2].trim().toIntOrNull() ?: 0, it[3] == "1") }.toList()
+
+class CleanItem(val id: String, val kind: String, val kb: Long, val title: String, val why: String)
+
+/** Reads `infina clean --tsv`. Anything not clearly removable is treated as kept. */
+fun parseClean(tsv: String) = tsv.lineSequence().map { it.split('\t') }.filter { it.size == 5 }
+    .map { CleanItem(it[0], if (it[1] == "safe" || it[1] == "ask") it[1] else "keep", it[2].toLongOrNull() ?: 0, it[3], it[4]) }.toList()
+
 class Storage(val usedMb: Long, val freeMb: Long)
 
 /** Facts about the Linux environment. Everything here blocks, so call it off the main thread. */
