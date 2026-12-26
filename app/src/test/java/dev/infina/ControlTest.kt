@@ -18,6 +18,13 @@ class ControlTest {
         var alert: String? = null; var tmux = true
         override fun notify(text: String) { alert = text }
         override fun startTmux() = tmux
+        override fun themes() = listOf("nord", "gruvbox")
+        override var theme = "nord"
+        override fun setTheme(id: String) = (id in themes()).also { if (it) theme = id }
+        var said = ""; var called = ""; var visible = true
+        override fun petSay(text: String) { said = text }
+        override fun petName(name: String) { called = name }
+        override fun petShow(on: Boolean) { visible = on }
     }
     private val f = Fake()
     private fun run(vararg a: String) = control(a.toList(), f)
@@ -55,6 +62,14 @@ class ControlTest {
     @Test fun cleanupTreatsAnythingUnclearAsKept() {
         val c = parseClean("apt\tsafe\t2048\tPackages\tagain\nx\tweird\t1\tX\ty\nbroken line\nw\task\t10\tW\tz\n")
         assertEquals(listOf("safe", "keep", "ask"), c.map { it.kind })
+    }
+
+    @Test fun themeAndPet() {
+        assertEquals("nord\n", run("theme").text); assertEquals("* nord\n  gruvbox\n", run("theme", "list").text)
+        assertEquals("gruvbox\n", run("theme", "next").text); assertEquals("nord\n", run("theme", "next").text)
+        assertEquals(1, run("theme", "set", "../x").code); assertEquals(0, run("theme", "set", "gruvbox").code); assertEquals("gruvbox", f.theme)
+        run("pet", "say", "hello", "there"); assertEquals("hello there", f.said)
+        run("pet", "name", "Kiwi"); assertEquals("Kiwi", f.called); run("pet", "hide"); assertFalse(f.visible); assertEquals(2, run("pet", "fly").code)
     }
 
     @Test fun projectNames() {

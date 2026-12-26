@@ -90,6 +90,9 @@ class SessionManager(
         open(listOf("/bin/bash", "-lc", "exec infina new \"\$1\"", "infina", nameOrAddress), name, name)
     }
 
+    /** Gives open terminals the new theme's colours. */
+    fun recolour() = tabs.forEach { t -> t.session.emulator?.let { it.mColors.reset(); onRedraw?.invoke(t.session) } }
+
     fun updateService() {
         saveOpen(tabs.mapNotNull { it.project }.toSet())
         SessionService.update(context, tabs.isNotEmpty() || projectsRunning())

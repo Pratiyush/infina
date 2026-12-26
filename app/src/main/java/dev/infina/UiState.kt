@@ -6,7 +6,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
-enum class Panel { Projects, Agents, Files, Tools, System, Clean }
+enum class Panel { Projects, Agents, Files, Tools, System, Clean, Look }
 
 /** Screen state that both the interface and the `infina` command can change. Main thread only. */
 class UiState(context: Context) {

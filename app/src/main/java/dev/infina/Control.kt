@@ -16,6 +16,12 @@ interface ControlTarget {
     fun copy(text: String)
     fun show(panel: Panel)
     fun notify(text: String)
+    fun themes(): List<String>
+    val theme: String
+    fun setTheme(id: String): Boolean
+    fun petSay(text: String)
+    fun petName(name: String)
+    fun petShow(on: Boolean)
     /** Blocking, called off the main thread. */
     fun startTmux(): Boolean
 }
@@ -49,6 +55,25 @@ fun control(args: List<String>, target: ControlTarget): Reply {
         "copy" -> rest.firstOrNull()?.takeIf { it.isNotEmpty() }?.let { target.copy(it); ok() } ?: bad("Nothing to copy")
         "tmux-host" -> if (target.startTmux()) ok() else Reply(1, "tmux did not start\n")
         "notify" -> rest.joinToString(" ").takeIf { it.isNotBlank() }?.let { target.notify(it); ok() } ?: bad("usage: infina notify TEXT")
+        "theme" -> when (rest.firstOrNull() ?: "current") {
+            "current" -> ok(target.theme)
+            "list" -> ok(target.themes().joinToString("\n") { if (it == target.theme) "* $it" else "  $it" })
+            "next" -> { val all = target.themes(); target.setTheme(all[(all.indexOf(target.theme) + 1) % all.size]); ok(target.theme) }
+            "set" -> {
+                val id = rest.getOrNull(1).orEmpty()
+                if (target.setTheme(id)) ok(id) else Reply(1, "There is no theme called '$id'. See: infina theme list\n")
+            }
+            else -> bad("usage: infina theme list|current|next|set NAME")
+        }
+        "pet" -> {
+            val text = rest.drop(1).joinToString(" ")
+            when (rest.firstOrNull()) {
+                "say" -> { target.petSay(text); ok() }
+                "name" -> { target.petName(text); ok() }
+                "show", "hide" -> { target.petShow(rest[0] == "show"); ok() }
+                else -> bad("usage: infina pet say TEXT|name NAME|show|hide")
+            }
+        }
         "show" -> when (rest.firstOrNull()) {
             in PANELS -> { target.show(PANELS.getValue(rest[0])); ok() }
             else -> bad("usage: infina show ${PANELS.keys.joinToString("|")}")

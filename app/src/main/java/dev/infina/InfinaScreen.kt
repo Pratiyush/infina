@@ -1,6 +1,5 @@
 package dev.infina
 
-import android.graphics.Typeface
 import android.view.HapticFeedbackConstants
 import android.view.KeyEvent
 import android.view.inputmethod.InputMethodManager
@@ -13,9 +12,10 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
@@ -28,9 +28,6 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -57,26 +54,13 @@ fun InfinaScreen(activity: MainActivity, app: InfinaApp) {
 
 @Composable
 private fun Message(title: String, detail: String? = null, button: String? = null, onClick: () -> Unit = {}) {
-    Column(Modifier.fillMaxSize().background(Palette.background).padding(24.dp), Arrangement.Center, Alignment.CenterHorizontally) {
-        Label(title, Palette.text, 18)
-        if (detail != null) { Spacer(Modifier.height(12.dp)); Label(detail, Palette.dim, 14, lines = 8) }
-        if (button != null) {
-            Spacer(Modifier.height(20.dp))
-            TextButton(button, onClick = onClick)
-        }
+    Column(Modifier.fillMaxSize().background(Palette.background).padding(24.dp), Arrangement.spacedBy(16.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
+        StillParrot(90.dp)
+        Label(title, Palette.text, 18, bold = true)
+        if (detail != null) Note(detail, Palette.dim, 14, lines = 8)
+        if (button != null) MainButton(button, onClick)
     }
 }
-
-@Composable
-internal fun TextButton(text: String, color: Color = Palette.accent, onClick: () -> Unit) {
-    Box(Modifier.heightIn(min = 48.dp).background(Palette.key).clickable(role = Role.Button, onClick = onClick).padding(horizontal = 16.dp), Alignment.Center) {
-        Label(text, color, 15)
-    }
-}
-
-@Composable
-internal fun Label(text: String, color: Color, size: Int = 14, modifier: Modifier = Modifier, lines: Int = 1) =
-    BasicText(text, modifier, TextStyle(color, size.sp, fontFamily = FontFamily.Monospace), maxLines = lines, overflow = TextOverflow.Ellipsis)
 
 @Composable
 private fun TerminalScreen(activity: MainActivity, sessions: SessionManager, ui: UiState) {
@@ -98,7 +82,7 @@ private fun TerminalScreen(activity: MainActivity, sessions: SessionManager, ui:
                 TerminalView(c, null).apply {
                     setTerminalViewClient(client)
                     setTextSize(px)
-                    setTypeface(Typeface.MONOSPACE)
+                    setTypeface(c.resources.getFont(R.font.jetbrains_mono_regular))
                     isFocusable = true
                     isFocusableInTouchMode = true
                     defaultFocusHighlightEnabled = false
@@ -128,37 +112,26 @@ private fun TerminalScreen(activity: MainActivity, sessions: SessionManager, ui:
 
 @Composable
 private fun TabBar(sessions: SessionManager, onMenu: () -> Unit, onNew: () -> Unit) {
-    Row(Modifier.fillMaxWidth().height(44.dp).background(Palette.bar), verticalAlignment = Alignment.CenterVertically) {
-        Row(Modifier.weight(1f).horizontalScroll(rememberScrollState())) {
+    Row(Modifier.fillMaxWidth().height(52.dp).background(Palette.bar).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        GlyphButton(Icon.Menu, stringResource(R.string.tools_and_system), onClick = onMenu)
+        Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(4.dp)) {
             sessions.tabs.forEach { tab ->
                 val on = tab === sessions.current
                 val name = stringResource(R.string.terminal_tab, tab.number)
-                val close = stringResource(R.string.close_terminal, tab.number)
-                Row(Modifier.fillMaxHeight().background(if (on) Palette.background else Palette.bar), verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        Modifier.fillMaxHeight().widthIn(min = 56.dp, max = 180.dp)
-                            .selectable(on, role = Role.Tab) { sessions.select(tab) }
-                            .semantics { contentDescription = name }.padding(start = 14.dp),
-                        Alignment.CenterStart,
-                    ) { Label("${tab.number}  ${tab.title ?: tab.label}", if (on) Palette.text else Palette.dim) }
-                    if (on) Box(
-                        Modifier.fillMaxHeight().width(44.dp).clickable(role = Role.Button) { sessions.close(tab) }
-                            .semantics { contentDescription = close },
-                        Alignment.Center,
-                    ) { Label("×", Palette.dim, 18) }
+                Row(Modifier.height(44.dp).clip(ButtonShape).background(if (on) Palette.key else Color.Transparent), verticalAlignment = Alignment.CenterVertically) {
+                    Row(
+                        Modifier.fillMaxHeight().widthIn(min = 56.dp, max = 180.dp).selectable(on, role = Role.Tab) { sessions.select(tab) }
+                            .semantics { contentDescription = name }.padding(start = 14.dp, end = if (on) 0.dp else 14.dp),
+                        Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
+                    ) {
+                        Label("${tab.number}", if (on) Palette.accent else Palette.dim, 13, bold = on)
+                        Label(tab.title ?: tab.label, if (on) Palette.text else Palette.dim)
+                    }
+                    if (on) GlyphButton(Icon.Close, stringResource(R.string.close_terminal, tab.number), Palette.dim) { sessions.close(tab) }
                 }
             }
         }
-        val menu = stringResource(R.string.tools_and_system)
-        Box(
-            Modifier.size(48.dp, 44.dp).clickable(role = Role.Button, onClick = onMenu).semantics { contentDescription = menu },
-            Alignment.Center,
-        ) { Label("≡", Palette.accent, 20) }
-        val new = stringResource(R.string.new_terminal)
-        Box(
-            Modifier.size(48.dp, 44.dp).clickable(role = Role.Button, onClick = onNew).semantics { contentDescription = new },
-            Alignment.Center,
-        ) { Label("+", Palette.accent, 20) }
+        GlyphButton(Icon.Plus, stringResource(R.string.new_terminal), onClick = onNew)
     }
 }
 
@@ -203,7 +176,7 @@ private fun Key(label: String, description: String, sticky: Sticky? = null, repe
         }
     }
     Box(
-        Modifier.fillMaxHeight().widthIn(min = 44.dp).padding(horizontal = 2.dp, vertical = 4.dp)
+        Modifier.fillMaxHeight().widthIn(min = 46.dp).padding(horizontal = 2.dp, vertical = 5.dp).clip(RoundedCornerShape(10.dp))
             .background(if (active) Palette.accent else Palette.key).then(gesture)
             .semantics {
                 contentDescription = description
@@ -213,7 +186,7 @@ private fun Key(label: String, description: String, sticky: Sticky? = null, repe
             }.padding(horizontal = 10.dp),
         Alignment.Center,
     ) {
-        Label(if (sticky == Sticky.Locked) "$label•" else label, if (active) Palette.bar else Palette.text)
+        Label(if (sticky == Sticky.Locked) "$label•" else label, if (active) Palette.onAccent else Palette.text)
     }
 }
 

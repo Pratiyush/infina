@@ -1,25 +1,66 @@
 package dev.infina
 
+import android.content.Context
+import android.util.Log
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
-import java.util.Properties
+import com.termux.terminal.TerminalColors
+import java.io.File
+import java.io.IOException
 
-/** Tokyo Night, as defined by Omarchy (MIT). The app and the terminal share these values. */
+/** Colours of the current theme. Reading one while drawing makes that piece follow theme changes. */
 object Palette {
-    val background = Color(0xFF1A1B26)
-    val bar = Color(0xFF13141C)
-    val key = Color(0xFF24283B)
-    val text = Color(0xFFC0CAF5)
-    val dim = Color(0xFF8089B3)
-    val accent = Color(0xFF7AA2F7)
-    val good = Color(0xFF9ECE6A)
-    val warning = Color(0xFFE0AF68)
-    val danger = Color(0xFFF7768E)
+    var theme by mutableStateOf(Theme("plain", false, mapOf("background" to 0x1A1B26, "foreground" to 0xC0CAF5)))
+    private fun of(c: Int) = Color(0xFF000000 or c.toLong())
+    val background get() = of(theme.background)
+    val bar get() = of(theme.surface)
+    val key get() = of(theme.raised)
+    val text get() = of(theme.text)
+    val dim get() = of(theme.dim)
+    val accent get() = of(theme.accent)
+    val onAccent get() = of(theme.onAccent)
+    val good get() = of(theme.good)
+    val warning get() = of(theme.warning)
+    val danger get() = of(theme.danger)
+}
 
-    fun terminal() = Properties().apply {
-        this["background"] = "#1a1b26"; this["foreground"] = "#c0caf5"; this["cursor"] = "#7aa2f7"
-        listOf(
-            "#414868", "#f7768e", "#9ece6a", "#e0af68", "#7aa2f7", "#ad8ee6", "#449dab", "#a9b1d6",
-            "#565f89", "#ff7a93", "#b9f27c", "#ff9e64", "#7da6ff", "#bb9af7", "#0db9d7", "#c0caf5",
-        ).forEachIndexed { i, c -> this["color$i"] = c }
+/** Omarchy's themes shipped with the app, plus the user's own in ~/.config/infina/themes/NAME/colors.toml. */
+class Themes(private val context: Context, private val home: File, private val onChange: () -> Unit) {
+    private val prefs = context.getSharedPreferences("look", Context.MODE_PRIVATE)
+
+    fun list(): List<Theme> {
+        val shipped = context.assets.list(SHIPPED).orEmpty().mapNotNull { id ->
+            try { Theme.parse(id, context.assets.open("$SHIPPED/$id/colors.toml").use { it.reader().readText() }) } catch (e: IOException) { null }
+        }
+        val own = File(home, ".config/infina/themes").listFiles().orEmpty().mapNotNull { dir ->
+            val file = File(dir, "colors.toml")
+            if (!NAME.matches(dir.name) || !file.isFile || file.length() > 65536) return@mapNotNull null
+            try { Theme.parse(dir.name, file.readText()) } catch (e: IOException) { null }
+        }
+        return (shipped.filter { s -> own.none { it.id == s.id } } + own).sortedWith(compareBy({ it.isLight }, { it.id != DEFAULT }, { it.id }))
+    }
+
+    fun load() = apply(list().let { all -> all.firstOrNull { it.id == prefs.getString("theme", DEFAULT) } ?: all.firstOrNull { it.id == DEFAULT } })
+
+    fun set(id: String): Boolean {
+        val theme = list().firstOrNull { it.id == id } ?: return false
+        prefs.edit().putString("theme", id).apply()
+        apply(theme)
+        return true
+    }
+
+    private fun apply(theme: Theme?) {
+        if (theme == null) { Log.e("Infina", "no theme could be read"); return }
+        Palette.theme = theme
+        TerminalColors.COLOR_SCHEME.updateWith(theme.terminal())
+        onChange()
+    }
+
+    private companion object {
+        const val SHIPPED = "guest/themes"
+        const val DEFAULT = "tokyo-night"
+        val NAME = Regex("[A-Za-z0-9_][A-Za-z0-9._+-]*")
     }
 }

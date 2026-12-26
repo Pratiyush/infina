@@ -9,3 +9,9 @@
 | Tokyo Night palette values | https://github.com/omacom/omarchy | MIT |
 
 Local changes to the Termux modules: build files, and `TerminalView.getActiveSelectedText()`.
+
+| Asset | Source | Licence |
+|---|---|---|
+| Theme colours in `app/src/main/assets/guest/themes/` | https://github.com/omacom/omarchy at `9535cd2` | MIT |
+| JetBrains Mono 2.304 | https://github.com/JetBrains/JetBrainsMono | OFL 1.1, see `JetBrainsMono-OFL.txt` |
+| Parrot sprites | AI-generated for this project with FLUX 3 Image Klein, run locally by `tools/parrot/render.py`, then converted by `sprites.py` | FLUX Kommunity licence: commercial use of outputs under US$5M yearly revenue. Images must be reviewed by a person before release, and disclosed as AI-generated where the law requires it |

@@ -109,6 +109,30 @@ Your home folder (/root) is kept: projects, SSH keys, settings and agent logins.
     <string name="usage_over">%1$s: has reset since the last reading</string>
     <string name="usage_read">Read %1$s</string>
     <string name="usage_none">Plan limits appear after this agent has answered once on a subscription.</string>
+    <string name="look">Appearance</string>
+    <string name="installed">Installed</string>
+    <string name="text_size">Text size %1$d</string>
+    <string name="pet_hide">Hide the parrot</string>
+    <string name="pet_show">Show the parrot</string>
+    <string name="pet_low">Only %1$d MB left on the phone! Try Clean up.</string>
+    <string name="pet_morning">Good morning! %1$s is ready to build.</string>
+    <string name="pet_day">Squawk! What are we making today?</string>
+    <string name="pet_evening">Good evening! One more commit?</string>
+    <string name="pet_night">Zzz… oh! It is late. Rest is good too.</string>
+    <string name="pet_crowded">%1$d of 32 processes are in use. Android may stop some. Close something?</string>
+    <string name="pet_working">%1$s is working in %2$s.</string>
+    <string name="pet_idle">%1$s is open and waiting for you.</string>
+    <string name="pet_stopped">Android closed %1$s. Tap it below to carry on.</string>
+    <string name="pet_quiet">Nothing is running. All quiet on my perch!</string>
+    <string-array name="pet_tips">
+        <item>Swipe left and you are in the terminal.</item>
+        <item>Type a in a terminal to call your agent.</item>
+        <item>Tap Ctrl twice and it stays pressed.</item>
+        <item>Long-press an app to pin it to the top.</item>
+        <item>Try infina theme next. I like all of them.</item>
+        <item>Polly wants a clean git status.</item>
+        <item>Hold me and I repeat the last thing I said. Parrot!</item>
+    </string-array>
     <plurals name="sessions_running">
         <item quantity="one">%1$d terminal open</item>
         <item quantity="other">%1$d terminals open</item>

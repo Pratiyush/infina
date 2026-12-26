@@ -142,3 +142,12 @@ remove_worktree() {
   git -C "$1" worktree remove -- "$2" >&2 || return
   [ -z "$b" ] || git -C "$1" branch -d -- "$b" >&2 || echo "The branch $b was kept because it is not merged." >&2
 }
+
+# What is working right now: project and program, one line per tmux pane.
+running_list() {
+  [ -x $TMUX_REAL ] || return 0
+  local tsv=; [ "$1" = --tsv ] && tsv=1
+  $TMUX_REAL list-panes -a -F '#{session_name}	#{pane_current_command}' 2>/dev/null | sort -u | while IFS=$'\t' read -r s c; do
+    if [ -n "$tsv" ]; then printf '%s\t%s\n' "$s" "$c"; else case "$c" in bash|sh|zsh) ;; *) echo "$s: $c" ;; esac; fi
+  done
+}

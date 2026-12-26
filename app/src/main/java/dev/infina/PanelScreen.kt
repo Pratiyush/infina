@@ -14,14 +14,17 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
@@ -37,26 +40,15 @@ fun PanelScreen(activity: MainActivity, app: InfinaApp, panel: Panel) {
     val view = LocalView.current
     // The terminal's keyboard would cover half the panel, and nothing here takes typing.
     LaunchedEffect(panel) { view.windowInsetsController?.hide(WindowInsets.Type.ime()) }
-    BackHandler { app.ui.panel = null }
+    BackHandler { app.ui.panel = if (panel == Panel.Clean || panel == Panel.Look) Panel.System else null }
+    val sub = panel == Panel.Clean || panel == Panel.Look
     Column(Modifier.fillMaxSize().background(Palette.background)) {
-        Row(Modifier.fillMaxWidth().height(48.dp).background(Palette.bar), verticalAlignment = Alignment.CenterVertically) {
-            val back = stringResource(R.string.back)
-            Box(Modifier.size(48.dp).clickable(role = Role.Button) { app.ui.panel = null }.semantics { contentDescription = back }, Alignment.Center) {
-                Label("←", Palette.accent, 20)
-            }
-            val shown = if (panel == Panel.Clean) Panel.System else panel
-            Row(Modifier.horizontalScroll(rememberScrollState())) {
-                for ((p, name) in listOf(Panel.Projects to R.string.projects, Panel.Agents to R.string.agents, Panel.Files to R.string.files, Panel.Tools to R.string.tools, Panel.System to R.string.system)) {
-                    Box(
-                        Modifier.fillMaxHeight().background(if (p == shown) Palette.background else Palette.bar)
-                            .selectable(p == shown, role = Role.Tab) { app.ui.panel = p }.padding(horizontal = 12.dp),
-                        Alignment.Center,
-                    ) { Label(stringResource(name), if (p == shown) Palette.text else Palette.dim, 15) }
-                }
-            }
+        Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            GlyphButton(Icon.Back, stringResource(R.string.back)) { app.ui.panel = if (sub) Panel.System else null }
+            Label(stringResource(panel.title), Palette.text, 20, Modifier.padding(start = 4.dp).semantics { heading() }, bold = true)
         }
         val c = confirm
-        Box(Modifier.fillMaxSize()) {
+        Box(Modifier.weight(1f).fillMaxWidth()) {
             // The screen stays alive under the question. Replacing it would lose its place and cancel
             // the work the question is about.
             Box(Modifier.fillMaxSize().then(if (c == null) Modifier else Modifier.clearAndSetSemantics {})) {
@@ -64,6 +56,7 @@ fun PanelScreen(activity: MainActivity, app: InfinaApp, panel: Panel) {
                     Panel.Projects -> ProjectsView(activity, app)
                     Panel.Agents -> AgentsView(activity, app)
                     Panel.Files -> FilesView(activity, app) { confirm = it }
+                    Panel.Look -> LookView(app)
                     Panel.Clean -> CleanView(activity, app) { confirm = it }
                     Panel.Tools -> ToolsView(activity, app) { confirm = it }
                     Panel.System -> SystemView(activity, app) { confirm = it }
@@ -72,6 +65,35 @@ fun PanelScreen(activity: MainActivity, app: InfinaApp, panel: Panel) {
             if (c != null) {
                 BackHandler { confirm = null }
                 ConfirmView(c) { confirm = null }
+            }
+        }
+        NavBar(panel) { app.ui.panel = it }
+    }
+}
+
+private val Panel.title get() = when (this) {
+    Panel.Projects -> R.string.projects
+    Panel.Agents -> R.string.agents
+    Panel.Files -> R.string.files
+    Panel.Tools -> R.string.tools
+    Panel.System -> R.string.system
+    Panel.Clean -> R.string.clean_up
+    Panel.Look -> R.string.look
+}
+
+/** At the bottom, within reach of a thumb. */
+@Composable
+private fun NavBar(panel: Panel, onGo: (Panel) -> Unit) {
+    val shown = if (panel == Panel.Clean || panel == Panel.Look) Panel.System else panel
+    Row(Modifier.fillMaxWidth().background(Palette.bar).padding(horizontal = 4.dp, vertical = 6.dp)) {
+        for ((p, icon) in listOf(Panel.Projects to Icon.Projects, Panel.Agents to Icon.Agents, Panel.Files to Icon.Files, Panel.Tools to Icon.Tools, Panel.System to Icon.System)) {
+            val on = p == shown
+            Column(
+                Modifier.weight(1f).heightIn(min = 52.dp).clip(ButtonShape).selectable(on, role = Role.Tab) { onGo(p) }.padding(vertical = 4.dp),
+                Arrangement.spacedBy(3.dp, Alignment.CenterVertically), Alignment.CenterHorizontally,
+            ) {
+                Box(Modifier.clip(CircleShape).background(if (on) Palette.key else Color.Transparent).padding(horizontal = 16.dp, vertical = 4.dp)) { Glyph(icon, if (on) Palette.accent else Palette.dim) }
+                Label(stringResource(p.title), if (on) Palette.text else Palette.dim, 11, bold = on)
             }
         }
     }
@@ -84,12 +106,12 @@ private fun ConfirmView(c: Confirm, onCancel: () -> Unit) {
             .verticalScroll(rememberScrollState()).padding(20.dp),
         Arrangement.spacedBy(16.dp),
     ) {
-        Label(c.title, Palette.text, 18, lines = 3)
-        Label(c.detail, Palette.text, lines = 20)
-        if (c.note.isNotEmpty()) Label(c.note, Palette.warning, lines = 8)
+        Label(c.title, Palette.text, 20, lines = 3, bold = true)
+        Note(c.detail, Palette.text, lines = 20)
+        if (c.note.isNotEmpty()) Note(c.note, Palette.warning, lines = 8)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             TextButton(stringResource(R.string.cancel), Palette.text, onCancel)
-            TextButton(c.button, if (c.danger) Palette.danger else Palette.accent) { onCancel(); c.action() }
+            if (c.danger) TextButton(c.button, Palette.danger) { onCancel(); c.action() } else MainButton(c.button) { onCancel(); c.action() }
         }
     }
 }
@@ -103,8 +125,9 @@ private fun ToolsView(activity: MainActivity, app: InfinaApp, ask: (Confirm) -> 
             .let { free = it.first; tools = it.second }
     }
     val list = tools ?: return Box(Modifier.padding(20.dp)) { Label(stringResource(R.string.loading), Palette.dim) }
-    if (list.isEmpty()) return Box(Modifier.padding(20.dp)) { Label(stringResource(R.string.linux_not_answering), Palette.warning, lines = 4) }
-    LazyColumn(Modifier.fillMaxSize()) {
+    if (list.isEmpty()) return Box(Modifier.padding(20.dp)) { Note(stringResource(R.string.linux_not_answering), Palette.warning, lines = 4) }
+    var opened by remember { mutableStateOf<String?>(null) }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         items(list, key = { it.id }) { t ->
             val install = stringResource(if (t.installed) R.string.update else R.string.install)
             val remove = stringResource(R.string.remove)
@@ -115,14 +138,24 @@ private fun ToolsView(activity: MainActivity, app: InfinaApp, ask: (Confirm) -> 
             val askRemove = Confirm(stringResource(R.string.remove_title, t.name), stringResource(R.string.remove_detail), "", remove, true) {
                 activity.runInTab(t.id, "remove", t.id)
             }
-            Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Label(t.name, if (t.installed) Palette.good else Palette.text, 15)
-                    Label(if (t.installed) t.version.ifEmpty { t.about } else "${stringResource(R.string.size_mb, t.sizeMb)}  ${t.about}", Palette.dim, 12, lines = 2)
+            Column(
+                Modifier.fillMaxWidth().clip(CardShape).background(Palette.bar)
+                    .clickable(enabled = t.installed, role = Role.Button) { opened = if (opened == t.id) null else t.id }.padding(16.dp),
+                Arrangement.spacedBy(12.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f), Arrangement.spacedBy(3.dp)) {
+                        Label(t.name, Palette.text, 16, bold = true)
+                        Note(t.about, Palette.dim, 13, lines = 2)
+                        Label(if (t.installed) t.version.ifEmpty { stringResource(R.string.installed) } else stringResource(R.string.size_mb, t.sizeMb), if (t.installed) Palette.good else Palette.dim, 12)
+                    }
+                    Spacer(Modifier.width(10.dp))
+                    if (t.installed) Glyph(Icon.Check, Palette.good) else TextButton(install) { ask(askInstall) }
                 }
-                Spacer(Modifier.width(8.dp))
-                TextButton(install) { ask(askInstall) }
-                if (t.installed) { Spacer(Modifier.width(6.dp)); TextButton(remove, Palette.dim) { ask(askRemove) } }
+                if (opened == t.id) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(install) { ask(askInstall) }
+                    TextButton(remove, Palette.danger) { ask(askRemove) }
+                }
             }
         }
     }
@@ -138,32 +171,36 @@ private fun SystemView(activity: MainActivity, app: InfinaApp, ask: (Confirm) ->
     LaunchedEffect(Unit) { debian = withContext(Dispatchers.IO) { app.linux.run("cat", "/etc/debian_version", seconds = 10)?.trim() } ?: broken }
     LaunchedEffect(Unit) { storage = withContext(Dispatchers.IO) { app.linux.storage() } }
     LaunchedEffect(Unit) { while (true) { processes = withContext(Dispatchers.IO) { app.linux.processes() }; delay(3000) } }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), Arrangement.spacedBy(10.dp)) {
-        Fact(R.string.status_debian, debian)
-        Fact(R.string.status_cpu, Build.SUPPORTED_ABIS.first())
-        Fact(R.string.status_storage, storage?.let { stringResource(R.string.size_mb, it.usedMb) } ?: wait)
-        Fact(R.string.status_free, storage?.let { stringResource(R.string.size_mb, it.freeMb) } ?: wait)
-        Fact(R.string.status_processes, stringResource(R.string.of_limit, processes, LinuxSystem.PROCESS_LIMIT))
-        Row(Modifier.padding(top = 6.dp), Arrangement.spacedBy(12.dp)) {
-            val check = stringResource(R.string.health_check)
-            TextButton(check) { activity.runInTab("doctor", "doctor") }
+    val reset = Confirm(stringResource(R.string.reset_title), stringResource(R.string.reset_detail), "", stringResource(R.string.reset_confirm), true, activity::resetLinux)
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), Arrangement.spacedBy(12.dp)) {
+        Card {
+            Fact(R.string.status_debian, debian)
+            Fact(R.string.status_cpu, Build.SUPPORTED_ABIS.first())
+            Fact(R.string.status_storage, storage?.let { stringResource(R.string.size_mb, it.usedMb) } ?: wait)
+            Fact(R.string.status_free, storage?.let { stringResource(R.string.size_mb, it.freeMb) } ?: wait)
+            Fact(R.string.status_processes, stringResource(R.string.of_limit, processes, LinuxSystem.PROCESS_LIMIT))
+        }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            TextButton(stringResource(R.string.look)) { app.ui.panel = Panel.Look }
+            TextButton(stringResource(R.string.clean_up)) { app.ui.panel = Panel.Clean }
+            TextButton(stringResource(R.string.health_check)) { activity.runInTab("doctor", "doctor") }
             TextButton(stringResource(R.string.repair)) { activity.runInTab("repair", "doctor", "--fix") }
         }
-        TextButton(stringResource(R.string.clean_up)) { app.ui.panel = Panel.Clean }
-        TextButton(stringResource(if (app.alerts.enabled) R.string.alerts_on else R.string.alerts_off)) { activity.toggleAlerts() }
-        Label(stringResource(R.string.alerts_detail), Palette.dim, 12, lines = 4)
-        TextButton(stringResource(if (activity.isHome) R.string.home_on else R.string.home_off)) { activity.toggleHome() }
-        Label(stringResource(R.string.home_detail), Palette.dim, 12, lines = 6)
-        val reset = Confirm(
-            stringResource(R.string.reset_title), stringResource(R.string.reset_detail), "", stringResource(R.string.reset_confirm), true, activity::resetLinux,
-        )
-        TextButton(stringResource(R.string.reset), Palette.danger) { ask(reset) }
-        Label(stringResource(R.string.boundary), Palette.dim, 12, lines = 20)
+        Card {
+            TextButton(stringResource(if (activity.isHome) R.string.home_on else R.string.home_off)) { activity.toggleHome() }
+            Note(stringResource(R.string.home_detail), Palette.dim, 13)
+            TextButton(stringResource(if (app.alerts.enabled) R.string.alerts_on else R.string.alerts_off)) { activity.toggleAlerts() }
+            Note(stringResource(R.string.alerts_detail), Palette.dim, 13)
+        }
+        Card {
+            Note(stringResource(R.string.boundary), Palette.dim, 13)
+            TextButton(stringResource(R.string.reset), Palette.danger) { ask(reset) }
+        }
     }
 }
 
 @Composable
 private fun Fact(name: Int, value: String) = Row(Modifier.fillMaxWidth()) {
     Label(stringResource(name), Palette.dim, modifier = Modifier.width(140.dp))
-    Label(value, Palette.text, lines = 3)
+    Note(value, Palette.text, lines = 3)
 }

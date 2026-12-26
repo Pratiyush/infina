@@ -19,6 +19,7 @@ Infina: control this phone's Linux environment
   infina agent prompt "TASK"       Start the default agent on a task
   infina agent list | usage       Agents, and how much of each plan is left
   infina default agent [NAME]     Show or choose the default agent
+  infina running                  Agents and commands working in projects now
   infina stop NAME                Close a project's terminals
   infina layout AGENT [AGENT]     Editor, agent and shell in this window (short: tdl)
   infina worktree add|list|remove [BRANCH]    Work on two branches at once (short: ga, gd)
@@ -29,9 +30,11 @@ Infina: control this phone's Linux environment
   infina notify TEXT              Phone alert, shown only while Infina is in the background
   infina tab new [COMMAND..]     Open a terminal, optionally running a command
   infina tab list|switch N|close N
+  infina theme list|current|next|set NAME    One look for the app and terminals
+  infina pet say TEXT|name NAME|show|hide    The parrot on the home screen
   infina font SIZE|+|-|reset     Change text size (8 to 32)
   infina copy                    Copy standard input to the phone's clipboard
-  infina show projects|agents|files|tools|system|clean  Open a screen in the app
+  infina show projects|agents|files|tools|system|clean|look  Open a screen in the app
 
 Resetting Linux needs a tap in the app: infina show system
 U
@@ -40,7 +43,7 @@ U
 cmd="${1:-help}"; [ $# -gt 0 ] && shift
 case "$cmd" in
   help|-h|--help) usage ;;
-  status|tab|font|show|notify) app "$cmd" "$@" ;;
+  status|tab|font|show|notify|theme|pet) app "$cmd" "$@" ;;
   copy) head -c 1000000 | app_stdin copy ;;
   tools) . "$ROOT/lib/tools.sh"; tools_list "$@" ;;
   install) . "$ROOT/lib/tools.sh"; tools_install "$@" ;;
@@ -48,6 +51,7 @@ case "$cmd" in
   doctor) . "$ROOT/lib/doctor.sh"; doctor "$@" ;;
   projects) . "$ROOT/lib/projects.sh"; projects_list "$@" ;;
   new) . "$ROOT/lib/projects.sh"; project_new "$@" ;;
+  running) . "$ROOT/lib/projects.sh"; running_list "$@" ;;
   open) . "$ROOT/lib/projects.sh"; project_open "$@" ;;
   agent) . "$ROOT/lib/agents.sh"; agent_cmd "$@" ;;
   default) [ "$1" = agent ] || { echo "usage: infina default agent [claude|codex]" >&2; exit 2; }

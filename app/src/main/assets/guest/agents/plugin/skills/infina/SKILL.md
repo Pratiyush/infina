@@ -34,6 +34,7 @@ You are in Debian (arm64) on an Android phone, inside the Infina app. It runs th
 | Second branch at once | `infina worktree add BRANCH` |
 | Copy text for the user | `some-command \| infina copy` |
 | Tell the user something finished | `infina notify "text"` |
+| Change the look | `infina theme list`, `infina theme set NAME` |
 | Open another terminal | `infina tab new COMMAND` |
 | Find space to free | `infina clean` (lists only) |
 

@@ -2,7 +2,6 @@ package dev.infina
 
 import android.app.Application
 import android.util.Log
-import com.termux.terminal.TerminalColors
 import dev.infina.runtime.LinuxRuntime
 import dev.infina.runtime.ProotDebianRuntime
 import java.io.File
@@ -21,6 +20,8 @@ class InfinaApp : Application() {
         ) { assets.open("debian.tgz") }
     }
     val alerts by lazy { Alerts(this) }
+    val pet by lazy { Pet(this) }
+    val themes by lazy { Themes(this, File(filesDir, "home")) { sessions.recolour() } }
     val launcher by lazy { Launcher(this) }
     val sessions: SessionManager by lazy { 
         SessionManager(this, runtime, alerts, { ui.lastOpen = it }, { tmux.isRunning }, { ui.lastProject = it }) { command ->
@@ -34,7 +35,7 @@ class InfinaApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        TerminalColors.COLOR_SCHEME.updateWith(Palette.terminal())
+        themes.load()
         try {
             // Rewritten on every start, so app updates arrive and accidental edits are undone.
             copyAssets("guest", guest)
@@ -72,7 +73,16 @@ class InfinaApp : Application() {
         override var fontSize get() = ui.fontSize; set(v) = ui.changeFont(v)
         override fun copy(text: String) = sessions.copy(text)
         override fun show(panel: Panel) { ui.panel = panel }
-        override fun notify(text: String) { alerts.post(text) }
+        override fun notify(text: String) {
+            alerts.post(text)
+            if (!alerts.appVisible) pet.hear(text)
+        }
+        override fun themes() = this@InfinaApp.themes.list().map { it.id }
+        override val theme get() = Palette.theme.id
+        override fun setTheme(id: String) = this@InfinaApp.themes.set(id)
+        override fun petSay(text: String) = pet.hear(text)
+        override fun petName(name: String) = pet.rename(name)
+        override fun petShow(on: Boolean) = pet.enable(on)
         override fun startTmux() = tmux.ensure()
     }
 }

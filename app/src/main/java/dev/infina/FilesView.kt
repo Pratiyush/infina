@@ -79,7 +79,7 @@ internal fun FilesView(activity: MainActivity, app: InfinaApp, ask: (Confirm) ->
             TextButton(stringResource(R.string.import_file)) { importer.launch(arrayOf("*/*")) }
             TextButton(stringResource(if (hidden) R.string.hidden_hide else R.string.hidden_show), Palette.dim) { hidden = !hidden }
         }
-        if (message.isNotEmpty()) Label(message, Palette.warning, 13, Modifier.padding(horizontal = 16.dp, vertical = 4.dp), lines = 3)
+        if (message.isNotEmpty()) Note(message, Palette.warning, 13, Modifier.padding(horizontal = 16.dp, vertical = 4.dp), lines = 3)
         if (entries.isEmpty()) Label(stringResource(R.string.empty_folder), Palette.dim, modifier = Modifier.padding(16.dp))
         LazyColumn(Modifier.fillMaxSize()) {
             items(entries, key = { it.name }) { e ->
@@ -88,13 +88,14 @@ internal fun FilesView(activity: MainActivity, app: InfinaApp, ask: (Confirm) ->
                 val delete = stringResource(R.string.delete)
                 val askDelete = { ask(Confirm(title, detail, "", delete, true) { work { app.files.delete(path(e.name)); "" } }) }
                 Row(
-                    Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) { selected = if (selected?.name == e.name) null else e }.padding(horizontal = 16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) { selected = if (selected?.name == e.name) null else e }.padding(horizontal = 20.dp, vertical = 4.dp),
+                    Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
                 ) {
-                    Label(if (e.isFolder) "${e.name}/" else e.name, if (e.isFolder) Palette.accent else Palette.text, 15, Modifier.weight(1f))
+                    Glyph(if (e.isFolder) Icon.Folder else Icon.Files, if (e.isFolder) Palette.accent else Palette.dim)
+                    Label(e.name, Palette.text, 15, Modifier.weight(1f))
                     Label(if (e.isLink) stringResource(R.string.link) else if (e.isFolder) "" else Formatter.formatShortFileSize(context, e.bytes), Palette.dim, 12)
                 }
-                if (selected?.name == e.name) Row(Modifier.horizontalScroll(rememberScrollState()).padding(start = 16.dp, bottom = 8.dp), Arrangement.spacedBy(8.dp)) {
+                if (selected?.name == e.name) Row(Modifier.horizontalScroll(rememberScrollState()).padding(start = 20.dp, bottom = 8.dp), Arrangement.spacedBy(8.dp)) {
                     if (e.isFolder) TextButton(stringResource(R.string.open)) { folder = path(e.name) }
                     else if (!e.isLink) {
                         TextButton(stringResource(R.string.open)) {

@@ -132,6 +132,15 @@ class TerminalTest {
         until("tab list") { "* 1  " in screen() }
     }
 
+    @Test fun themeRecoloursOpenTerminals() {
+        val e = main { app.sessions.current!!.session.emulator }
+        val before = main { Palette.theme.id }
+        try {
+            type("infina theme set nord\r"); until("app theme") { Palette.theme.id == "nord" }
+            assertEquals(0xFF2E3440.toInt(), main { e.mColors.mCurrentColors[com.termux.terminal.TextStyle.COLOR_INDEX_BACKGROUND] })
+        } finally { main { app.themes.set(before) } }
+    }
+
     @Test fun healthCheckRunsInATabAndWaits() {
         main { activity.runInTab("doctor", "doctor") }
         until("result", 60) { "Press Enter to close" in screen() }
@@ -170,6 +179,7 @@ class TerminalTest {
                 Panel.Tools -> listOf("Claude Code", "Install")
                 Panel.System -> listOf("Reset Linux", "Health check", "arm64-v8a", "Clean up")
                 Panel.Clean -> listOf("System")
+                Panel.Look -> listOf("Tokyo Night", "Nord")
             }
             assertTrue("$p showed $seen", seen.containsAll(expected))
         }

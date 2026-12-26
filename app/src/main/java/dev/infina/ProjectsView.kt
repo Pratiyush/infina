@@ -11,13 +11,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -45,7 +45,7 @@ internal fun ProjectsView(activity: MainActivity, app: InfinaApp) {
     val d = data ?: return Box(Modifier.padding(20.dp)) { Label(stringResource(R.string.loading), Palette.dim) }
     if (d.tools["tmux"]?.installed != true) {
         Column(Modifier.padding(20.dp), Arrangement.spacedBy(16.dp)) {
-            Label(stringResource(R.string.needs_tmux), Palette.text, lines = 4)
+            Note(stringResource(R.string.needs_tmux), Palette.text, lines = 4)
             TextButton(stringResource(R.string.install)) { activity.runInTab("tmux", "install", "--yes", "tmux") }
         }
         return
@@ -55,9 +55,9 @@ internal fun ProjectsView(activity: MainActivity, app: InfinaApp) {
         activity.stoppedProjects -= name
         app.sessions.openProject(name, *agents.toTypedArray())
     }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), Arrangement.spacedBy(4.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), Arrangement.spacedBy(10.dp)) {
         NewProject { app.ui.panel = null; app.sessions.newProject(it) }
-        if (d.projects.isEmpty()) Label(stringResource(R.string.no_projects), Palette.dim, lines = 4, modifier = Modifier.padding(vertical = 12.dp))
+        if (d.projects.isEmpty()) Note(stringResource(R.string.no_projects), Palette.dim, lines = 4, modifier = Modifier.padding(vertical = 12.dp))
         for (p in d.projects) {
             val git = if (p.branch.isEmpty()) stringResource(R.string.no_git) else if (p.changes > 0) stringResource(R.string.changed, p.branch, p.changes) else p.branch
             val state = when {
@@ -65,14 +65,15 @@ internal fun ProjectsView(activity: MainActivity, app: InfinaApp) {
                 p.name in activity.stoppedProjects -> stringResource(R.string.project_stopped) + ", "
                 else -> ""
             }
-            Column(
-                Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(role = Role.Button) {
-                    if (p.running) open(p.name, emptyList()) else chosen = if (chosen == p.name) null else p.name
-                }.padding(vertical = 6.dp),
-                Arrangement.Center,
-            ) {
-                Label(p.name, if (p.running) Palette.good else Palette.text, 16)
-                Label(state + git, Palette.dim, 12, lines = 2)
+            Column(Modifier.fillMaxWidth().clip(CardShape).background(Palette.bar).clickable(role = Role.Button) {
+                if (p.running) open(p.name, emptyList()) else chosen = if (chosen == p.name) null else p.name
+            }.padding(16.dp), Arrangement.spacedBy(12.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Glyph(Icon.Folder, if (p.running) Palette.good else Palette.accent, 24.dp)
+                Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
+                    Label(p.name, Palette.text, 16, bold = true)
+                    Label(state + git, if (p.running) Palette.good else Palette.dim, 12, lines = 2)
+                }
             }
             if (p.running) TextButton(stringResource(R.string.stop), Palette.dim) {
                 app.sessions.tabs.firstOrNull { it.project == p.name }?.let(app.sessions::close)
@@ -87,13 +88,16 @@ internal fun ProjectsView(activity: MainActivity, app: InfinaApp) {
                     TextButton(stringResource(R.string.open_with, t.name)) { open(p.name, listOf(id)) }
                 }
             }
+            }
         }
-        Spacer(Modifier.height(16.dp))
-        Label(stringResource(R.string.servers), Palette.dim, 13)
-        if (d.servers.isEmpty()) Label(stringResource(R.string.servers_hint), Palette.dim, 12, lines = 3)
-        for (s in d.servers) Box(
-            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) { activity.runInTab(s, "ssh", s) }, Alignment.CenterStart,
-        ) { Label(s, Palette.text, 16) }
+        Heading(stringResource(R.string.servers))
+        Card(space = 4.dp) {
+            if (d.servers.isEmpty()) Note(stringResource(R.string.servers_hint), Palette.dim, 13)
+            for (server in d.servers) Row(
+                Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(ButtonShape).clickable(role = Role.Button) { activity.runInTab(server, "ssh", server) },
+                Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
+            ) { Glyph(Icon.Terminal, Palette.accent); Label(server, Palette.text, 16) }
+        }
     }
 }
 
@@ -104,13 +108,13 @@ private fun NewProject(onCreate: (String) -> Unit) {
     val go = { if (text.isNotBlank()) onCreate(text.trim()) }
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
         BasicTextField(
-            text, { text = it }, Modifier.weight(1f).heightIn(min = 48.dp).background(Palette.bar).padding(horizontal = 12.dp, vertical = 14.dp)
+            text, { text = it }, Modifier.weight(1f).heightIn(min = 48.dp).clip(ButtonShape).background(Palette.bar).padding(horizontal = 12.dp, vertical = 14.dp)
                 .semantics { contentDescription = hint },
-            textStyle = TextStyle(Palette.text, 15.sp, fontFamily = FontFamily.Monospace), singleLine = true, cursorBrush = SolidColor(Palette.accent),
+            textStyle = TextStyle(Palette.text, 15.sp, fontFamily = Mono), singleLine = true, cursorBrush = SolidColor(Palette.accent),
             keyboardOptions = KeyboardOptions(KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
             keyboardActions = KeyboardActions(onGo = { go() }),
             decorationBox = { field -> if (text.isEmpty()) Label(hint, Palette.dim, 15); field() },
         )
-        TextButton(stringResource(R.string.create), onClick = go)
+        MainButton(stringResource(R.string.create), go)
     }
 }

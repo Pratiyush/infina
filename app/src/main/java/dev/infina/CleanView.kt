@@ -1,12 +1,15 @@
 package dev.infina
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -27,7 +30,7 @@ internal fun CleanView(activity: MainActivity, app: InfinaApp, ask: (Confirm) ->
         items = found
     }
     val list = items ?: return Box(Modifier.padding(20.dp)) { Label(stringResource(R.string.loading), Palette.dim) }
-    if (list.isEmpty()) return Box(Modifier.padding(20.dp)) { Label(stringResource(if (failed) R.string.linux_not_answering else R.string.clean_none), Palette.text, lines = 3) }
+    if (list.isEmpty()) return Box(Modifier.padding(20.dp)) { Note(stringResource(if (failed) R.string.linux_not_answering else R.string.clean_none), Palette.text, lines = 3) }
     val chosen = list.filter { it.id in ticked }
     val size = stringResource(R.string.size_mb, (chosen.sumOf { it.kb } / 1024).toInt())
     val confirm = Confirm(
@@ -43,12 +46,15 @@ internal fun CleanView(activity: MainActivity, app: InfinaApp, ask: (Confirm) ->
                     }.padding(horizontal = 16.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Label(if (fixed) "   " else if (i.id in ticked) "[x]" else "[ ]", Palette.accent, 15)
+                    Box(
+                        Modifier.size(24.dp).clip(RoundedCornerShape(7.dp)).background(if (i.id in ticked) Palette.accent else if (fixed) Palette.background else Palette.key),
+                        Alignment.Center,
+                    ) { if (i.id in ticked) Glyph(Icon.Check, Palette.onAccent, 18.dp) }
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Label(i.title, if (fixed) Palette.dim else Palette.text, 15, lines = 2)
                         val kind = stringResource(when (i.kind) { "safe" -> R.string.kind_safe; "ask" -> R.string.kind_ask; else -> R.string.kind_keep })
-                        Label("$kind. ${i.why}", if (i.kind == "ask") Palette.warning else Palette.dim, 12, lines = 3)
+                        Note("$kind. ${i.why}", if (i.kind == "ask") Palette.warning else Palette.dim, 12, lines = 3)
                     }
                     Label(stringResource(R.string.size_mb, (i.kb / 1024).toInt()), Palette.dim, 13)
                 }
