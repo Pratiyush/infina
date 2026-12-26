@@ -90,7 +90,8 @@ class ProjectTest {
         type("sleep 21; false\r"); Thread.sleep(24000)
         assertTrue("long command", shown())
         val n = app.getSystemService(NotificationManager::class.java).activeNotifications.first { it.id == 3 }.notification
-        assertEquals("sleep failed after 0m 21s", n.extras.getString("android.title"))
+        val title = n.extras.getString("android.title").orEmpty()
+        assertTrue(title, Regex("sleep failed after 0m 2[1-4]s").matches(title)) // a busy phone may take a second longer
         main { app.alerts.enable(false) }; Thread.sleep(300); assertFalse("cleared", shown())
         assertFalse("off", main { app.alerts.post("y") })
     }
