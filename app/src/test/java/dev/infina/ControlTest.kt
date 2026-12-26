@@ -61,9 +61,21 @@ class ControlTest {
         for (a in listOf("app", "https://github.com/x/app.git", "https://h/x/app/", "git@h:app.git", "git@h:x/app")) assertEquals(a, "app", projectName(a))
     }
 
+    @Test fun parsesUsageAndKnowsWhenItIsOutdated() {
+        val u = parseUsage("claude\t5 hours\t24\t2000\t1000\nclaude\t7 days\t104\t0\t1000\nbad\tx\ty\tz\tw\nshort\n")
+        assertEquals(2, u.size); assertEquals(76, u[0].leftPercent); assertEquals(0, u[1].leftPercent)
+        assertFalse(u[0].isOver(1999)); assertTrue(u[0].isOver(2000)); assertFalse(u[1].isOver(9999))
+    }
+
+    @Test fun parsesAgents() {
+        val a = parseAgents("claude\t1\t1\ncodex\t0\t0\n")
+        assertTrue(a[0].installed && a[0].isDefault); assertFalse(a[1].installed || a[1].isDefault)
+    }
+
     @Test fun parsesProjects() {
-        val p = parseProjects("site\tmain\t3\t1\nnotes\t\t0\t0\n")
+        val p = parseProjects("site\tmain\t3\t1\t\nnotes\t\t0\t0\tclaude,codex\n")
         assertEquals(3, p[0].changes); assertTrue(p[0].running); assertEquals("", p[1].branch); assertFalse(p[1].running)
+        assertEquals(emptyList<String>(), p[0].resumable); assertEquals(listOf("claude", "codex"), p[1].resumable)
     }
 
     @Test fun nothingDestructiveIsReachable() {

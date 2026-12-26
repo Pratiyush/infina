@@ -7,6 +7,7 @@ import dev.infina.runtime.LinuxRuntime
 import dev.infina.runtime.ProotDebianRuntime
 import java.io.File
 import java.io.IOException
+import kotlin.concurrent.thread
 
 class InfinaApp : Application() {
     private val guest by lazy { File(filesDir, "guest") }
@@ -21,7 +22,11 @@ class InfinaApp : Application() {
     }
     val alerts by lazy { Alerts(this) }
     val launcher by lazy { Launcher(this) }
-    val sessions: SessionManager by lazy { SessionManager(this, runtime, alerts, { ui.lastOpen = it }) { tmux.isRunning } }
+    val sessions: SessionManager by lazy { 
+        SessionManager(this, runtime, alerts, { ui.lastOpen = it }, { tmux.isRunning }, { ui.lastProject = it }) { command ->
+            thread(name = "hidden") { linux.run(*command.toTypedArray()) }
+        }
+    }
     val tmux: TmuxHost by lazy { TmuxHost(runtime) { sessions.updateService() } }
     val files by lazy { HomeFiles(File(filesDir, "home")) }
     val ui by lazy { UiState(this) }

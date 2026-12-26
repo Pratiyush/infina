@@ -97,7 +97,7 @@ class ProjectTest {
 
     @Test fun stoppedProjectsAreOfferedAgain() {
         assertEquals(setOf("zz-test"), main { app.ui.lastOpen })
-        for (p in listOf(Panel.Projects, Panel.Files, Panel.System, Panel.Clean)) { main { app.ui.panel = p }; Thread.sleep(5000); shot("m3-$p") }
+        for (p in listOf(Panel.Projects, Panel.Agents, Panel.Files, Panel.System, Panel.Clean)) { main { app.ui.panel = p }; Thread.sleep(5000); shot("m3-$p") }
         main { app.ui.panel = null }
     }
 }

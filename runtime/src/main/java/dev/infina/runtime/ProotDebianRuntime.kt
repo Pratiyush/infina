@@ -3,6 +3,7 @@ package dev.infina.runtime
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
+import java.util.TimeZone
 
 /**
  * Debian under PRoot. PRoot emulates chroot with ptrace: it is not a container or a security
@@ -89,6 +90,7 @@ class ProotDebianRuntime(
             "PROOT_LOADER" to "$nativeLibDir/libproot-loader.so", "PROOT_TMP_DIR" to tmp.path,
             "HOME" to "/root", "USER" to "root", "SHELL" to "/bin/bash", "LANG" to "C.UTF-8",
             "TERM" to "xterm-256color", "COLORTERM" to "truecolor", "TMPDIR" to "/tmp",
+            "TZ" to TimeZone.getDefault().id, // the phone's own time zone
             "PATH" to "/opt/infina/bin:/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
         )
         return LaunchSpec(argv, env, filesDir)

@@ -46,7 +46,7 @@ fun PanelScreen(activity: MainActivity, app: InfinaApp, panel: Panel) {
             }
             val shown = if (panel == Panel.Clean) Panel.System else panel
             Row(Modifier.horizontalScroll(rememberScrollState())) {
-                for ((p, name) in listOf(Panel.Projects to R.string.projects, Panel.Files to R.string.files, Panel.Tools to R.string.tools, Panel.System to R.string.system)) {
+                for ((p, name) in listOf(Panel.Projects to R.string.projects, Panel.Agents to R.string.agents, Panel.Files to R.string.files, Panel.Tools to R.string.tools, Panel.System to R.string.system)) {
                     Box(
                         Modifier.fillMaxHeight().background(if (p == shown) Palette.background else Palette.bar)
                             .selectable(p == shown, role = Role.Tab) { app.ui.panel = p }.padding(horizontal = 12.dp),
@@ -62,6 +62,7 @@ fun PanelScreen(activity: MainActivity, app: InfinaApp, panel: Panel) {
             Box(Modifier.fillMaxSize().then(if (c == null) Modifier else Modifier.clearAndSetSemantics {})) {
                 when (panel) {
                     Panel.Projects -> ProjectsView(activity, app)
+                    Panel.Agents -> AgentsView(activity, app)
                     Panel.Files -> FilesView(activity, app) { confirm = it }
                     Panel.Clean -> CleanView(activity, app) { confirm = it }
                     Panel.Tools -> ToolsView(activity, app) { confirm = it }

@@ -26,6 +26,8 @@ class SessionManager(
     private val saveOpen: (Set<String>) -> Unit,
     /** Projects can keep running with no terminal open, and need the service just as much. */
     private val projectsRunning: () -> Boolean,
+    private val lastProject: (String) -> Unit,
+    private val runHidden: (List<String>) -> Unit,
 ) : TerminalSessionClient {
     val tabs = mutableStateListOf<Tab>()
     var current by mutableStateOf<Tab?>(null)
@@ -60,15 +62,31 @@ class SessionManager(
     }
 
     /** Opens a project in a terminal, or goes to the one already showing it. */
-    fun openProject(name: String, vararg agents: String) {
+    fun openProject(name: String, vararg options: String) {
+        lastProject(name)
         val tab = tabs.firstOrNull { it.project == name }
-        if (tab != null) select(tab)
-        else open(listOf("/bin/bash", "-lc", "exec infina open \"\$@\"", "infina", name) + agents, name, name)
+        if (tab != null) select(tab) else openInProject(name, "open", name, *options)
+    }
+
+    /**
+     * Goes to an agent in a project, starting it if needed. If the project is already on screen, the
+     * command runs beside it and tmux switches that screen to the agent.
+     */
+    fun openAgent(project: String, vararg options: String) {
+        lastProject(project)
+        val command = arrayOf("agent", "--project", project, *options)
+        val tab = tabs.firstOrNull { it.project == project }
+        if (tab == null) openInProject(project, *command) else { select(tab); runHidden(listOf("infina") + command) }
+    }
+
+    private fun openInProject(project: String, vararg command: String) {
+        open(listOf("/bin/bash", "-lc", "exec infina \"\$@\"", "infina") + command, project, project)
     }
 
     /** Makes or clones a project. If that fails, the tab stays open with the reason. */
     fun newProject(nameOrAddress: String) {
         val name = projectName(nameOrAddress)
+        lastProject(name)
         open(listOf("/bin/bash", "-lc", "exec infina new \"\$1\"", "infina", nameOrAddress), name, name)
     }
 

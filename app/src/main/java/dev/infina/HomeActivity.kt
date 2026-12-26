@@ -131,6 +131,7 @@ private fun HomeScreen(activity: HomeActivity, app: InfinaApp) {
         Search(activity, onGo = { foundApps.firstOrNull()?.let(launch) ?: foundProjects.firstOrNull()?.let { activity.openTerminal(it) } })
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 12.dp), Arrangement.spacedBy(8.dp)) {
             TextButton(stringResource(R.string.terminal)) { activity.openTerminal() }
+            TextButton(stringResource(R.string.agent)) { app.ui.pendingAgent = true; activity.openTerminal() }
             for (p in foundProjects) TextButton(p, if (app.sessions.tabs.any { it.project == p }) Palette.good else Palette.text) { activity.openTerminal(p) }
         }
         if (apps.isNotEmpty() && foundApps.isEmpty()) Label(stringResource(R.string.no_match), Palette.dim, modifier = Modifier.padding(vertical = 12.dp))

@@ -1,6 +1,24 @@
 {
   "hooks": {
-    "Stop": [{ "hooks": [{ "type": "command", "command": "/opt/infina/bin/infina notify 'Claude Code finished'" }] }],
-    "Notification": [{ "hooks": [{ "type": "command", "command": "/opt/infina/bin/infina notify 'Claude Code needs you'" }] }]
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/infina/bin/infina notify 'Claude Code finished'"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/infina/bin/infina notify 'Claude Code needs you'"
+          }
+        ]
+      }
+    ]
   }
 }

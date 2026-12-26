@@ -1,7 +1,12 @@
 #!/bin/bash
-# Adds a phone alert when Claude Code finishes or needs you. Your own Claude Code settings are not changed.
-real=/usr/local/bin/claude
+# Adds, for this session only: phone alerts, the Infina skill, and a status line with plan limits.
+# Your own Claude Code settings are not changed, and your own status line is kept if you have one.
+real=/usr/local/bin/claude A=/opt/infina/agents
 [ -e $real ] || { echo "Claude Code is not installed. Run: infina install claude" >&2; exit 127; }
 case " $* " in *" --settings"*) exec $real "$@" ;; esac
-case "$1" in ""|-c|--continue|-r|--resume|--model|--permission-mode) exec $real --settings /opt/infina/agents/claude.json "$@" ;; esac
+case "$1" in ""|*" "*|-c|--continue|-r|--resume|--model|--permission-mode)
+  s=$A/claude-status.json
+  grep -qs '"statusLine"' ~/.claude/settings.json ~/.claude/settings.local.json .claude/settings.json .claude/settings.local.json && s=$A/claude.json
+  exec $real --settings $s --plugin-dir $A/plugin "$@" ;;
+esac
 exec $real "$@"

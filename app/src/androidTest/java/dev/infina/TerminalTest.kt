@@ -165,6 +165,7 @@ class TerminalTest {
             walk(ins.uiAutomation.rootInActiveWindow)
             val expected = when (p) {
                 Panel.Projects -> if ("Create" in seen) listOf("Servers") else listOf("Install") // without tmux it offers to install it
+                Panel.Agents -> listOf("Claude Code", "Codex")
                 Panel.Files -> listOf("Terminal here", "Import")
                 Panel.Tools -> listOf("Claude Code", "Install")
                 Panel.System -> listOf("Reset Linux", "Health check", "arm64-v8a", "Clean up")

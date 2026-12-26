@@ -14,6 +14,11 @@ Infina: control this phone's Linux environment
   infina projects                 List projects
   infina new NAME|GIT-ADDRESS     Make or clone a project, then open it
   infina open NAME [AGENT..]      Open a project, optionally with claude or codex beside it
+  infina open NAME --continue [AGENT..]    Open it and carry on the last conversation
+  infina agent [claude|codex] [--project NAME] [--continue]    Go to an agent, or start it
+  infina agent prompt "TASK"       Start the default agent on a task
+  infina agent list | usage       Agents, and how much of each plan is left
+  infina default agent [NAME]     Show or choose the default agent
   infina stop NAME                Close a project's terminals
   infina layout AGENT [AGENT]     Editor, agent and shell in this window (short: tdl)
   infina worktree add|list|remove [BRANCH]    Work on two branches at once (short: ga, gd)
@@ -26,7 +31,7 @@ Infina: control this phone's Linux environment
   infina tab list|switch N|close N
   infina font SIZE|+|-|reset     Change text size (8 to 32)
   infina copy                    Copy standard input to the phone's clipboard
-  infina show projects|files|tools|system|clean  Open a screen in the app
+  infina show projects|agents|files|tools|system|clean  Open a screen in the app
 
 Resetting Linux needs a tap in the app: infina show system
 U
@@ -44,6 +49,9 @@ case "$cmd" in
   projects) . "$ROOT/lib/projects.sh"; projects_list "$@" ;;
   new) . "$ROOT/lib/projects.sh"; project_new "$@" ;;
   open) . "$ROOT/lib/projects.sh"; project_open "$@" ;;
+  agent) . "$ROOT/lib/agents.sh"; agent_cmd "$@" ;;
+  default) [ "$1" = agent ] || { echo "usage: infina default agent [claude|codex]" >&2; exit 2; }
+    shift; . "$ROOT/lib/agents.sh"; default_agent "$@" ;;
   stop) . "$ROOT/lib/projects.sh"; project_stop "$@" ;;
   layout) . "$ROOT/lib/projects.sh"; layout_here "$@" ;;
   worktree) . "$ROOT/lib/projects.sh"; worktree "$@" ;;

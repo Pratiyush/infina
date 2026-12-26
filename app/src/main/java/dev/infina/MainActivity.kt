@@ -65,10 +65,12 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun openPending(): Boolean {
-        val name = app.ui.pendingProject ?: return false
+        val name = app.ui.pendingProject
+        val agent = app.ui.pendingAgent
+        if (name == null && !agent) return false
         app.ui.pendingProject = null
-        app.ui.panel = null
-        app.sessions.openProject(name)
+        app.ui.pendingAgent = false
+        if (agent) startAgent() else { app.ui.panel = null; app.sessions.openProject(name!!) }
         return true
     }
 
@@ -125,6 +127,13 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /** The default agent, in the project used last. Without one installed, shows where to get one. */
+    fun startAgent() {
+        if (!app.linux.agentReady()) { app.ui.panel = Panel.Agents; return }
+        app.ui.panel = null
+        app.sessions.openAgent(app.linux.existingProject(app.ui.lastProject))
+    }
+
     fun run(action: Action) {
         val s = app.sessions
         when (action) {
@@ -132,6 +141,7 @@ class MainActivity : ComponentActivity() {
             Action.CloseTab -> s.current?.let(s::close)
             Action.NextTab -> s.step(1)
             Action.PreviousTab -> s.step(-1)
+            Action.Agent -> if (setup == Setup.Ready) startAgent()
             Action.Copy -> s.copy(terminal?.activeSelectedText)
             Action.Paste -> s.current?.let { s.paste(it.session) }
             Action.FontUp -> app.ui.changeFont(app.ui.fontSize + 1)

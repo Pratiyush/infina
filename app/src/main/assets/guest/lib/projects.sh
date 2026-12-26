@@ -9,7 +9,7 @@ valid_name() { case "$1" in ''|.*|-*|*[!A-Za-z0-9._-]*) return 1 ;; esac; }
 running() { $TMUX_REAL has-session -t "=$(session_of "$1")" 2>/dev/null; }
 
 projects_list() {
-  mkdir -p "$PROJECTS"; local tsv= d n branch changes on
+  mkdir -p "$PROJECTS"; local tsv= d n branch changes on a can
   [ "$1" = --tsv ] && tsv=1
   for d in "$PROJECTS"/*/; do
     [ -d "$d" ] || continue; n=$(basename "$d"); branch= changes=0 on=0
@@ -18,7 +18,9 @@ projects_list() {
       changes=$(timeout 5 git -C "$d" status --porcelain 2>/dev/null | wc -l)
     fi
     [ -x $TMUX_REAL ] && running "$n" && on=1
-    if [ -n "$tsv" ]; then printf '%s\t%s\t%s\t%s\n' "$n" "$branch" "$changes" "$on"
+    if [ -n "$tsv" ]; then
+      can=; [ $on = 1 ] || for a in $(remembered "$n"); do has_conversation "$a" "$PROJECTS/$n" && can="$can${can:+,}$a"; done
+      printf '%s\t%s\t%s\t%s\t%s\n' "$n" "$branch" "$changes" "$on" "$can"
     else printf '%s %-24s %s%s\n' "$([ $on = 1 ] && echo "${G}●${N}" || echo "${D}○${N}")" "$n" "${branch:-no git}" "$([ "$changes" -gt 0 ] && echo ", $changes changed")"; fi
   done
 }
@@ -62,15 +64,46 @@ layout_here() {
   check_agents "$@"; layout "$PWD" "$TMUX_PANE" "$@"
 }
 
+# Remembers which agents a project used, so they can be offered again after Android closes the app.
+REMEMBER="$HOME/.local/state/infina/projects"
+remember() { mkdir -p "$REMEMBER"; local n="$1"; shift; echo "$*" > "$REMEMBER/$n"; }
+remembered() { local a; for a in $(cat "$REMEMBER/$1" 2>/dev/null); do case $a in claude|codex) [ -e "/usr/local/bin/$a" ] && echo "$a" ;; esac; done; }
+
+# Both agents keep conversations per folder. Checked first, because asking to continue when there is
+# nothing to continue is an error.
+has_conversation() {
+  case "$1" in
+    claude) ls ~/.claude/projects/"$(sed 's/[^A-Za-z0-9]/-/g' <<<"$2")"/*.jsonl >/dev/null 2>&1 ;;
+    codex) find ~/.codex/sessions -name '*.jsonl' -mtime -60 2>/dev/null | sort -r | head -200 |
+      while read -r f; do head -c 4000 "$f" | grep -qF "\"cwd\":\"$2\"" && { echo y; break; }; done | grep -q y ;;
+  esac
+}
+agent_command() {
+  if [ -n "$3" ] && has_conversation "$1" "$2"; then case "$1" in claude) echo "claude --continue" ;; codex) echo "codex resume --last" ;; esac
+  else echo "$1"; fi
+}
+new_session() {
+  tmux new-session -d -s "$(session_of "$1")" -c "$PROJECTS/$1" -x "$(tput cols 2>/dev/null || echo 80)" -y "$(tput lines 2>/dev/null || echo 24)" || die "tmux did not start"
+}
+go_to() {
+  if [ -n "$TMUX" ]; then $TMUX_REAL switch-client -t "=$1"
+  elif [ -t 0 ]; then exec $TMUX_REAL attach -t "=$1"; fi
+}
+
 project_open() {
-  local name="$1" s dir; shift; valid_name "$name" && [ -d "$PROJECTS/$name" ] || die "no project called '$name'. See: infina projects"
+  local name="$1" s dir cont= a cmds=(); shift; valid_name "$name" && [ -d "$PROJECTS/$name" ] || die "no project called '$name'. See: infina projects"
+  [ "$1" = --continue ] && { cont=1; shift; }
+  # --continue alone brings back the agents used last time.
+  [ -n "$cont" ] && [ $# -eq 0 ] && set -- $(remembered "$name")
   need tmux; check_agents "$@"; s=$(session_of "$name"); dir="$PROJECTS/$name"
   if ! running "$name"; then
-    tmux new-session -d -s "$s" -c "$dir" -x "$(tput cols 2>/dev/null || echo 80)" -y "$(tput lines 2>/dev/null || echo 24)" || die "tmux did not start"
-    [ $# -gt 0 ] && layout "$dir" "=$s:" "$@"
+    new_session "$name"
+    if [ $# -gt 0 ]; then
+      for a in "$@"; do cmds+=("$(agent_command "$a" "$dir" "$cont")"); done
+      layout "$dir" "=$s:" "${cmds[@]}"; remember "$name" "$@"
+    fi
   elif [ $# -gt 0 ]; then echo "$name is already running, so its layout was left alone."; fi
-  if [ -n "$TMUX" ]; then $TMUX_REAL switch-client -t "=$s"
-  elif [ -t 0 ]; then exec $TMUX_REAL attach -t "=$s"; fi
+  go_to "$s"
 }
 project_stop() { valid_name "$1" && running "$1" || die "$1 is not running"; $TMUX_REAL kill-session -t "=$(session_of "$1")"; }
 

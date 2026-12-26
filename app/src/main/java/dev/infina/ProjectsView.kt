@@ -79,6 +79,9 @@ internal fun ProjectsView(activity: MainActivity, app: InfinaApp) {
                 activity.runInTab("stop", "stop", p.name)
             }
             if (chosen == p.name) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (p.resumable.isNotEmpty()) TextButton(
+                    stringResource(R.string.continue_with, p.resumable.joinToString(" + ") { d.tools[it]?.name ?: it }), Palette.good,
+                ) { open(p.name, listOf("--continue")) }
                 TextButton(stringResource(R.string.open_plain)) { open(p.name, emptyList()) }
                 for (id in listOf("claude", "codex")) d.tools[id]?.takeIf { it.installed }?.let { t ->
                     TextButton(stringResource(R.string.open_with, t.name)) { open(p.name, listOf(id)) }

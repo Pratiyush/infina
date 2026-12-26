@@ -17,6 +17,8 @@ if [ -n "$BASH_VERSION" ] && [ -n "$PS1" ]; then
   ga() { local d; d=$(infina worktree add "$@") && cd "$d"; }
   gd() { local d; d=$(infina worktree remove) && cd "$d"; }
   tdl() { infina layout "$@"; }
+  # Omarchy's short names. Unlike there, agents keep asking before they act: nothing sandboxes them here.
+  alias a='infina agent' cx='claude' cy='codex' t='tmux attach || tmux new -s Work'
 
   # Phone alert when a command that took 20 seconds or more ends. The app shows it only while you
   # are elsewhere, and only the command's first word is sent.

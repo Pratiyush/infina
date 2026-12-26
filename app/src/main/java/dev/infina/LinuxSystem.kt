@@ -4,6 +4,8 @@ import android.os.StatFs
 import android.os.SystemClock
 import dev.infina.runtime.LinuxRuntime
 import java.io.File
+import java.nio.file.Files
+import java.nio.file.LinkOption
 import java.util.concurrent.TimeUnit
 
 class Tool(
@@ -17,11 +19,30 @@ fun parseTools(tsv: String) = tsv.lineSequence().mapNotNull { line ->
     if (f.size < 8) null else Tool(f[0], f[1], f[2] == "installed", f[3], f[4].toIntOrNull() ?: 0, f[5], f[6], f[7])
 }.toList()
 
-class Project(val name: String, val branch: String, val changes: Int, val running: Boolean)
+/** [resumable] lists agents whose last conversation here can be continued. */
+class Project(val name: String, val branch: String, val changes: Int, val running: Boolean, val resumable: List<String>)
 
 /** Reads `infina projects --tsv`. */
-fun parseProjects(tsv: String) = tsv.lineSequence().map { it.split('\t') }.filter { it.size == 4 }
-    .map { Project(it[0], it[1], it[2].trim().toIntOrNull() ?: 0, it[3] == "1") }.toList()
+fun parseProjects(tsv: String) = tsv.lineSequence().map { it.split('\t') }.filter { it.size == 5 }
+    .map { Project(it[0], it[1], it[2].trim().toIntOrNull() ?: 0, it[3] == "1", it[4].split(',').filter(String::isNotEmpty)) }.toList()
+
+class Agent(val id: String, val installed: Boolean, val isDefault: Boolean)
+
+/** Reads `infina agent list --tsv`. */
+fun parseAgents(tsv: String) = tsv.lineSequence().map { it.split('\t') }.filter { it.size == 3 }
+    .map { Agent(it[0], it[1] == "1", it[2] == "1") }.toList()
+
+/** One plan limit. Times are Unix seconds, 0 when unknown. */
+class Usage(val agent: String, val period: String, val usedPercent: Int, val resetsAt: Long, val readAt: Long) {
+    /** The period has ended since the reading, so the number no longer means anything. */
+    fun isOver(now: Long) = resetsAt in 1..now
+    val leftPercent get() = (100 - usedPercent).coerceIn(0, 100)
+}
+
+/** Reads `infina agent usage --tsv`. */
+fun parseUsage(tsv: String) = tsv.lineSequence().map { it.split('\t') }.filter { it.size == 5 }.mapNotNull {
+    Usage(it[0], it[1], it[2].toIntOrNull() ?: return@mapNotNull null, it[3].toLongOrNull() ?: 0, it[4].toLongOrNull() ?: 0)
+}.toList()
 
 class CleanItem(val id: String, val kind: String, val kb: Long, val title: String, val why: String)
 
@@ -44,6 +65,12 @@ class LinuxSystem(private val filesDir: File, private val runtime: LinuxRuntime)
 
     /** Android only shows an app its own processes. The app itself is not counted against the limit. */
     fun processes() = File("/proc").list().orEmpty().count { it[0].isDigit() } - 1
+
+    /** Whether tmux and at least one agent are installed. Reads the disk only, so it is quick. */
+    fun agentReady() = File(filesDir, "debian/usr/bin/tmux").exists() &&
+        listOf("claude", "codex").any { Files.exists(File(filesDir, "debian/usr/local/bin/$it").toPath(), LinkOption.NOFOLLOW_LINKS) }
+
+    fun existingProject(name: String) = if (File(filesDir, "home/projects/$name").isDirectory) name else "scratch"
 
     /** Runs a command without a terminal. Null means Linux could not run it. */
     fun run(vararg command: String, seconds: Long = 30): String? = runCatching {
