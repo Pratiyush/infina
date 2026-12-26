@@ -13,6 +13,7 @@ What each version brought, newest first. Versions before 0.8.0 were private buil
 - Everyday phrases that failed before: "ten minutes", "half an hour", "alarm 6:30", "7 p.m.", "open google dot com".
 - Work requests such as "start the server" or "search the code" no longer open an app or the web. They go to your agent.
 - An app opens only when its name matches closely.
+- `bat` was unreadable on light themes.
 
 **Know before you install**
 - This beta is signed with a test key. The final release needs a reinstall, so copy your projects out first.

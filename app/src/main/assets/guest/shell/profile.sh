@@ -4,6 +4,8 @@ export PATH
 # Claude Code's self-update breaks itself here (see npm_install in lib/tools.sh). Use: infina install claude
 export DISABLE_AUTOUPDATER=1
 if [ -n "$BASH_VERSION" ] && [ -n "$PS1" ] && [ -x /usr/bin/zoxide ]; then
+  # bat then uses the colours of the current theme. Its own are unreadable on light ones.
+  export BAT_THEME="${BAT_THEME:-ansi}"
   # Aliases follow Omarchy's names, so desktop habits carry over.
   eval "$(zoxide init bash --cmd cd)"
   [ -r /usr/share/doc/fzf/examples/key-bindings.bash ] && . /usr/share/doc/fzf/examples/key-bindings.bash

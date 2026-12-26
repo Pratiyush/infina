@@ -6,7 +6,7 @@
 
 [Website](https://pratiyush.github.io/infina/) · [Download the beta](https://github.com/Pratiyush/infina/releases) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Privacy](PRIVACY.md)
 
-<img src="docs/img/home.png" width="240" alt="Home screen with a live terminal"> <img src="docs/img/agents.png" width="240" alt="Agent deck"> <img src="docs/img/themes.png" width="240" alt="Theme list">
+<img src="docs/img/home.png" width="240" alt="Home screen with a live terminal"> <img src="docs/img/agents.png" width="240" alt="Agent deck"> <img src="docs/img/tools.png" width="240" alt="Tools with sizes">
 
 ## What it does
 
