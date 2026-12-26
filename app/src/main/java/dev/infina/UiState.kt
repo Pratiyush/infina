@@ -12,6 +12,8 @@ enum class Panel { Projects, Files, Tools, System, Clean }
 class UiState(context: Context) {
     private val prefs = context.getSharedPreferences("terminal", Context.MODE_PRIVATE)
     /** The open panel, or null while the terminal is showing. */
+    /** A project the home screen asked for. The terminal opens it once Linux is ready. */
+    var pendingProject by mutableStateOf<String?>(null)
     var panel by mutableStateOf<Panel?>(null)
     /** Projects open when the app last stopped, so they can be offered again. */
     var lastOpen: Set<String>

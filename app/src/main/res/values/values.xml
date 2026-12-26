@@ -85,6 +85,16 @@ Your home folder (/root) is kept: projects, SSH keys, settings and agent logins.
     <string name="kind_safe">Safe: comes back by itself</string>
     <string name="kind_ask">You decide</string>
     <string name="kind_keep">Kept</string>
+    <string name="terminal">Terminal</string>
+    <string name="search_hint">Search apps and projects</string>
+    <string name="no_match">No app matches</string>
+    <string name="pin">Pin to top</string>
+    <string name="unpin">Unpin</string>
+    <string name="app_info">App info</string>
+    <string name="work">work</string>
+    <string name="home_on">Home screen: on</string>
+    <string name="home_off">Home screen: off</string>
+    <string name="home_detail">Makes Infina your phone\'s home screen, with app search and your projects. Android asks you to confirm. Turn it off here to go back to your old one. Widgets are not supported.</string>
     <plurals name="sessions_running">
         <item quantity="one">%1$d terminal open</item>
         <item quantity="other">%1$d terminals open</item>

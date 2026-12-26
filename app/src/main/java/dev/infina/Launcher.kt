@@ -1,0 +1,89 @@
+package dev.infina
+
+import android.app.role.RoleManager
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.pm.LauncherActivityInfo
+import android.content.pm.LauncherApps
+import android.content.pm.PackageManager
+import android.graphics.drawable.Drawable
+import android.os.Handler
+import android.os.Looper
+import android.os.Process
+import android.os.UserHandle
+import android.os.UserManager
+
+class AppEntry(val key: String, val label: String, val isWork: Boolean, val info: LauncherActivityInfo?)
+
+/**
+ * Best matches first: name starts with the text, then a word does, then the initials do, then it
+ * appears anywhere. An empty search returns everything in the given order.
+ */
+fun <T> search(items: List<T>, query: String, label: (T) -> String): List<T> {
+    val q = query.trim().lowercase()
+    if (q.isEmpty()) return items
+    fun rank(name: String): Int {
+        val n = name.lowercase()
+        val words = n.split(' ', '-', '_', '.').filter { it.isNotEmpty() }
+        return when {
+            n.startsWith(q) -> 0
+            words.any { it.startsWith(q) } -> 1
+            words.joinToString("") { it.take(1) }.startsWith(q) -> 2
+            q in n -> 3
+            else -> 4
+        }
+    }
+    return items.map { it to rank(label(it)) }.filter { it.second < 4 }.sortedBy { it.second }.map { it.first }
+}
+
+/** Installed apps, and whether Infina is the home screen. Needs no special permission. */
+class Launcher(private val context: Context) {
+    private val apps = context.getSystemService(LauncherApps::class.java)
+    private val users = context.getSystemService(UserManager::class.java)
+    private val prefs = context.getSharedPreferences("launcher", Context.MODE_PRIVATE)
+    private val home = ComponentName(context, HomeActivity::class.java)
+
+    /** Blocking: asks Android for every app's name. */
+    fun load(): List<AppEntry> = users.userProfiles.flatMap { user ->
+        // A paused work profile throws here on some phones. The personal apps must still show.
+        runCatching { apps.getActivityList(null, user) }.getOrDefault(emptyList()).map {
+            AppEntry("${it.componentName.flattenToShortString()}#${users.getSerialNumberForUser(user)}", it.label.toString(), user != Process.myUserHandle(), it)
+        }
+    }.filter { it.info?.componentName?.packageName != context.packageName }.sortedBy { it.label.lowercase() }
+
+    fun icon(app: AppEntry): Drawable? = runCatching { app.info?.getBadgedIcon(0) }.getOrNull()
+
+    /** False when the app was removed or its profile is paused. */
+    fun start(app: AppEntry): Boolean = app.info != null &&
+        runCatching { apps.startMainActivity(app.info.componentName, app.info.user, null, null) }.isSuccess
+
+    fun details(app: AppEntry) { app.info?.let { runCatching { apps.startAppDetailsActivity(it.componentName, it.user, null, null) } } }
+
+    /** Returns a function that stops watching. */
+    fun watch(onChange: () -> Unit): () -> Unit {
+        val callback = object : LauncherApps.Callback() {
+            override fun onPackageRemoved(p: String, u: UserHandle) = onChange()
+            override fun onPackageAdded(p: String, u: UserHandle) = onChange()
+            override fun onPackageChanged(p: String, u: UserHandle) = onChange()
+            override fun onPackagesAvailable(p: Array<out String>, u: UserHandle, replacing: Boolean) = onChange()
+            override fun onPackagesUnavailable(p: Array<out String>, u: UserHandle, replacing: Boolean) = onChange()
+        }
+        apps.registerCallback(callback, Handler(Looper.getMainLooper()))
+        return { apps.unregisterCallback(callback) }
+    }
+
+    var pinned: List<String>
+        get() = prefs.getString("pinned", "").orEmpty().split('\n').filter { it.isNotEmpty() }
+        set(v) = prefs.edit().putString("pinned", v.distinct().joinToString("\n")).apply()
+
+    val isHome get() = context.getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_HOME)
+
+    /** Off by default, so Android never offers Infina as a home screen until the user asks for it. */
+    fun setAvailable(on: Boolean) = context.packageManager.setComponentEnabledSetting(
+        home, if (on) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DEFAULT, PackageManager.DONT_KILL_APP,
+    )
+
+    /** Android's own dialog. Only the user can pick a home screen. */
+    fun request(): Intent = context.getSystemService(RoleManager::class.java).createRequestRoleIntent(RoleManager.ROLE_HOME)
+}

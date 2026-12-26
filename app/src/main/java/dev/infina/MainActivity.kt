@@ -58,13 +58,39 @@ class MainActivity : ComponentActivity() {
 
     private fun ready() {
         setup = Setup.Ready
-        if (app.sessions.tabs.isNotEmpty()) return
+        if (openPending() || app.sessions.tabs.isNotEmpty()) return
         // Android may have closed the app with projects open. Offer them instead of an empty shell.
         val lost = if (app.tmux.isRunning) emptySet() else app.ui.lastOpen
         if (lost.isEmpty()) app.sessions.open() else { stoppedProjects = lost; app.ui.panel = Panel.Projects }
     }
 
-    override fun onStart() { super.onStart(); app.alerts.appVisible = true; app.alerts.clear() }
+    private fun openPending(): Boolean {
+        val name = app.ui.pendingProject ?: return false
+        app.ui.pendingProject = null
+        app.ui.panel = null
+        app.sessions.openProject(name)
+        return true
+    }
+
+    override fun onStart() {
+        super.onStart()
+        app.alerts.appVisible = true
+        app.alerts.clear()
+        isHome = app.launcher.isHome
+        if (setup == Setup.Ready) openPending()
+    }
+
+    /** Whether Infina is the phone's home screen. */
+    var isHome by mutableStateOf(false)
+        private set
+    private val askHome = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        isHome = app.launcher.isHome
+        if (!isHome) app.launcher.setAvailable(false)
+    }
+    fun toggleHome() {
+        if (isHome) { app.launcher.setAvailable(false); isHome = false }
+        else { app.launcher.setAvailable(true); askHome.launch(app.launcher.request()) }
+    }
     override fun onStop() { app.alerts.appVisible = false; super.onStop() }
 
     private val askNotifications = registerForActivityResult(ActivityResultContracts.RequestPermission()) { app.alerts.enable(it) }

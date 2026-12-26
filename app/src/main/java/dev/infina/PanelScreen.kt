@@ -151,6 +151,8 @@ private fun SystemView(activity: MainActivity, app: InfinaApp, ask: (Confirm) ->
         TextButton(stringResource(R.string.clean_up)) { app.ui.panel = Panel.Clean }
         TextButton(stringResource(if (app.alerts.enabled) R.string.alerts_on else R.string.alerts_off)) { activity.toggleAlerts() }
         Label(stringResource(R.string.alerts_detail), Palette.dim, 12, lines = 4)
+        TextButton(stringResource(if (activity.isHome) R.string.home_on else R.string.home_off)) { activity.toggleHome() }
+        Label(stringResource(R.string.home_detail), Palette.dim, 12, lines = 6)
         val reset = Confirm(
             stringResource(R.string.reset_title), stringResource(R.string.reset_detail), "", stringResource(R.string.reset_confirm), true, activity::resetLinux,
         )

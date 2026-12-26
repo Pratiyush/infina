@@ -20,6 +20,7 @@ class InfinaApp : Application() {
         ) { assets.open("debian.tgz") }
     }
     val alerts by lazy { Alerts(this) }
+    val launcher by lazy { Launcher(this) }
     val sessions: SessionManager by lazy { SessionManager(this, runtime, alerts, { ui.lastOpen = it }) { tmux.isRunning } }
     val tmux: TmuxHost by lazy { TmuxHost(runtime) { sessions.updateService() } }
     val files by lazy { HomeFiles(File(filesDir, "home")) }
