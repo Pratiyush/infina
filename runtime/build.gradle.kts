@@ -1,7 +1,7 @@
 plugins { id("com.android.library") }
 
 android {
-    namespace = "dev.infinna.runtime"
+    namespace = "dev.infina.runtime"
     compileSdk = 36
     defaultConfig { minSdk = 30 }
     compileOptions {

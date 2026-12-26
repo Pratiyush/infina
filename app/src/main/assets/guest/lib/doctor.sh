@@ -16,10 +16,10 @@ fix() {
 }
 
 doctor() {
-  case "$1" in '') ;; --fix) fix ;; *) echo "usage: infinna doctor [--fix]" >&2; return 2 ;; esac
+  case "$1" in '') ;; --fix) fix ;; *) echo "usage: infina doctor [--fix]" >&2; return 2 ;; esac
   local st free procs limit t s
   if st=$(app status 2>/dev/null); then ok "App answers commands"; echo "$st" | sed "s/^/      /"
-  else fail "App does not answer commands" "Close Infinna fully and open it again."; fi
+  else fail "App does not answer commands" "Close Infina fully and open it again."; fi
   ok "Debian $(cat /etc/debian_version), $(uname -m)"
 
   free=$(free_mb)
@@ -31,8 +31,8 @@ doctor() {
   elif [ -n "$procs" ]; then ok "$procs processes, limit 32"; fi
 
   if t=$(mktemp /root/.doctor.XXXXXX 2>/dev/null); then rm -f "$t"; ok "Home folder is writable"; else fail "Home folder is not writable" "Check free space."; fi
-  if t=$(mktemp /tmp/doctor.XXXXXX 2>/dev/null); then rm -f "$t"; ok "/tmp is writable"; else fail "/tmp is not writable" "Run: infinna doctor --fix"; fi
-  if [ -z "$(dpkg --audit 2>&1)" ]; then ok "Packages are consistent"; else fail "A package install was interrupted" "Run: infinna doctor --fix"; fi
+  if t=$(mktemp /tmp/doctor.XXXXXX 2>/dev/null); then rm -f "$t"; ok "/tmp is writable"; else fail "/tmp is not writable" "Run: infina doctor --fix"; fi
+  if [ -z "$(dpkg --audit 2>&1)" ]; then ok "Packages are consistent"; else fail "A package install was interrupted" "Run: infina doctor --fix"; fi
 
   if timeout 8 getent ahosts deb.debian.org >/dev/null; then
     ok "Name lookup works"
@@ -41,12 +41,12 @@ doctor() {
       else fail "Secure connections fail" "Check the phone's date, or a network that blocks HTTPS."; fi
     fi
   elif [ -s /etc/resolv.conf ]; then warn "Name lookup fails" "Is the phone online? Linux still works offline."
-  else fail "Name lookup is not set up" "Run: infinna doctor --fix"; fi
+  else fail "Name lookup is not set up" "Run: infina doctor --fix"; fi
 
   for t in claude codex; do
     [ -e /usr/local/bin/$t ] || [ -L /usr/local/bin/$t ] || continue
     if s=$(timeout 20 $t --version 2>/dev/null | head -1) && [ -n "$s" ]; then ok "$t starts: $s"
-    else fail "$t does not start" "Run: infinna install $t"; fi
+    else fail "$t does not start" "Run: infina install $t"; fi
   done
   [ -e /usr/local/bin/codex ] && warn "Codex cannot sandbox commands on Android" "Read each approval prompt before accepting."
 

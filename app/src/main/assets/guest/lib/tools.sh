@@ -15,7 +15,7 @@ load() {
 }
 find_tool() {
   case "$1" in ''|*[!a-z0-9-]*) return 1 ;; esac
-  local f; f=$(ls /opt/infinna/tools/*-"$1".sh 2>/dev/null | head -1); [ -n "$f" ] && load "$f" && [ "$id" = "$1" ]
+  local f; f=$(ls /opt/infina/tools/*-"$1".sh 2>/dev/null | head -1); [ -n "$f" ] && load "$f" && [ "$id" = "$1" ]
 }
 dpkg_versions() { DPKG=$(dpkg-query -W -f='${db:Status-Status}\t${Package}\t${Version}\n' 2>/dev/null | sed -n 's/^installed\t//p'); }
 # A dangling link counts as not installed, so Install repairs it.
@@ -23,7 +23,7 @@ installed() { [ -e "$bin" ]; }
 
 tools_list() {
   dpkg_versions; local tsv=; [ "$1" = --tsv ] && tsv=1
-  for f in /opt/infinna/tools/*.sh; do (
+  for f in /opt/infina/tools/*.sh; do (
     load "$f"; state=absent version=
     installed && { state=installed; version=$(tool_version); }
     if [ -n "$tsv" ]; then printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$id" "$name" "$state" "$version" "$size" "$source" "$about" "$note"
@@ -60,11 +60,11 @@ npm_install() {
 
 tools_install() {
   local yes= t failed=0; [ "$1" = --yes ] && { yes=1; shift; }
-  [ $# -gt 0 ] || { echo "Which tool? Run 'infinna tools' to see them." >&2; return 2; }
+  [ $# -gt 0 ] || { echo "Which tool? Run 'infina tools' to see them." >&2; return 2; }
   dpkg_versions
   local plan=() total=0 dep
   for t in "$@"; do
-    find_tool "$t" || { echo "infinna: no tool called '$t'. Run 'infinna tools'." >&2; return 2; }
+    find_tool "$t" || { echo "infina: no tool called '$t'. Run 'infina tools'." >&2; return 2; }
     for dep in $needs; do
       ( find_tool "$dep" && installed ) || [[ " ${plan[*]} " == *" $dep "* ]] || plan+=("$dep")
     done
@@ -77,24 +77,24 @@ tools_install() {
   done
   local free; free=$(free_mb); echo "Needs about $total MB more. The phone has $free MB free."
   if [ $((free - total)) -lt $KEEP_FREE_MB ]; then
-    echo "${R}Not enough space.${N} Infinna keeps $KEEP_FREE_MB MB free so the phone stays healthy." >&2; return 1
+    echo "${R}Not enough space.${N} Infina keeps $KEEP_FREE_MB MB free so the phone stays healthy." >&2; return 1
   fi
   if [ -z "$yes" ]; then read -rp "Continue? [y/N] " a; [[ "$a" == [yY]* ]] || { echo "Nothing changed."; return 1; }; fi
   for t in "${plan[@]}"; do
     find_tool "$t"; echo; echo "${B}Installing $name${N}"
     if tool_install && installed; then dpkg_versions; echo "${G}$name $(tool_version) is ready.${N}"
-    else echo "${R}$name did not install.${N} Run 'infinna doctor' to look for the cause." >&2; failed=1; break; fi
+    else echo "${R}$name did not install.${N} Run 'infina doctor' to look for the cause." >&2; failed=1; break; fi
   done
   return $failed
 }
 
 tools_remove() {
-  [ $# -gt 0 ] || { echo "Which tool? Run 'infinna tools' to see them." >&2; return 2; }
+  [ $# -gt 0 ] || { echo "Which tool? Run 'infina tools' to see them." >&2; return 2; }
   local t other
   for t in "$@"; do
-    find_tool "$t" || { echo "infinna: no tool called '$t'." >&2; return 2; }
+    find_tool "$t" || { echo "infina: no tool called '$t'." >&2; return 2; }
     installed || { echo "$name is not installed."; continue; }
-    other=$(for f in /opt/infinna/tools/*.sh; do ( load "$f"; [[ " $needs " == *" $t "* ]] && installed && echo "$name" ); done)
+    other=$(for f in /opt/infina/tools/*.sh; do ( load "$f"; [[ " $needs " == *" $t "* ]] && installed && echo "$name" ); done)
     [ -z "$other" ] || { echo "Still needed by: ${other//$'\n'/, }. Remove those first." >&2; return 1; }
     find_tool "$t"; echo "${B}Removing $name${N}"; tool_remove || return
     installed && { echo "$name was not removed." >&2; return 1; }

@@ -1,0 +1,80 @@
+package dev.infina
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.termux.terminal.TerminalSession
+import com.termux.terminal.TerminalSessionClient
+import dev.infina.runtime.LinuxRuntime
+
+class Tab(val number: Int, val session: TerminalSession, val label: String) {
+    var title by mutableStateOf<String?>(null)
+}
+
+/** Owns every open terminal. Main thread only. Lives as long as the process, so it outlasts the activity. */
+class SessionManager(private val context: Context, private val runtime: LinuxRuntime) : TerminalSessionClient {
+    val tabs = mutableStateListOf<Tab>()
+    var current by mutableStateOf<Tab?>(null)
+        private set
+    /** Set by the visible screen to redraw when its session changes. */
+    var onRedraw: ((TerminalSession) -> Unit)? = null
+
+    fun open(command: List<String> = LinuxRuntime.LOGIN_SHELL, label: String = "bash"): Tab {
+        val spec = runtime.launch(command)
+        val session = TerminalSession(
+            spec.argv[0], spec.cwd.path, spec.argv.toTypedArray(),
+            spec.env.map { "${it.key}=${it.value}" }.toTypedArray(), SCROLLBACK, this,
+        )
+        val number = generateSequence(1) { it + 1 }.first { n -> tabs.none { it.number == n } }
+        return Tab(number, session, label).also { tabs += it; current = it; updateService() }
+    }
+
+    fun select(tab: Tab) { if (tab in tabs) current = tab }
+
+    fun step(by: Int) {
+        if (tabs.isNotEmpty()) current = tabs[(tabs.indexOf(current) + by).mod(tabs.size)]
+    }
+
+    fun close(tab: Tab) {
+        val i = tabs.indexOf(tab)
+        if (i < 0) return
+        tabs.removeAt(i)
+        // The pid is 0 until the terminal is first drawn, and kill(0) would kill this app.
+        if (tab.session.pid > 0) tab.session.finishIfRunning()
+        if (current === tab) current = tabs.getOrNull(i) ?: tabs.lastOrNull()
+        updateService()
+    }
+
+    private fun updateService() = SessionService.update(context, tabs.isNotEmpty())
+
+    private fun tabOf(s: TerminalSession) = tabs.firstOrNull { it.session === s }
+
+    override fun onTextChanged(s: TerminalSession) { onRedraw?.invoke(s) }
+    override fun onTitleChanged(s: TerminalSession) { tabOf(s)?.title = s.title?.takeIf { it.isNotBlank() } }
+
+    /** A clean exit closes the tab. A failure stays on screen so the user can read why. */
+    override fun onSessionFinished(s: TerminalSession) { if (s.exitStatus == 0) tabOf(s)?.let(::close) }
+
+    override fun onCopyTextToClipboard(s: TerminalSession, text: String?) = copy(text)
+    override fun onPasteTextFromClipboard(s: TerminalSession?) { s?.let(::paste) }
+    override fun onBell(s: TerminalSession) {}
+    override fun onColorsChanged(s: TerminalSession) { onRedraw?.invoke(s) }
+    override fun onTerminalCursorStateChange(state: Boolean) {}
+
+    fun copy(text: String?) {
+        if (!text.isNullOrEmpty()) clipboard.setPrimaryClip(ClipData.newPlainText("terminal", text))
+    }
+
+    fun paste(s: TerminalSession) {
+        val text = clipboard.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)
+        if (!text.isNullOrEmpty() && s.isRunning) s.emulator?.paste(text.toString())
+    }
+
+    private val clipboard get() = context.getSystemService(ClipboardManager::class.java)
+
+    private companion object { const val SCROLLBACK = 5000 }
+}

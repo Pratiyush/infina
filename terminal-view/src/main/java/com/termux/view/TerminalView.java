@@ -1099,7 +1099,7 @@ public final class TerminalView extends View {
         }
     }
 
-    /** Infinna addition: the live selection, or null when nothing is selected. */
+    /** Infina addition: the live selection, or null when nothing is selected. */
     @Nullable
     public String getActiveSelectedText() {
         return isSelectingText() ? mTextSelectionCursorController.getSelectedText() : null;

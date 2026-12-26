@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Infinna</string>
+    <string name="app_name">Infina</string>
     <string name="installing">Setting up Debian…</string>
     <string name="install_failed">Setup did not finish</string>
     <string name="retry">Try again</string>
@@ -39,13 +39,13 @@
 
 Your home folder (/root) is kept: projects, SSH keys, settings and agent logins.</string>
     <string name="reset_confirm">Delete Linux, keep my files</string>
-    <string name="still_running">Some programs did not stop, so nothing was deleted. Close Infinna fully and try again.</string>
+    <string name="still_running">Some programs did not stop, so nothing was deleted. Close Infina fully and try again.</string>
     <string name="boundary">Linux here can reach your home folder and the internet. It cannot read your photos, other apps or phone settings. Programs inside are not separated from each other, so an agent can read everything in your home folder, including SSH keys.</string>
     <plurals name="sessions_running">
         <item quantity="one">%1$d terminal open</item>
         <item quantity="other">%1$d terminals open</item>
     </plurals>
-    <style name="Theme.Infinna" parent="@android:style/Theme.Material.NoActionBar">
+    <style name="Theme.Infina" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/background</item>
     </style>
     <color name="background">#1A1B26</color>

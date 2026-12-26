@@ -1,7 +1,7 @@
 # Sourced by /etc/profile. Change anything here from your own ~/.bash_profile, which runs later.
-case ":$PATH:" in *:/opt/infinna/bin:*) ;; *) PATH="/opt/infinna/bin:$HOME/.local/bin:$PATH" ;; esac
+case ":$PATH:" in *:/opt/infina/bin:*) ;; *) PATH="/opt/infina/bin:$HOME/.local/bin:$PATH" ;; esac
 export PATH
-# Claude Code's self-update breaks itself here (see npm_install in lib/tools.sh). Use: infinna install claude
+# Claude Code's self-update breaks itself here (see npm_install in lib/tools.sh). Use: infina install claude
 export DISABLE_AUTOUPDATER=1
 if [ -n "$BASH_VERSION" ] && [ -n "$PS1" ] && [ -x /usr/bin/zoxide ]; then
   # Aliases follow Omarchy's names, so desktop habits carry over.

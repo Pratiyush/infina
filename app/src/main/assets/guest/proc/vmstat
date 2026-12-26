@@ -1,0 +1,5 @@
+nr_free_pages 100000
+pgpgin 0
+pgpgout 0
+pswpin 0
+pswpout 0
