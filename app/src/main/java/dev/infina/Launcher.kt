@@ -49,13 +49,17 @@ class Launcher(private val context: Context) {
     private val prefs = context.getSharedPreferences("launcher", Context.MODE_PRIVATE)
     private val home = ComponentName(context, HomeActivity::class.java)
 
+    /** The last list loaded, for opening an app by name. */
+    @Volatile var known: List<AppEntry> = emptyList()
+        private set
+
     /** Blocking: asks Android for every app's name. */
     fun load(): List<AppEntry> = users.userProfiles.flatMap { user ->
         // A paused work profile throws here on some phones. The personal apps must still show.
         runCatching { apps.getActivityList(null, user) }.getOrDefault(emptyList()).map {
             AppEntry("${it.componentName.flattenToShortString()}#${users.getSerialNumberForUser(user)}", it.label.toString(), user != Process.myUserHandle(), it)
         }
-    }.filter { it.info?.componentName?.packageName != context.packageName }.sortedBy { it.label.lowercase() }
+    }.filter { it.info?.componentName?.packageName != context.packageName }.sortedBy { it.label.lowercase() }.also { known = it }
 
     fun icon(app: AppEntry): Drawable? = runCatching { app.info?.getBadgedIcon(0) }.getOrNull()
 

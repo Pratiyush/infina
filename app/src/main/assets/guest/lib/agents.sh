@@ -77,11 +77,20 @@ account() {
   esac
 }
 
+# Ends one agent and leaves the rest of the project open. Agents save as they go, so it can be resumed.
+agent_stop() {
+  local a="$1" p="$2" pane; is_agent "$a" && valid_name "$p" || die "usage: infina agent stop AGENT PROJECT"
+  pane=$($TMUX_REAL list-panes -s -t "=$(session_of "$p")" -F '#{pane_current_command} #{pane_id}' 2>/dev/null | awk -v a="$a" '$1==a{print $2; exit}')
+  [ -n "$pane" ] || die "$a is not running in $p"
+  $TMUX_REAL kill-pane -t "$pane" && echo "$a stopped in $p. Resume with: infina agent $a --project $p --continue"
+}
+
 agent_cmd() {
   case "$1" in
     list) shift; agents_list "$@" ;;
     default) shift; default_agent "$@" ;;
     prompt) shift; [ -n "$*" ] || die 'usage: infina agent prompt "TASK"'; agent_start --prompt "$*" ;;
+    stop) shift; agent_stop "$@" ;;
     account) shift; account "$@" ;;
     usage) shift; usage "$@" ;;
     *) agent_start "$@" ;;

@@ -18,6 +18,7 @@ Infina: control this phone's Linux environment
   infina agent [claude|codex] [--project NAME] [--continue]    Go to an agent, or start it
   infina agent prompt "TASK"       Start the default agent on a task
   infina agent account list|add|use|remove claude|codex NAME    Work and personal sign-ins
+  infina agent stop AGENT PROJECT    End one agent. It can be resumed
   infina agent list | usage       Agents, and how much of each plan is left
   infina default agent [NAME]     Show or choose the default agent
   infina running                  Agents and commands working in projects now
@@ -36,6 +37,8 @@ Infina: control this phone's Linux environment
   infina wallpaper launch|jungle|theme|own|system|plain
   infina font list | set NAME     The typeface. Add your own in ~/.config/infina/fonts
   infina update                   Linux, agents and themes together
+  infina phone timer 10m [LABEL] | alarm 07:30 [LABEL] | open ADDRESS or APP | search TEXT
+               map PLACE | dial NUMBER | event TITLE | share TEXT | settings wifi
   infina remind 20m|18:30 TEXT | list
   infina webapp add NAME ADDRESS | list | remove NAME
   infina pet say TEXT|name NAME|show|hide|talk|mute    The parrot on the home screen
@@ -50,7 +53,7 @@ U
 cmd="${1:-help}"; [ $# -gt 0 ] && shift
 case "$cmd" in
   help|-h|--help) usage ;;
-  status|tab|font|show|notify|pet|remind|wallpaper) app "$cmd" "$@" ;;
+  status|tab|font|show|notify|pet|remind|wallpaper|phone) app "$cmd" "$@" ;;
   copy) head -c 1000000 | app_stdin copy ;;
   tools) . "$ROOT/lib/tools.sh"; tools_list "$@" ;;
   install) . "$ROOT/lib/tools.sh"; tools_install "$@" ;;

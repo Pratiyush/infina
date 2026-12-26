@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translated by tools/i18n/translate.py. Corrections from native speakers are welcome. -->
+<resources>
+    <string name="installing">Instalando Debian…</string>
+    <string name="install_failed">Instalação não concluída</string>
+    <string name="retry">Tentar novamente</string>
+    <string name="no_sessions">Nenhum terminal aberto</string>
+    <string name="new_terminal">Novo terminal</string>
+    <string name="close_terminal">Fechar terminal %1$d</string>
+    <string name="terminal_tab">Terminal %1$d</string>
+    <string name="paste">Colar</string>
+    <string name="channel_sessions">Terminais abertos</string>
+    <string name="tools_and_system">Ferramentas e sistema</string>
+    <string name="tools">Ferramentas</string>
+    <string name="system">Sistema</string>
+    <string name="back">Voltar ao terminal</string>
+    <string name="loading">Verificando…</string>
+    <string name="linux_not_answering">Linux não está respondendo. Tente Reparar e depois Reiniciar.</string>
+    <string name="install">Instalar</string>
+    <string name="update">Atualizar</string>
+    <string name="remove">Remover</string>
+    <string name="cancel">Cancelar</string>
+    <string name="size_mb">%1$d MB</string>
+    <string name="install_title">Instalar %1$s?</string>
+    <string name="install_detail">Cerca de %1$d MB, de %2$s. O celular tem %3$d MB livres. Tudo o que for necessário já está instalado.</string>
+    <string name="remove_title">Remover %1$s?</string>
+    <string name="remove_detail">Seus projetos, configurações e senhas permanecem na sua pasta pessoal.</string>
+    <string name="status_debian">Debian</string>
+    <string name="status_storage">Armazenamento usado</string>
+    <string name="status_free">Livre no celular</string>
+    <string name="status_processes">Processos</string>
+    <string name="status_cpu">Processador</string>
+    <string name="of_limit">%1$d de %2$d</string>
+    <string name="health_check">Verificação de saúde</string>
+    <string name="repair">Reparar</string>
+    <string name="reset">Redefinir Linux</string>
+    <string name="reset_title">Redefinir Linux?</string>
+    <string name="reset_detail">Isso fecha todos os terminais e exclui o Debian com todas as ferramentas instaladas, incluindo Claude Code e Codex. Não pode ser desfeito.\n\nSua pasta pessoal (/root) é mantida: projetos, chaves SSH, configurações e logins de agentes.</string>
+    <string name="reset_confirm">Excluir Linux, manter meus arquivos</string>
+    <string name="still_running">Alguns programas não foram encerrados, então nada foi excluído. Feche completamente o Infina e tente novamente.</string>
+    <string name="boundary">O Linux aqui pode acessar sua pasta pessoal e a internet. Não pode ler suas fotos, outros apps ou configurações do celular. Os programas internos não são isolados entre si, então um agente pode ler tudo na sua pasta pessoal, incluindo chaves SSH.</string>
+    <string name="projects">Projetos</string>
+    <string name="files">Arquivos</string>
+    <string name="next_pane">Próximo painel</string>
+    <string name="projects_running">Projetos em execução</string>
+    <string name="channel_alerts">Alertas finalizados</string>
+    <string name="bell">%1$s quer sua atenção</string>
+    <string name="alerts_on">Alertas finalizados: ativados</string>
+    <string name="alerts_off">Alertas finalizados: desativados</string>
+    <string name="alerts_detail">Avisa quando um comando longo ou um agente termina enquanto você está em outro app.</string>
+    <string name="project_hint">Nome ou endereço Git</string>
+    <string name="create">Criar</string>
+    <string name="no_projects">Nenhum projeto ainda. Digite um nome para começar um, ou cole um endereço Git para cloná-lo.</string>
+    <string name="project_stopped">Estava aberto quando o Android fechou o Infina</string>
+    <string name="project_running">Em execução</string>
+    <string name="no_git">Sem Git</string>
+    <string name="changed">%1$s, %2$d alterado(s)</string>
+    <string name="open_plain">Somente terminal</string>
+    <string name="open_with">Com %1$s</string>
+    <string name="stop">Parar</string>
+    <string name="needs_tmux">Projetos precisam do tmux (3 MB). Instale-o para começar.</string>
+    <string name="servers">Servidores</string>
+    <string name="servers_hint">Adicione um no terminal: infina ssh add NOME USUARIO@HOST</string>
+    <string name="home">Início</string>
+    <string name="terminal_here">Terminal aqui</string>
+    <string name="import_file">Importar</string>
+    <string name="export">Exportar</string>
+    <string name="open">Abrir</string>
+    <string name="delete">Excluir</string>
+    <string name="hidden_show">Mostrar ocultos</string>
+    <string name="hidden_hide">Ocultar</string>
+    <string name="empty_folder">Esta pasta está vazia</string>
+    <string name="link">link</string>
+    <string name="delete_title">Excluir %1$s?</string>
+    <string name="delete_file">Isso não pode ser desfeito.</string>
+    <string name="delete_folder">Isso exclui a pasta e tudo dentro dela. Não pode ser desfeito.</string>
+    <string name="done_import">%1$s importado</string>
+    <string name="done_export">%1$s exportado</string>
+    <string name="clean_up">Limpar</string>
+    <string name="clean_none">Nada para limpar</string>
+    <string name="clean_remove">Remover selecionados, %1$s</string>
+    <string name="clean_title">Remover %1$d itens?</string>
+    <string name="kind_safe">Seguro: restaura sozinho</string>
+    <string name="kind_ask">Você decide</string>
+    <string name="kind_keep">Mantido</string>
+    <string name="terminal">Terminal</string>
+    <string name="search_hint">Buscar apps e projetos</string>
+    <string name="app_info">Info do app</string>
+    <string name="work">trabalho</string>
+    <string name="home_on">Tela inicial: ligada</string>
+    <string name="home_off">Tela inicial: desligada</string>
+    <string name="home_detail">Define o Infina como a tela inicial do seu celular, com busca de apps e seus projetos. O Android pedirá confirmação. Desative aqui para voltar à tela anterior.</string>
+    <string name="agent">Agente</string>
+    <string name="agents">Agentes</string>
+    <string name="agents_none">Nenhum agente instalado ainda. Os agentes precisam do tmux e do Node.js, que já foram adicionados para você.</string>
+    <string name="continue_with">Continuar com %1$s</string>
+    <string name="start">Iniciar</string>
+    <string name="continue_last">Continuar o último</string>
+    <string name="agent_default">Agente padrão</string>
+    <string name="make_default">Tornar padrão</string>
+    <string name="agent_where">Abre no projeto %1$s. Um agente em execução é retomado, não iniciado novamente.</string>
+    <string name="usage_left">%1$d%% restantes, %2$s</string>
+    <string name="usage_resets">%1$s: redefine %2$s</string>
+    <string name="usage_over">%1$s: já foi redefinido desde a última leitura</string>
+    <string name="usage_read">Ler %1$s</string>
+    <string name="usage_none">Os limites de plano aparecem após este agente responder uma vez em uma assinatura.</string>
+    <string name="look">Aparência</string>
+    <string name="installed">Instalado</string>
+    <string name="text_size">Tamanho do texto %1$d</string>
+    <string name="pet_hide">Ocultar o papagaio</string>
+    <string name="pet_show">Mostrar o papagaio</string>
+    <string name="pet_low">Só restam %1$d MB no celular! Tente Limpar.</string>
+    <string name="pet_morning">Bom dia! %1$s está pronto para construir.</string>
+    <string name="pet_day">Cacareco! O que vamos criar hoje?</string>
+    <string name="pet_evening">Boa noite! Mais um commit?</string>
+    <string name="pet_night">Zzz… ah! Está tarde. Descansar também é bom.</string>
+    <string name="pet_crowded">%1$d de 32 processos estão em uso. O Android pode interromper alguns. Fechar algo?</string>
+    <string name="pet_working">%1$s está trabalhando em %2$s.</string>
+    <string name="pet_idle">%1$s está aberto e aguardando você.</string>
+    <string name="pet_stopped">O Android fechou %1$s. Toque abaixo para continuar.</string>
+    <string name="pet_quiet">Nada está rodando. Tudo tranquilo no meu poleiro!</string>
+    <string name="pet_mute">Desativar a voz</string>
+    <string name="pet_talk">Ativar a voz</string>
+    <string name="terminal_widget_hint">Toque para abrir. Ele aparece aqui ao vivo, e você pode deslizar entre todos os abertos.</string>
+    <string name="full_screen">Tela cheia</string>
+    <string name="no_projects_open">Nenhum projeto aberto</string>
+    <string name="fact_battery">bateria</string>
+    <string name="fact_memory">memória</string>
+    <string name="fact_free">livre</string>
+    <string name="fact_tasks">tarefas</string>
+    <string name="fact_theme">tema</string>
+    <string name="agent_deck">Barra de agentes</string>
+    <string name="no_agents_working">Nenhum agente ativo</string>
+    <string name="working_in">Trabalhando em %1$s</string>
+    <string name="ready">Pronto</string>
+    <string name="manage_agents">Gerenciar agentes</string>
+    <string name="done">Feito</string>
+    <string name="pin_dock">Fixar na barra</string>
+    <string name="remove_dock">Remover da barra</string>
+    <string name="ask_hint">Abra um app ou pergunte ao %1$s…</string>
+    <string name="ask_agent">Pergunte ao seu agente: “%1$s”</string>
+    <string name="change_agent">Toque para trocar o agente padrão</string>
+    <string name="speak">Falar</string>
+    <string name="send">Enviar</string>
+    <string name="apps">Apps</string>
+    <string name="web_apps">Web apps</string>
+    <string name="menu">Menu</string>
+    <string name="menu_hint">Pesquisar ações</string>
+    <string name="shortcuts">Atalhos</string>
+    <string name="keys_hint">Pesquisar atalhos</string>
+    <string name="clipboard">Área de transferência</string>
+    <string name="clip_empty">O texto copiado enquanto o Infina estiver aberto aparece aqui.</string>
+    <string name="clip_note">Toque para colar. Mantido apenas até o app fechar; senhas marcadas como privadas são ignoradas.</string>
+    <string name="clear">Limpar</string>
+    <string name="reminders">Lembretes</string>
+    <string name="remind_hint">em 20 min para alongar</string>
+    <string name="remind_add">Lembrar-me</string>
+    <string name="remind_note">Tente “em 1h30m para empurrar a branch” ou “para ligar para casa às 18:30”. Enquanto o celular dorme, o Android pode atrasar alguns minutos.</string>
+    <string name="remind_wrong">Não consegui encontrar um horário nisso. Tente “em 20 min para alongar”.</string>
+    <string name="pet_will_remind">Entendi! Vou lembrar você: %1$s</string>
+    <string name="pet_reminds">Cacareco! Lembrete: %1$s</string>
+    <string name="default_agent_start">Iniciar agente padrão</string>
+    <string name="pull_down">Puxar agente</string>
+    <string name="update_all">Atualizar tudo</string>
+    <string name="theme_named">Tema: %1$s</string>
+    <string name="font_named">Fonte: %1$s</string>
+    <string name="wallpaper_named">Papel de parede: %1$s</string>
+    <string name="wallpaper">Papel de parede</string>
+    <string name="font">Fonte</string>
+    <string name="keyboard">Teclado</string>
+    <string name="stop_sure">Tem certeza?</string>
+    <string name="earlier">Conversas anteriores</string>
+    <string name="resume">Retomar</string>
+    <string name="did_timer">Temporizador definido: %1$s</string>
+    <string name="did_alarm">Alarme definido para %1$s</string>
+    <string name="did_open">Abrindo %1$s</string>
+    <string name="did_search">Pesquisando por %1$s</string>
+    <string name="did_dial">%1$s está no discador. Toque para ligar.</string>
+    <string name="did_event">Finalize a entrada no seu calendário.</string>
+    <string name="did_share">Escolha onde compartilhar.</string>
+    <string name="do_phone">Faça agora: “%1$s”</string>
+    <string name="language">Idioma</string>
+    <string name="wall_launch">Lançar ao anoitecer</string>
+    <string name="wall_jungle">Selva iluminada pela lua</string>
+    <string name="wall_theme">Do tema</string>
+    <string name="wall_system">Papel de parede do Android</string>
+    <string name="wall_plain">Simples</string>
+    <string name="wall_own">Escolher uma imagem</string>
+    <string name="text_bigger">Texto maior</string>
+    <string name="text_smaller">Texto menor</string>
+    <string-array name="pet_woken">
+        <item>Ai! Por que me acordou?</item>
+        <item>Ei! Eu estava sonhando com mangas.</item>
+        <item>Você sabe que horas são? Papagaios precisam dormir!</item>
+        <item>Piu! Deixe o celular. Estamos cansados.</item>
+        <item>Mais cinco minutinhos, por favor.</item>
+        <item>Quem acendeu o sol?</item>
+        <item>Se é sobre um bug, pode esperar até de manhã.</item>
+        <item>Não sou coruja. Sou um papagaio!</item>
+    </string-array>
+    <string-array name="pet_tips">
+        <item>Deslize para a esquerda para ver seus terminais abertos.</item>
+        <item>Digite \'a\' em um terminal para chamar seu agente.</item>
+        <item>Toque duas vezes no Ctrl e ele fica pressionado.</item>
+        <item>Segure um app e fixe-o na barra.</item>
+        <item>Tente \'infina theme next\'. Gosto de todos.</item>
+        <item>Polly quer um git status limpo.</item>
+        <item>Segure-me e repito o que disse. Piu!</item>
+    </string-array>
+    <plurals name="projects_open">
+        <item quantity="one">%1$d projeto aberto</item>
+        <item quantity="other">%1$d projetos abertos</item>
+    </plurals>
+    <plurals name="agents_working">
+        <item quantity="one">%1$d agente trabalhando</item>
+        <item quantity="other">%1$d agentes trabalhando</item>
+    </plurals>
+    <string-array name="keys">
+        <item>#Infina</item>
+        <item>Ctrl+Shift+P|Menu</item>
+        <item>Ctrl+`|Puxar agente</item>
+        <item>Ctrl+Shift+A|Agente padrão no último projeto</item>
+        <item>Ctrl+Shift+T / W|Novo / fechar terminal</item>
+        <item>Ctrl+Tab|Próximo terminal. Adicione Shift para o anterior</item>
+        <item>Ctrl+Shift+C / V|Copiar / colar</item>
+        <item>Ctrl+Shift+H|Histórico da área de transferência</item>
+        <item>Ctrl+Shift+Plus / Minus / 0|Text size</item>
+        <item>#Projetos (tmux)</item>
+        <item>Ctrl+Space, then o|Next pane. The pane key does the same</item>
+        <item>Alt+Enter|Dividir abaixo. Adicione Shift para dividir ao lado</item>
+        <item>Alt+Escape|Fechar painel</item>
+        <item>Alt+1 to 9|Go to a window</item>
+        <item>Alt+Left / Right|Previous / next window</item>
+        <item>Ctrl+Space, then c|New window</item>
+        <item>Ctrl+Space, then ?|All tmux keys</item>
+        <item>#Comandos curtos</item>
+        <item>a, cx, cy|Agente padrão, Claude Code, Codex</item>
+        <item>ga, gd|Criar / remover worktree do Git</item>
+        <item>tdl claude|Editor, agente e shell juntos</item>
+        <item>t|Anexar ao tmux</item>
+    </string-array>
+    <plurals name="sessions_running">
+        <item quantity="one">%1$d terminal aberto</item>
+        <item quantity="other">%1$d terminais abertos</item>
+    </plurals>
+</resources>

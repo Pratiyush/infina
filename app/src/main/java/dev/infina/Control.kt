@@ -26,6 +26,10 @@ interface ControlTarget {
     fun remind(at: Long, text: String)
     fun reminders(): List<Pair<Long, String>>
     fun reloadWebApps()
+    /** What was done, or null when the phone cannot. */
+    fun phone(action: PhoneAction): String?
+    /** Android only lets an app that is on screen open things. */
+    val onScreen: Boolean
     fun petSay(text: String)
     fun petName(name: String)
     fun petShow(on: Boolean)
@@ -66,6 +70,12 @@ fun control(args: List<String>, target: ControlTarget): Reply {
         "tmux-host" -> if (target.startTmux()) ok() else Reply(1, "tmux did not start\n")
         "notify" -> rest.joinToString(" ").takeIf { it.isNotBlank() }?.let { target.notify(it); ok() } ?: bad("usage: infina notify TEXT")
         "wallpaper" -> if (target.setWallpaper(rest.firstOrNull().orEmpty())) ok() else bad("usage: infina wallpaper ${Wallpaper.CHOICES.joinToString("|")}")
+        "phone" -> {
+            val action = parsePhoneCommand(rest)
+            if (action == null) bad("usage: infina phone timer 10m|alarm 07:30|open ADDRESS or APP|search TEXT|map PLACE|dial NUMBER|event TITLE|share TEXT|settings ${SETTINGS_PAGES.keys.joinToString("|")}")
+            else if (!target.onScreen) Reply(1, "Infina is not on screen, and Android only lets apps on screen open things. Use infina notify to tell the user.\n")
+            else target.phone(action)?.let { ok(it) } ?: Reply(1, "The phone has nothing that can do that\n")
+        }
         "webapps" -> { target.reloadWebApps(); ok() }
         "remind" -> if (rest.isEmpty() || rest[0] == "list") ok(target.reminders().joinToString("\n") { (at, text) -> "%tF %<tR  %s".format(at, text) }.ifEmpty { "No reminders" })
         else {

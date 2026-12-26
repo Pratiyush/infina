@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translated by tools/i18n/translate.py. Corrections from native speakers are welcome. -->
+<resources>
+    <string name="installing">正在安装 Debian…</string>
+    <string name="install_failed">安装未成功</string>
+    <string name="retry">重试</string>
+    <string name="no_sessions">没有打开的终端</string>
+    <string name="new_terminal">新建终端</string>
+    <string name="close_terminal">关闭终端 %1$d</string>
+    <string name="terminal_tab">终端 %1$d</string>
+    <string name="paste">粘贴</string>
+    <string name="channel_sessions">已打开的终端</string>
+    <string name="tools_and_system">工具与系统</string>
+    <string name="tools">工具</string>
+    <string name="system">系统</string>
+    <string name="back">返回终端</string>
+    <string name="loading">检查中…</string>
+    <string name="linux_not_answering">Linux 无响应。请尝试修复，然后重置。</string>
+    <string name="install">安装</string>
+    <string name="update">更新</string>
+    <string name="remove">卸载</string>
+    <string name="cancel">取消</string>
+    <string name="size_mb">%1$d MB</string>
+    <string name="install_title">安装 %1$s？</string>
+    <string name="install_detail">约 %1$d MB，来自 %2$s。手机剩余 %3$d MB。所需依赖将一并安装。</string>
+    <string name="remove_title">卸载 %1$s？</string>
+    <string name="remove_detail">您的项目、设置和登录信息将保留在主文件夹中。</string>
+    <string name="status_debian">Debian</string>
+    <string name="status_storage">已用存储</string>
+    <string name="status_free">手机可用空间</string>
+    <string name="status_processes">进程</string>
+    <string name="status_cpu">处理器</string>
+    <string name="of_limit">%1$d / %2$d</string>
+    <string name="health_check">健康检查</string>
+    <string name="repair">修复</string>
+    <string name="reset">重置 Linux</string>
+    <string name="reset_title">重置 Linux？</string>
+    <string name="reset_detail">这将关闭所有终端并删除 Debian 及所有已安装的工具（包括 Claude Code 和 Codex）。此操作不可撤销。\n\n你的主文件夹 (/root) 会保留：项目、SSH 密钥、设置和代理登录信息。</string>
+    <string name="reset_confirm">删除 Linux，保留文件</string>
+    <string name="still_running">部分程序未停止，因此未执行删除。请完全关闭 Infina 后重试。</string>
+    <string name="boundary">此处的 Linux 可访问你的主文件夹和互联网，但无法读取你的照片、其他应用或手机设置。内部程序未相互隔离，因此代理可读取主文件夹中的所有数据（包括 SSH 密钥）。</string>
+    <string name="projects">项目</string>
+    <string name="files">文件</string>
+    <string name="next_pane">下一个窗格</string>
+    <string name="projects_running">运行中的项目</string>
+    <string name="channel_alerts">完成提醒</string>
+    <string name="bell">%1$s 需要你注意</string>
+    <string name="alerts_on">完成提醒：开启</string>
+    <string name="alerts_off">完成提醒：关闭</string>
+    <string name="alerts_detail">当你在其他应用时，通知你长命令或代理已完成。</string>
+    <string name="project_hint">名称或 Git 地址</string>
+    <string name="create">创建</string>
+    <string name="no_projects">暂无项目。输入名称以新建，或粘贴 Git 地址以克隆。</string>
+    <string name="project_stopped">Android 关闭 Infina 时处于打开状态</string>
+    <string name="project_running">运行中</string>
+    <string name="no_git">无 Git</string>
+    <string name="changed">%1$s，%2$d 已更改</string>
+    <string name="open_plain">仅终端</string>
+    <string name="open_with">使用 %1$s 打开</string>
+    <string name="stop">停止</string>
+    <string name="needs_tmux">项目需要 tmux（3 MB）。安装后即可开始。</string>
+    <string name="servers">服务器</string>
+    <string name="servers_hint">在终端中添加：infina ssh add NAME USER@HOST</string>
+    <string name="home">主页</string>
+    <string name="terminal_here">终端</string>
+    <string name="import_file">导入</string>
+    <string name="export">导出</string>
+    <string name="open">打开</string>
+    <string name="delete">删除</string>
+    <string name="hidden_show">显示隐藏</string>
+    <string name="hidden_hide">隐藏</string>
+    <string name="empty_folder">此文件夹为空</string>
+    <string name="link">快捷方式</string>
+    <string name="delete_title">删除 %1$s？</string>
+    <string name="delete_file">此操作无法撤销。</string>
+    <string name="delete_folder">这将删除文件夹及其所有内容，且无法撤销。</string>
+    <string name="done_import">已导入 %1$s</string>
+    <string name="done_export">已导出 %1$s</string>
+    <string name="clean_up">清理</string>
+    <string name="clean_none">无需清理</string>
+    <string name="clean_remove">移除已选，%1$s</string>
+    <string name="clean_title">移除 %1$d 项？</string>
+    <string name="kind_safe">安全：会自动恢复</string>
+    <string name="kind_ask">由你决定</string>
+    <string name="kind_keep">已保留</string>
+    <string name="terminal">终端</string>
+    <string name="search_hint">搜索应用和项目</string>
+    <string name="app_info">应用信息</string>
+    <string name="work">工作区</string>
+    <string name="home_on">主屏幕：已开启</string>
+    <string name="home_off">主屏幕：已关闭</string>
+    <string name="home_detail">将 Infina 设为手机主屏幕，包含应用搜索和你的项目。Android 会要求你确认。在此关闭可恢复旧主屏幕。</string>
+    <string name="agent">智能助手</string>
+    <string name="agents">智能体</string>
+    <string name="agents_none">尚未安装任何智能体。智能体需要 tmux 和 Node.js，已为您自动安装。</string>
+    <string name="continue_with">使用 %1$s 继续</string>
+    <string name="start">开始</string>
+    <string name="continue_last">继续上次</string>
+    <string name="agent_default">默认智能体</string>
+    <string name="make_default">设为默认</string>
+    <string name="agent_where">在 %1$s 项目中打开。若智能体已在运行，则恢复其状态，而非重新启动。</string>
+    <string name="usage_left">剩余 %1$d%%，%2$s</string>
+    <string name="usage_resets">%1$s：将于 %2$s 重置</string>
+    <string name="usage_over">%1$s：自上次读取后已重置</string>
+    <string name="usage_read">读取 %1$s</string>
+    <string name="usage_none">订阅后，该智能体首次回答时才会显示计划限额。</string>
+    <string name="look">外观</string>
+    <string name="installed">已安装</string>
+    <string name="text_size">文字大小 %1$d</string>
+    <string name="pet_hide">隐藏鹦鹉</string>
+    <string name="pet_show">显示鹦鹉</string>
+    <string name="pet_low">手机仅剩 %1$d MB 空间！试试清理。</string>
+    <string name="pet_morning">早上好！%1$s 已准备好开始构建。</string>
+    <string name="pet_day">嘎！今天我们要做什么？</string>
+    <string name="pet_evening">晚上好！再来一次提交？</string>
+    <string name="pet_night">Zzz… 哦！夜深了。休息也很好。</string>
+    <string name="pet_crowded">32 个进程中已使用 %1$d 个。Android 可能会停止部分进程。要关闭一些吗？</string>
+    <string name="pet_working">%1$s 正在 %2$s 中工作。</string>
+    <string name="pet_idle">%1$s 已打开，等待您的指令。</string>
+    <string name="pet_stopped">Android 已关闭 %1$s。点击下方以继续。</string>
+    <string name="pet_quiet">没有正在运行的进程。我的栖木上一片宁静！</string>
+    <string name="pet_mute">关闭语音</string>
+    <string name="pet_talk">开启语音</string>
+    <string name="terminal_widget_hint">点击打开一个。它会实时显示在这里，你可以滑动切换所有已打开的终端。</string>
+    <string name="full_screen">全屏</string>
+    <string name="no_projects_open">未打开项目</string>
+    <string name="fact_battery">电池</string>
+    <string name="fact_memory">内存</string>
+    <string name="fact_free">可用</string>
+    <string name="fact_tasks">任务</string>
+    <string name="fact_theme">主题</string>
+    <string name="agent_deck">AI 助手面板</string>
+    <string name="no_agents_working">无 AI 助手运行中</string>
+    <string name="working_in">正在 %1$s 中工作</string>
+    <string name="ready">就绪</string>
+    <string name="manage_agents">管理 AI 助手</string>
+    <string name="done">完成</string>
+    <string name="pin_dock">固定到停靠栏</string>
+    <string name="remove_dock">从停靠栏移除</string>
+    <string name="ask_hint">打开应用或询问 %1$s…</string>
+    <string name="ask_agent">询问你的助手：“%1$s”</string>
+    <string name="change_agent">点击更改默认助手</string>
+    <string name="speak">语音</string>
+    <string name="send">发送</string>
+    <string name="apps">应用</string>
+    <string name="web_apps">网页应用</string>
+    <string name="menu">菜单</string>
+    <string name="menu_hint">搜索所有操作</string>
+    <string name="shortcuts">快捷键</string>
+    <string name="keys_hint">搜索快捷键</string>
+    <string name="clipboard">剪贴板</string>
+    <string name="clip_empty">在 Infina 运行时复制的文本将显示在此处。</string>
+    <string name="clip_note">点击粘贴。仅在应用关闭前保留，且标记为私有的密码将被排除。</string>
+    <string name="clear">清除</string>
+    <string name="reminders">提醒</string>
+    <string name="remind_hint">20 分钟后提醒伸展</string>
+    <string name="remind_add">提醒我</string>
+    <string name="remind_note">试试“1小时30分钟后推送分支”或“18:30 打电话回家”。手机休眠时，Android 可能会延迟几分钟。</string>
+    <string name="remind_wrong">未找到时间。试试“20 分钟后提醒伸展”。</string>
+    <string name="pet_will_remind">收到！我会提醒你：%1$s</string>
+    <string name="pet_reminds">叽叽！提醒：%1$s</string>
+    <string name="default_agent_start">启动默认助手</string>
+    <string name="pull_down">下拉助手</string>
+    <string name="update_all">全部更新</string>
+    <string name="theme_named">主题：%1$s</string>
+    <string name="font_named">字体：%1$s</string>
+    <string name="wallpaper_named">壁纸：%1$s</string>
+    <string name="wallpaper">壁纸</string>
+    <string name="font">字体</string>
+    <string name="keyboard">键盘</string>
+    <string name="stop_sure">确定？</string>
+    <string name="earlier">之前的对话</string>
+    <string name="resume">继续</string>
+    <string name="did_timer">计时器已设置：%1$s</string>
+    <string name="did_alarm">闹钟已设置：%1$s</string>
+    <string name="did_open">正在打开 %1$s</string>
+    <string name="did_search">正在搜索 %1$s</string>
+    <string name="did_dial">%1$s 已在拨号器中，点击拨打。</string>
+    <string name="did_event">在日历中完成此条目。</string>
+    <string name="did_share">选择分享位置。</string>
+    <string name="do_phone">立即执行：“%1$s”</string>
+    <string name="language">语言</string>
+    <string name="wall_launch">黄昏启动</string>
+    <string name="wall_jungle">月光丛林</string>
+    <string name="wall_theme">来自主题</string>
+    <string name="wall_system">Android 壁纸</string>
+    <string name="wall_plain">纯色</string>
+    <string name="wall_own">选择图片</string>
+    <string name="text_bigger">增大字体</string>
+    <string name="text_smaller">减小字体</string>
+    <string-array name="pet_woken">
+        <item>哎哟！你怎么把我吵醒了？</item>
+        <item>嘿！我刚才还在梦到芒果呢。</item>
+        <item>你知道现在几点了吗？鹦鹉也需要睡觉！</item>
+        <item>叽叽！放下手机吧，我们都累了。</item>
+        <item>再睡五分钟嘛。</item>
+        <item>谁把太阳打开了？</item>
+        <item>如果是关于 bug 的事，可以等到早上再说。</item>
+        <item>我不是夜猫子，我是鹦鹉！</item>
+    </string-array>
+    <string-array name="pet_tips">
+        <item>向左滑动查看已打开的终端。</item>
+        <item>在终端中输入 a 即可召唤你的 AI 助手。</item>
+        <item>双击 Ctrl 键可将其锁定。</item>
+        <item>长按应用图标可将其固定到停靠栏。</item>
+        <item>试试 infina theme next 吧，我都喜欢。</item>
+        <item>Polly 希望 git status 是干净的。</item>
+        <item>长按我，我会重复刚才说的话。叽叽！</item>
+    </string-array>
+    <plurals name="projects_open">
+        <item quantity="one">已打开 %1$d 个项目</item>
+        <item quantity="other">已打开 %1$d 个项目</item>
+    </plurals>
+    <plurals name="agents_working">
+        <item quantity="one">%1$d 个代理正在运行</item>
+        <item quantity="other">%1$d 个代理正在运行</item>
+    </plurals>
+    <string-array name="keys">
+        <item>#Infina</item>
+        <item>Ctrl+Shift+P|菜单</item>
+        <item>Ctrl+`|下拉代理</item>
+        <item>Ctrl+Shift+A|上次项目的默认代理</item>
+        <item>Ctrl+Shift+T / W|新建 / 关闭终端</item>
+        <item>Ctrl+Tab|下一个终端。加 Shift 为上一个</item>
+        <item>Ctrl+Shift+C / V|复制 / 粘贴</item>
+        <item>Ctrl+Shift+H|剪贴板历史</item>
+        <item>Ctrl+Shift+Plus / Minus / 0|文本大小</item>
+        <item>#项目 (tmux)</item>
+        <item>Ctrl+Space, then o|下一个窗格。窗格键也可实现此功能</item>
+        <item>Alt+Enter|下方拆分。加 Shift 为右侧拆分</item>
+        <item>Alt+Escape|关闭窗格</item>
+        <item>Alt+1 to 9|跳转到指定窗口</item>
+        <item>Alt+Left / Right|上一个 / 下一个窗口</item>
+        <item>Ctrl+Space, then c|新建窗口</item>
+        <item>Ctrl+Space, then ?|所有 tmux 快捷键</item>
+        <item>#快捷命令</item>
+        <item>a, cx, cy|默认智能体, Claude Code, Codex</item>
+        <item>ga, gd|创建/移除 Git worktree</item>
+        <item>tdl claude|编辑器、智能体和终端合一</item>
+        <item>t|连接 tmux</item>
+    </string-array>
+    <plurals name="sessions_running">
+        <item quantity="one">已打开 %1$d 个终端</item>
+        <item quantity="other">已打开 %1$d 个终端</item>
+    </plurals>
+</resources>

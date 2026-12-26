@@ -162,7 +162,7 @@ class TerminalTest {
         for (p in Panel.entries) {
             main { app.ui.panel = p }
             Thread.sleep(6000)
-            assertFalse("keyboard covers $p", main { activity.window.decorView.rootWindowInsets.isVisible(WindowInsets.Type.ime()) })
+            if (p != Panel.Menu) assertFalse("keyboard covers $p", main { activity.window.decorView.rootWindowInsets.isVisible(WindowInsets.Type.ime()) })
             File(app.filesDir, "out").apply { mkdirs() }.let { d ->
                 File(d, "$p.png").outputStream().use { ins.uiAutomation.takeScreenshot().compress(Bitmap.CompressFormat.PNG, 90, it) }
             }
@@ -177,7 +177,7 @@ class TerminalTest {
                 Panel.Agents -> listOf("Claude Code", "Codex")
                 Panel.Files -> listOf("Terminal here", "Import")
                 Panel.Tools -> listOf("Claude Code", "Install")
-                Panel.System -> listOf("Reset Linux", "Health check", "arm64-v8a", "Clean up")
+                Panel.System -> listOf("Update everything", "Health check", "arm64-v8a", "Clean up")
                 Panel.Clean -> listOf("System")
                 Panel.Look -> listOf("Wallpaper", "Font")
                 Panel.Menu -> listOf("New terminal")

@@ -29,6 +29,8 @@ class ControlTest {
         override fun remind(at: Long, text: String) { asked += at to text }
         override fun reminders() = asked
         override fun reloadWebApps() {}
+        var did: PhoneAction? = null; override var onScreen = true
+        override fun phone(action: PhoneAction): String? { did = action; return "done" }
         var said = ""; var called = ""; var visible = true
         override fun petSay(text: String) { said = text }
         override fun petName(name: String) { called = name }

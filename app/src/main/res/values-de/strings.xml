@@ -119,6 +119,8 @@
     <string name="pet_idle">%1$s ist offen und wartet auf dich.</string>
     <string name="pet_stopped">Android hat %1$s geschlossen. Tippe unten, um fortzufahren.</string>
     <string name="pet_quiet">Nichts läuft. Alles ruhig auf meiner Stange!</string>
+    <string name="pet_mute">Stimme ausschalten</string>
+    <string name="pet_talk">Stimme einschalten</string>
     <string name="terminal_widget_hint">Tippen, um eines zu öffnen. Es wird hier live angezeigt, und du kannst zwischen allen offenen wechseln.</string>
     <string name="full_screen">Vollbild</string>
     <string name="no_projects_open">Keine Projekte offen</string>
@@ -165,6 +167,19 @@
     <string name="wallpaper_named">Hintergrund: %1$s</string>
     <string name="wallpaper">Hintergrund</string>
     <string name="font">Schriftart</string>
+    <string name="keyboard">Tastatur</string>
+    <string name="stop_sure">Wirklich?</string>
+    <string name="earlier">Frühere Gespräche</string>
+    <string name="resume">Fortsetzen</string>
+    <string name="did_timer">Timer eingestellt: %1$s</string>
+    <string name="did_alarm">Wecker für %1$s eingestellt</string>
+    <string name="did_open">Öffne %1$s</string>
+    <string name="did_search">Suche nach %1$s</string>
+    <string name="did_dial">%1$s ist im Wählprogramm. Tippen zum Anrufen.</string>
+    <string name="did_event">Trage den Eintrag in deinen Kalender ein.</string>
+    <string name="did_share">Wähle, wohin du es teilen möchtest.</string>
+    <string name="do_phone">Jetzt ausführen: „%1$s“</string>
+    <string name="language">Sprache</string>
     <string name="wall_launch">Beim Einbruch der Dämmerung starten</string>
     <string name="wall_jungle">Mondheller Dschungel</string>
     <string name="wall_theme">Aus dem Thema</string>
@@ -173,11 +188,21 @@
     <string name="wall_own">Bild auswählen</string>
     <string name="text_bigger">Größerer Text</string>
     <string name="text_smaller">Kleinerer Text</string>
+    <string-array name="pet_woken">
+        <item>Aua! Warum hast du mich geweckt?</item>
+        <item>Hey! Ich habe von Mangos geträumt.</item>
+        <item>Weißt du, wie spät es ist? Papageien brauchen Schlaf!</item>
+        <item>Schnatter! Leg das Handy weg. Wir sind beide müde.</item>
+        <item>Noch fünf Minuten, bitte.</item>
+        <item>Wer hat die Sonne angemacht?</item>
+        <item>Wenn es um einen Bug geht, kann das bis morgen warten.</item>
+        <item>Ich bin keine Eule. Ich bin ein Papagei!</item>
+    </string-array>
     <string-array name="pet_tips">
-        <item>Nach links wischen, und du bist im Terminal.</item>
+        <item>Nach links wischen, um deine offenen Terminals zu sehen.</item>
         <item>Tippe a in einem Terminal, um deinen Agenten aufzurufen.</item>
         <item>Tippe zweimal auf Strg, und es bleibt gedrückt.</item>
-        <item>Drücke lange auf eine App, um sie oben zu fixieren.</item>
+        <item>Eine App gedrückt halten und an der Dock-Leiste anheften.</item>
         <item>Probier infina theme next. Mir gefallen alle.</item>
         <item>Polly will einen sauberen git status.</item>
         <item>Halte mich, und ich wiederhole das Letzte, was ich gesagt habe. Papagei!</item>

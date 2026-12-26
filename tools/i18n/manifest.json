@@ -1,2482 +1,4 @@
 {
-"ar": {
-"agent": [
-"11b39c9377",
-"الوكيل"
-],
-"agent_deck": [
-"fc65df001f",
-"مجموعة الوكلاء"
-],
-"agent_default": [
-"94da52ecd6",
-"الوكيل الافتراضي"
-],
-"agent_where": [
-"6522e99869",
-"يفتح في المشروع %1$s. يتم إعادة تشغيل وكيل يعمل بالفعل، ولا يتم تشغيله مرتين."
-],
-"agents": [
-"279b44d2ab",
-"الوكلاء"
-],
-"agents_none": [
-"f76f3a1ed6",
-"لم يتم تثبيت أي وكيل بعد. تحتاج الوكلاء إلى tmux و Node.js، والتي تمت إضافتها لك."
-],
-"agents_working#one": [
-"a23a94b883",
-"%1$d عامل يعمل"
-],
-"agents_working#other": [
-"1863fa295a",
-"%1$d عمال يعملون"
-],
-"alerts_detail": [
-"d9376775d4",
-"يُعلمك عندما يكتمل أمر طويل أو ينتهي وكيل أثناء وجودك في تطبيق آخر."
-],
-"alerts_off": [
-"680c6d1d88",
-"تنبيهات الانتهاء: معطلة"
-],
-"alerts_on": [
-"44e3e07806",
-"تنبيهات الانتهاء: مفعّلة"
-],
-"app_info": [
-"44cd64f121",
-"معلومات التطبيق"
-],
-"apps": [
-"89dd748442",
-"التطبيقات"
-],
-"ask_agent": [
-"52bf20d5a1",
-"اسأل وكيلك: “%1$s”"
-],
-"ask_hint": [
-"4486a8cea3",
-"افتح تطبيقاً أو اسأل %1$s…"
-],
-"back": [
-"4fa0834d68",
-"العودة للطرفية"
-],
-"bell": [
-"5e0074439d",
-"%1$s يريد لفت انتباهك"
-],
-"boundary": [
-"16d149c038",
-"يمكن لـ Linux هنا الوصول إلى مجلدك الشخصي والإنترنت. لا يمكنه قراءة صورك، التطبيقات الأخرى، أو إعدادات الهاتف. البرامج الداخلية غير مفصولة عن بعضها، لذا يمكن للوكيل قراءة كل شيء في مجلدك الشخصي، بما في ذلك مفاتيح SSH."
-],
-"cancel": [
-"19766ed6cc",
-"إلغاء"
-],
-"change_agent": [
-"eb23505db1",
-"اضغط لتغيير الوكيل الافتراضي"
-],
-"changed": [
-"406547f798",
-"%1$s، %2$d تغييرات"
-],
-"channel_alerts": [
-"3c8011f9bf",
-"تنبيهات الانتهاء"
-],
-"channel_sessions": [
-"ad36e3279d",
-"الأطراف المفتوحة"
-],
-"clean_none": [
-"f221bae56b",
-"لا شيء لتنظيفه"
-],
-"clean_remove": [
-"0cc6070d50",
-"إزالة المحدد، %1$s"
-],
-"clean_title": [
-"3dc050adb7",
-"إزالة %1$d عنصر؟"
-],
-"clean_up": [
-"f938c3286f",
-"تنظيف"
-],
-"clear": [
-"83b12c2216",
-"مسح"
-],
-"clip_empty": [
-"195398af71",
-"النص الذي تنسخه أثناء فتح Infina يظهر هنا."
-],
-"clip_note": [
-"9b4f392e21",
-"انقر للصق. يُحفظ فقط حتى إغلاق التطبيق، ولا تُحفظ كلمات المرور المحددة كخاصة."
-],
-"clipboard": [
-"285d69f0c5",
-"الحافظة"
-],
-"close_terminal": [
-"0d863226d9",
-"إغلاق الطرفية %1$d"
-],
-"continue_last": [
-"78959290e1",
-"متابعة آخر جلسة"
-],
-"continue_with": [
-"e4430dd7c4",
-"متابعة باستخدام %1$s"
-],
-"create": [
-"4759498ac2",
-"إنشاء"
-],
-"default_agent_start": [
-"6ef7d75568",
-"بدء الوكيل الافتراضي"
-],
-"delete": [
-"e2d0a54968",
-"حذف"
-],
-"delete_file": [
-"b545dd1651",
-"لا يمكن التراجع عن هذا."
-],
-"delete_folder": [
-"8cbd789a48",
-"سيتم حذف المجلد وكل ما بداخله. لا يمكن التراجع."
-],
-"delete_title": [
-"6474596f12",
-"حذف %1$s؟"
-],
-"done": [
-"11a6767d56",
-"تم"
-],
-"done_export": [
-"e032bb15cc",
-"تم تصدير %1$s"
-],
-"done_import": [
-"eeb325d8e9",
-"تم استيراد %1$s"
-],
-"empty_folder": [
-"3043f9fa4d",
-"هذا المجلد فارغ"
-],
-"export": [
-"3664895579",
-"تصدير"
-],
-"fact_battery": [
-"f3d1701e1d",
-"البطارية"
-],
-"fact_free": [
-"ad95d5fa65",
-"المساحة الحرة"
-],
-"fact_memory": [
-"c064fbca9d",
-"الذاكرة"
-],
-"fact_tasks": [
-"085154084c",
-"المهام"
-],
-"fact_theme": [
-"3cb8201e7f",
-"السمة"
-],
-"files": [
-"abc7e98928",
-"الملفات"
-],
-"font": [
-"64d0b3adcd",
-"الخط"
-],
-"font_named": [
-"7891d9906e",
-"الخط: %1$s"
-],
-"full_screen": [
-"674fe2acd0",
-"ملء الشاشة"
-],
-"health_check": [
-"14290e1d06",
-"فحص الحالة"
-],
-"hidden_hide": [
-"73fa9a7230",
-"إخفاء المخفي"
-],
-"hidden_show": [
-"88ee90bc2e",
-"إظهار المخفي"
-],
-"home": [
-"3a78695388",
-"الرئيسية"
-],
-"home_detail": [
-"58c5b4e199",
-"تجعل من Infina شاشة هاتفك الرئيسية، مع البحث عن التطبيقات ومشاريعك. سيطلب Android تأكيد ذلك. قم بإيقافه هنا للعودة إلى شاشتك السابقة."
-],
-"home_off": [
-"363955e03b",
-"شاشة الرئيسية: مغلقة"
-],
-"home_on": [
-"1153842448",
-"الشاشة الرئيسية: مفعّلة"
-],
-"import_file": [
-"2cff9baabf",
-"استيراد"
-],
-"install": [
-"569ca49f4a",
-"تثبيت"
-],
-"install_detail": [
-"249f9fd571",
-"بحجم %1$d م.ب تقريبًا، من %2$s. يتوفر %3$d م.ب على هاتفك. سيتم تثبيت أي متطلبات إضافية تلقائيًا."
-],
-"install_failed": [
-"0aa2be2a39",
-"فشل التثبيت"
-],
-"install_title": [
-"c37223fdc9",
-"تثبيت %1$s؟"
-],
-"installed": [
-"f8b32f4e92",
-"مثبت"
-],
-"installing": [
-"e93ce5406c",
-"جارٍ تثبيت Debian…"
-],
-"keys@00": [
-"ee21f61097",
-"#Infina"
-],
-"keys@01": [
-"23754e474a",
-"Ctrl+Shift+P|القائمة"
-],
-"keys@02": [
-"9a65da1a4f",
-"Ctrl+`|سحب لأسفل العامل"
-],
-"keys@03": [
-"246e4c1852",
-"Ctrl+Shift+A|العامل الافتراضي في آخر مشروع"
-],
-"keys@04": [
-"fc7a1f6669",
-"Ctrl+Shift+T / W|جديد / إغلاق المحطة"
-],
-"keys@05": [
-"fd6ba0cbba",
-"Ctrl+Tab|المحطة التالية. أضف Shift للسابقة"
-],
-"keys@06": [
-"2fe0d84993",
-"Ctrl+Shift+C / V|نسخ / لصق"
-],
-"keys@07": [
-"52b1d68dbe",
-"Ctrl+Shift+H|سجل الحافظة"
-],
-"keys@08": [
-"9bbc84dc38",
-"Ctrl+Shift+Plus / Minus / 0|حجم النص"
-],
-"keys@09": [
-"a0b142ab59",
-"#المشاريع (tmux)"
-],
-"keys@11": [
-"ff78a4dcd9",
-"Alt+Enter|تقسيم للأسفل. أضف Shift للتقسيم بجانب"
-],
-"keys@12": [
-"44e0b05963",
-"Alt+Escape|إغلاق اللوحة"
-],
-"keys@14": [
-"be83384013",
-"Alt+Left / Right|النافذة السابقة / التالية"
-],
-"keys@17": [
-"04b8d1e0c1",
-"#أوامر سريعة"
-],
-"keys@18": [
-"928efabac1",
-"a, cx, cy|العامل الافتراضي، Claude Code، Codex"
-],
-"keys@19": [
-"b364985849",
-"ga, gd|إنشاء / إزالة شجرة عمل Git"
-],
-"keys@20": [
-"c8786e2e64",
-"tdl claude|المحرر، العامل والصدفة معاً"
-],
-"keys@21": [
-"f84857bb70",
-"t|ربط tmux"
-],
-"keys_hint": [
-"1ed2647cd6",
-"ابحث عن الاختصارات"
-],
-"kind_ask": [
-"6a93d45962",
-"أنت تقرر"
-],
-"kind_keep": [
-"c159e7465c",
-"مُحتفظ"
-],
-"kind_safe": [
-"78607c12a0",
-"آمن: يعود تلقائيًا"
-],
-"link": [
-"b1b1bdb480",
-"رابط"
-],
-"linux_not_answering": [
-"b8faf93912",
-"Linux لا يستجيب. حاول الإصلاح ثم إعادة التعيين."
-],
-"loading": [
-"ec963ffc91",
-"جارٍ التحقق…"
-],
-"look": [
-"3907fa7f80",
-"المظهر"
-],
-"make_default": [
-"f43b942510",
-"اجعله افتراضيًا"
-],
-"manage_agents": [
-"d2bfb8aa4f",
-"إدارة الوكلاء"
-],
-"menu": [
-"99af6606ff",
-"القائمة"
-],
-"menu_hint": [
-"a72e8491eb",
-"ابحث عن أي إجراء"
-],
-"needs_tmux": [
-"7f441ef5bd",
-"المشاريع تحتاج إلى tmux (3 ميجابايت). قم بتثبيته للبدء."
-],
-"new_terminal": [
-"fe54455648",
-"طرفية جديدة"
-],
-"next_pane": [
-"00029ebe01",
-"اللوحة التالية"
-],
-"no_agents_working": [
-"ef0e18b0cc",
-"لا يوجد وكلاء يعملون"
-],
-"no_git": [
-"145d33a340",
-"لا يوجد Git"
-],
-"no_match": [
-"0bad25bcef",
-"لا تطابق"
-],
-"no_projects": [
-"e403069bad",
-"لا توجد مشاريع بعد. اكتب اسماً لبدء مشروع، أو الصق عنوان Git لاستنساخه."
-],
-"no_projects_open": [
-"cb664bc1b2",
-"لا توجد مشاريع مفتوحة"
-],
-"no_sessions": [
-"e0e0429f28",
-"لا توجد أطراف اتصال مفتوحة"
-],
-"of_limit": [
-"71e2d6ca5f",
-"%1$d من %2$d"
-],
-"open": [
-"ed077f3d81",
-"فتح"
-],
-"open_plain": [
-"058651ca87",
-"الطرفية فقط"
-],
-"open_with": [
-"c6c486cf54",
-"مع %1$s"
-],
-"paste": [
-"f3380f7b44",
-"لصق"
-],
-"pet_crowded": [
-"995337ffd5",
-"%1$d من 32 عملية قيد الاستخدام. قد يوقف Android بعضها. هل تريد إغلاق شيء ما؟"
-],
-"pet_day": [
-"069aea77af",
-"صوت! ماذا سنصنع اليوم؟"
-],
-"pet_evening": [
-"50612206a5",
-"مساء الخير! هل تريد إجراء التزام آخر؟"
-],
-"pet_hide": [
-"a6c5e2e462",
-"إخفاء الببغاء"
-],
-"pet_idle": [
-"5891966436",
-"%1$s مفتوح وينتظرك."
-],
-"pet_low": [
-"d35056c48c",
-"متبقي %1$d MB فقط على الهاتف! حاول تنظيفه."
-],
-"pet_morning": [
-"049b989fa3",
-"صباح الخير! %1$s جاهز للبناء."
-],
-"pet_night": [
-"2f0e3653c8",
-"Zzz… أوه! لقد تأخر الوقت. الراحة جيدة أيضًا."
-],
-"pet_quiet": [
-"fe1462b51e",
-"لا شيء يعمل. كل شيء هادئ على غصني!"
-],
-"pet_reminds": [
-"af6639de92",
-"صق! تذكير: %1$s"
-],
-"pet_show": [
-"6c788b17fe",
-"إظهار الببغاء"
-],
-"pet_stopped": [
-"ba26cc9a04",
-"أغلق Android %1$s. انقر عليه أدناه للمتابعة."
-],
-"pet_tips@00": [
-"9b9485d91d",
-"اسحب لليسار للدخول إلى الطرفية."
-],
-"pet_tips@01": [
-"6f8af50170",
-"اكتب a في الطرفية لاستدعاء الوكيل."
-],
-"pet_tips@02": [
-"024b3b5d2e",
-"اضغط على Ctrl مرتين لتثبيتها."
-],
-"pet_tips@03": [
-"49d8d5a1b8",
-"اضغط مطولاً على تطبيق لتثبيته في الأعلى."
-],
-"pet_tips@04": [
-"ee9d6e15f2",
-"جرّب infina theme next. أعجبني الكل."
-],
-"pet_tips@05": [
-"db1d54a386",
-"بولي تريد حالة git نظيفة."
-],
-"pet_tips@06": [
-"5b9c9122df",
-"أمسكني وأكرر آخر ما قلته. ببغاء!"
-],
-"pet_will_remind": [
-"243f1c343e",
-"حسناً! سأذكّرك: %1$s"
-],
-"pet_working": [
-"348f4e9abb",
-"%1$s يعمل في %2$s."
-],
-"pin": [
-"e961fa7ba8",
-"تثبيت في الأعلى"
-],
-"pin_dock": [
-"11167a59e6",
-"تثبيت في الشريط"
-],
-"project_hint": [
-"9193adb08d",
-"الاسم أو عنوان Git"
-],
-"project_running": [
-"f4ccae29e1",
-"قيد التشغيل"
-],
-"project_stopped": [
-"fa9d300fee",
-"كان مفتوحاً عند إغلاق Android لـ Infina"
-],
-"projects": [
-"04e2a9728a",
-"المشاريع"
-],
-"projects_open#one": [
-"17235e6231",
-"%1$d مشروع مفتوح"
-],
-"projects_open#other": [
-"93cef68271",
-"%1$d مشاريع مفتوحة"
-],
-"projects_running": [
-"a312667cec",
-"المشاريع قيد التشغيل"
-],
-"pull_down": [
-"0973624663",
-"سحب الوكيل للأسفل"
-],
-"ready": [
-"5fa7aac537",
-"جاهز"
-],
-"remind_add": [
-"4e679adbfc",
-"ذكّرني"
-],
-"remind_hint": [
-"019910825f",
-"بعد 20 دقيقة لتمديد العضلات"
-],
-"remind_note": [
-"1be5980264",
-"جرّب \"بعد ساعة ونصف لرفع الفرع\" أو \"للاتصال بالبيت في 18:30\". أثناء نوم الهاتف، قد يتأخر Android بضع دقائق."
-],
-"remind_wrong": [
-"3f28d125cf",
-"لم أتمكن من العثور على وقت في ذلك. جرّب \"بعد 20 دقيقة لتمديد العضلات\"."
-],
-"reminders": [
-"7971dd7526",
-"التذكيرات"
-],
-"remove": [
-"c3812fc4ac",
-"إزالة"
-],
-"remove_detail": [
-"4169cadd58",
-"ستبقى مشاريعك وإعداداتك وتسجيلات الدخول في مجلدك الشخصي."
-],
-"remove_dock": [
-"b27d77465c",
-"إزالة من الشريط"
-],
-"remove_title": [
-"e4dd7c24e7",
-"إزالة %1$s؟"
-],
-"repair": [
-"1196b6c538",
-"إصلاح"
-],
-"reset": [
-"4d02ef3a05",
-"إعادة تعيين Linux"
-],
-"reset_confirm": [
-"3d9ecc32a8",
-"حذف Linux، الاحتفاظ بملفاتي"
-],
-"reset_detail": [
-"c26c9d90c6",
-"هذا الإجراء يغلق جميع النوافذ ويحذف Debian مع جميع الأدوات المثبتة، بما في ذلك Claude Code وCodex. لا يمكن التراجع عنه.\n\nيتم الاحتفاظ بمجلدك الشخصي (/root): المشاريع، مفاتيح SSH، الإعدادات، وتسجيلات الدخول للوكلاء."
-],
-"reset_title": [
-"3aa3b7d827",
-"إعادة تعيين Linux؟"
-],
-"retry": [
-"d8b8392e2c",
-"حاول مجددًا"
-],
-"search_hint": [
-"da5a5e80f3",
-"ابحث عن التطبيقات والمشاريع"
-],
-"send": [
-"f6f4688ff2",
-"إرسال"
-],
-"servers": [
-"68d7beb6df",
-"الخوادم"
-],
-"servers_hint": [
-"2c1e21b059",
-"أضف واحداً في الطرفية: infina ssh add NAME USER@HOST"
-],
-"sessions_running#one": [
-"95c6cb3f79",
-"%1$d محطة مفتوحة"
-],
-"sessions_running#other": [
-"fb194ca6ef",
-"%1$d محطات مفتوحة"
-],
-"shortcuts": [
-"46e978d0c1",
-"الاختصارات"
-],
-"size_mb": [
-"7116c5c5b5",
-"%1$d م.ب"
-],
-"speak": [
-"cb09d412cc",
-"تحدث"
-],
-"start": [
-"e4bb9f1ece",
-"ابدأ"
-],
-"status_cpu": [
-"54aac653f0",
-"المعالج"
-],
-"status_debian": [
-"183d3b3c03",
-"Debian"
-],
-"status_free": [
-"79e9731751",
-"المساحة المتبقية"
-],
-"status_processes": [
-"4a81a7ba53",
-"العمليات"
-],
-"status_storage": [
-"19fc4d6b8f",
-"المساحة المستخدمة"
-],
-"still_running": [
-"a67bd6c015",
-"بعض البرامج لم تتوقف، لذا لم يتم حذف أي شيء. أغلق Infina بالكامل وحاول مرة أخرى."
-],
-"stop": [
-"cae7d57bc0",
-"إيقاف"
-],
-"system": [
-"6725e7bbcd",
-"النظام"
-],
-"terminal": [
-"e0926fdac7",
-"الطرفية"
-],
-"terminal_here": [
-"c7cd2d48bb",
-"الطرفية هنا"
-],
-"terminal_tab": [
-"afd03e2002",
-"الطرفية %1$d"
-],
-"terminal_widget_hint": [
-"0c59790025",
-"اضغط لفتح واحدة. تظهر هنا مباشرة، ويمكنك التمرير بين جميع النوافذ المفتوحة."
-],
-"text_bigger": [
-"cd0f290b32",
-"تكبير الخط"
-],
-"text_size": [
-"38775d9593",
-"حجم النص %1$d"
-],
-"text_smaller": [
-"d13cae54a4",
-"تصغير الخط"
-],
-"theme_named": [
-"231ecc27ce",
-"السمة: %1$s"
-],
-"tools": [
-"ea93d6a262",
-"الأدوات"
-],
-"tools_and_system": [
-"db39bc0446",
-"الأدوات والنظام"
-],
-"unpin": [
-"ee3c716130",
-"إلغاء التثبيت"
-],
-"update": [
-"c1c1009d3f",
-"تحديث"
-],
-"update_all": [
-"b3cbdc6557",
-"تحديث الكل"
-],
-"usage_left": [
-"4c45b7b65f",
-"متبقي %1$d%%، %2$s"
-],
-"usage_none": [
-"190adc14d5",
-"تظهر حدود الخطة بعد أن يجيب هذا الوكيل مرة واحدة في اشتراك."
-],
-"usage_over": [
-"2e01383acf",
-"%1$s: تم إعادة التعيين منذ آخر قراءة"
-],
-"usage_read": [
-"60ebd84268",
-"اقرأ %1$s"
-],
-"usage_resets": [
-"393a0dd194",
-"%1$s: يعيد التعيين %2$s"
-],
-"wall_jungle": [
-"30d7c19562",
-"غابة مضيئة بالقمر"
-],
-"wall_launch": [
-"1a7e6658ff",
-"تشغيل عند الغسق"
-],
-"wall_own": [
-"2132f60460",
-"اختر صورة"
-],
-"wall_plain": [
-"8b854ade2c",
-"بسيطة"
-],
-"wall_system": [
-"2f6c6eea29",
-"خلفية Android"
-],
-"wall_theme": [
-"b999cd6c62",
-"من السمة"
-],
-"wallpaper": [
-"a7f173cdaa",
-"الخلفية"
-],
-"wallpaper_named": [
-"14cfd29cb3",
-"الخلفية: %1$s"
-],
-"web_apps": [
-"f0a3908792",
-"تطبيقات الويب"
-],
-"work": [
-"00e13ed7af",
-"العمل"
-],
-"working_in": [
-"af3d98cc19",
-"العمل في %1$s"
-]
-},
-"bn": {
-"agent": [
-"11b39c9377",
-"এজেন্ট"
-],
-"agent_deck": [
-"fc65df001f",
-"এজেন্ট ডেক"
-],
-"agent_default": [
-"94da52ecd6",
-"ডিফল্ট এজেন্ট"
-],
-"agent_where": [
-"6522e99869",
-"প্রজেক্ট %1$s-তে ওপেন হবে। চলমান এজেন্টটি পুনরায় আনা হবে, দ্বিতীয়বার শুরু হবে না।"
-],
-"agents": [
-"279b44d2ab",
-"এজেন্টসমূহ"
-],
-"agents_none": [
-"f76f3a1ed6",
-"এখনো কোনো এজেন্ট ইনস্টল করা নেই। এজেন্টের জন্য tmux এবং Node.js প্রয়োজন, যা আপনার জন্য যোগ করা হবে।"
-],
-"agents_working#one": [
-"a23a94b883",
-"%1$dটি এজেন্ট কাজ করছে"
-],
-"agents_working#other": [
-"1863fa295a",
-"%1$dটি এজেন্ট কাজ করছে"
-],
-"alerts_detail": [
-"d9376775d4",
-"আপনি অন্য অ্যাপে থাকাকালীন দীর্ঘ কমান্ড বা এজেন্ট শেষ হলে আপনাকে জানাবে।"
-],
-"alerts_off": [
-"680c6d1d88",
-"সমাপ্ত সতর্কতা: বন্ধ"
-],
-"alerts_on": [
-"44e3e07806",
-"সমাপ্ত সতর্কতা: চালু"
-],
-"app_info": [
-"44cd64f121",
-"অ্যাপের তথ্য"
-],
-"apps": [
-"89dd748442",
-"অ্যাপস"
-],
-"ask_agent": [
-"52bf20d5a1",
-"আপনার এজেন্টকে জিজ্ঞেস করুন: “%1$s”"
-],
-"ask_hint": [
-"4486a8cea3",
-"অ্যাপ খুলুন বা %1$s-কে জিজ্ঞেস করুন…"
-],
-"back": [
-"4fa0834d68",
-"টার্মিনালে ফিরুন"
-],
-"bell": [
-"5e0074439d",
-"%1$s আপনার মনোযোগ চায়"
-],
-"boundary": [
-"16d149c038",
-"এখানে লিনাক্স আপনার হোম ফোল্ডার এবং ইন্টারনেটে পৌঁছাতে পারে। এটি আপনার ছবি, অন্য অ্যাপ বা ফোনের সেটিংস পড়তে পারে না। ভেতরের প্রোগ্রামগুলো একে অপরের থেকে আলাদা নয়, তাই একটি এজেন্ট আপনার হোম ফোল্ডারের সবকিছু, SSH কীসহ সব পড়তে পারে।"
-],
-"cancel": [
-"19766ed6cc",
-"বাতিল"
-],
-"change_agent": [
-"eb23505db1",
-"ডিফল্ট এজেন্ট পরিবর্তন করতে ট্যাপ করুন"
-],
-"changed": [
-"406547f798",
-"%1$s, %2$d পরিবর্তিত"
-],
-"channel_alerts": [
-"3c8011f9bf",
-"সমাপ্ত সতর্কতা"
-],
-"channel_sessions": [
-"ad36e3279d",
-"খোলা টার্মিনাল"
-],
-"clean_none": [
-"f221bae56b",
-"পরিষ্কার করার কিছু নেই"
-],
-"clean_remove": [
-"0cc6070d50",
-"নির্বাচিত মুছুন, %1$s"
-],
-"clean_title": [
-"3dc050adb7",
-"%1$d আইটেম মুছে ফেলবেন?"
-],
-"clean_up": [
-"f938c3286f",
-"পরিষ্কার করুন"
-],
-"clear": [
-"83b12c2216",
-"মুছুন"
-],
-"clip_empty": [
-"195398af71",
-"Infina খোলা থাকলে যে টেক্সট কপি করবেন, সেটা এখানে দেখাবে।"
-],
-"clip_note": [
-"9b4f392e21",
-"পেস্ট করতে ট্যাপ করুন। অ্যাপ বন্ধ হওয়া পর্যন্ত রাখা হয়, এবং পাসওয়ার্ড গোপন হিসেবে চিহ্নিত থাকলে বাদ দেওয়া হয়।"
-],
-"clipboard": [
-"285d69f0c5",
-"ক্লিপবোর্ড"
-],
-"close_terminal": [
-"0d863226d9",
-"টার্মিনাল বন্ধ করুন %1$d"
-],
-"continue_last": [
-"78959290e1",
-"শেষটি চালিয়ে যান"
-],
-"continue_with": [
-"e4430dd7c4",
-"%1$s দিয়ে চালিয়ে যান"
-],
-"create": [
-"4759498ac2",
-"তৈরি"
-],
-"default_agent_start": [
-"6ef7d75568",
-"ডিফল্ট এজেন্ট শুরু"
-],
-"delete": [
-"e2d0a54968",
-"মুছুন"
-],
-"delete_file": [
-"b545dd1651",
-"এটি পূর্বাবস্থায় ফেরানো যাবে না।"
-],
-"delete_folder": [
-"8cbd789a48",
-"এটি ফোল্ডার এবং এর সবকিছু মুছে ফেলবে। এটি পূর্বাবস্থায় ফেরানো যাবে না।"
-],
-"delete_title": [
-"6474596f12",
-"%1$s মুছে ফেলবেন?"
-],
-"done": [
-"11a6767d56",
-"সম্পন্ন"
-],
-"done_export": [
-"e032bb15cc",
-"%1$s এক্সপোর্ট হয়েছে"
-],
-"done_import": [
-"eeb325d8e9",
-"%1$s ইমপোর্ট হয়েছে"
-],
-"empty_folder": [
-"3043f9fa4d",
-"এই ফোল্ডারটি খালি"
-],
-"export": [
-"3664895579",
-"এক্সপোর্ট"
-],
-"fact_battery": [
-"f3d1701e1d",
-"ব্যাটারি"
-],
-"fact_free": [
-"ad95d5fa65",
-"ফ্রি"
-],
-"fact_memory": [
-"c064fbca9d",
-"মেমোরি"
-],
-"fact_tasks": [
-"085154084c",
-"টাস্ক"
-],
-"fact_theme": [
-"3cb8201e7f",
-"থিম"
-],
-"files": [
-"abc7e98928",
-"ফাইল"
-],
-"font": [
-"64d0b3adcd",
-"ফন্ট"
-],
-"font_named": [
-"7891d9906e",
-"ফন্ট: %1$s"
-],
-"full_screen": [
-"674fe2acd0",
-"সম্পূর্ণ স্ক্রিন"
-],
-"health_check": [
-"14290e1d06",
-"স্বাস্থ্য পরীক্ষা"
-],
-"hidden_hide": [
-"73fa9a7230",
-"লুকানো লুকান"
-],
-"hidden_show": [
-"88ee90bc2e",
-"লুকানো দেখান"
-],
-"home": [
-"3a78695388",
-"হোম"
-],
-"home_detail": [
-"58c5b4e199",
-"অ্যাপ সার্চ এবং আপনার প্রজেক্ট সহ Infina-কে আপনার ফোনের হোম স্ক্রিন বানান। Android নিশ্চিত করতে বলবে। পুরানো স্ক্রিনে ফিরে যেতে এখানে বন্ধ করুন।"
-],
-"home_off": [
-"363955e03b",
-"হোম স্ক্রিন: বন্ধ"
-],
-"home_on": [
-"1153842448",
-"হোম স্ক্রিন: চালু"
-],
-"import_file": [
-"2cff9baabf",
-"ইমপোর্ট"
-],
-"install": [
-"569ca49f4a",
-"ইনস্টল"
-],
-"install_detail": [
-"249f9fd571",
-"প্রায় %1$d এমবি, %2$s থেকে। ফোনে %3$d এমবি ফাঁকা আছে। এটির প্রয়োজনীয় সব কিছুও ইনস্টল হবে।"
-],
-"install_failed": [
-"0aa2be2a39",
-"সেটআপ সম্পন্ন হয়নি"
-],
-"install_title": [
-"c37223fdc9",
-"%1$s ইনস্টল করবেন?"
-],
-"installed": [
-"f8b32f4e92",
-"ইনস্টল করা"
-],
-"installing": [
-"e93ce5406c",
-"ডিবিয়ান সেটআপ হচ্ছে…"
-],
-"keys@00": [
-"ee21f61097",
-"#Infina"
-],
-"keys@01": [
-"23754e474a",
-"Ctrl+Shift+P|মেনু"
-],
-"keys@02": [
-"9a65da1a4f",
-"Ctrl+`|এজেন্ট ড্রপডাউন"
-],
-"keys@03": [
-"246e4c1852",
-"Ctrl+Shift+A|সর্বশেষ প্রজেক্টের ডিফল্ট এজেন্ট"
-],
-"keys@04": [
-"fc7a1f6669",
-"Ctrl+Shift+T / W|নতুন / বন্ধ টার্মিনাল"
-],
-"keys@05": [
-"fd6ba0cbba",
-"Ctrl+Tab|পরবর্তী টার্মিনাল। আগেরটির জন্য Shift যোগ করুন"
-],
-"keys@06": [
-"2fe0d84993",
-"Ctrl+Shift+C / V|কপি / পেস্ট"
-],
-"keys@07": [
-"52b1d68dbe",
-"Ctrl+Shift+H|ক্লিপবোর্ড ইতিহাস"
-],
-"keys@08": [
-"9bbc84dc38",
-"Ctrl+Shift+Plus / Minus / 0|টেক্সট সাইজ"
-],
-"keys@09": [
-"a0b142ab59",
-"#প্রজেক্ট (tmux)"
-],
-"keys@11": [
-"ff78a4dcd9",
-"Alt+Enter|নিচে স্প্লিট। পাশে স্প্লিট করতে Shift যোগ করুন"
-],
-"keys@12": [
-"44e0b05963",
-"Alt+Escape|প্যান বন্ধ করুন"
-],
-"keys@14": [
-"be83384013",
-"Alt+Left / Right|আগের / পরবর্তী উইন্ডো"
-],
-"keys@17": [
-"04b8d1e0c1",
-"#শর্টকট কমান্ড"
-],
-"keys@18": [
-"928efabac1",
-"a, cx, cy|ডিফল্ট এজেন্ট, Claude Code, Codex"
-],
-"keys@19": [
-"b364985849",
-"ga, gd|Git worktree তৈরি / অপসারণ"
-],
-"keys@20": [
-"c8786e2e64",
-"tdl claude|এডিটর, এজেন্ট এবং শেল একসাথে"
-],
-"keys@21": [
-"f84857bb70",
-"t|tmux-এ সংযুক্ত হন"
-],
-"keys_hint": [
-"1ed2647cd6",
-"শর্টকাট খুঁজুন"
-],
-"kind_ask": [
-"6a93d45962",
-"আপনি সিদ্ধান্ত নিন"
-],
-"kind_keep": [
-"c159e7465c",
-"রাখা হয়েছে"
-],
-"kind_safe": [
-"78607c12a0",
-"নিরাপদ: নিজে থেকেই ফিরে আসবে"
-],
-"link": [
-"b1b1bdb480",
-"লিংক"
-],
-"linux_not_answering": [
-"b8faf93912",
-"লিনুস সাড়া দিচ্ছে না। দয়া করে 'Repair' তারপর 'Reset' করুন।"
-],
-"loading": [
-"ec963ffc91",
-"চেক করা হচ্ছে…"
-],
-"look": [
-"3907fa7f80",
-"চেহারা"
-],
-"make_default": [
-"f43b942510",
-"ডিফল্ট করুন"
-],
-"manage_agents": [
-"d2bfb8aa4f",
-"এজেন্ট পরিচালনা"
-],
-"menu": [
-"99af6606ff",
-"মেনু"
-],
-"menu_hint": [
-"a72e8491eb",
-"সব অ্যাকশন খুঁজুন"
-],
-"needs_tmux": [
-"7f441ef5bd",
-"প্রজেক্টের জন্য tmux (3 MB) প্রয়োজন। শুরু করতে এটি ইনস্টল করুন।"
-],
-"new_terminal": [
-"fe54455648",
-"নতুন টার্মিনাল"
-],
-"next_pane": [
-"00029ebe01",
-"পরবর্তী প্যান"
-],
-"no_agents_working": [
-"ef0e18b0cc",
-"কোনো এজেন্ট কাজ করছে না"
-],
-"no_git": [
-"145d33a340",
-"Git নেই"
-],
-"no_match": [
-"0bad25bcef",
-"কোনো অ্যাপ মিলেনি"
-],
-"no_projects": [
-"e403069bad",
-"এখনো কোনো প্রজেক্ট নেই। শুরু করতে একটি নাম লিখুন, বা ক্লোন করতে একটি Git ঠিকানা পেস্ট করুন।"
-],
-"no_projects_open": [
-"cb664bc1b2",
-"কোনো প্রজেক্ট খোলা নেই"
-],
-"no_sessions": [
-"e0e0429f28",
-"কোনো টার্মিনাল খোলা নেই"
-],
-"of_limit": [
-"71e2d6ca5f",
-"%2$d এর মধ্যে %1$d"
-],
-"open": [
-"ed077f3d81",
-"খোল"
-],
-"open_plain": [
-"058651ca87",
-"শুধু টার্মিনাল"
-],
-"open_with": [
-"c6c486cf54",
-"%1$s সহ"
-],
-"paste": [
-"f3380f7b44",
-"পেস্ট"
-],
-"pet_crowded": [
-"995337ffd5",
-"৩২টির মধ্যে %1$d প্রসেস ব্যবহৃত হচ্ছে। Android কিছু বন্ধ করতে পারে। কিছু বন্ধ করবেন?"
-],
-"pet_day": [
-"069aea77af",
-"কাকলি! আজ আমরা কী বানাচ্ছি?"
-],
-"pet_evening": [
-"50612206a5",
-"শুভ সন্ধ্যা! আরেকটি কমিট?"
-],
-"pet_hide": [
-"a6c5e2e462",
-"টোডুকে লুকান"
-],
-"pet_idle": [
-"5891966436",
-"%1$s ওপেন আছে এবং আপনার জন্য অপেক্ষা করছে।"
-],
-"pet_low": [
-"d35056c48c",
-"ফোনে মাত্র %1$d MB বাকি! 'Clean up' চেষ্টা করুন।"
-],
-"pet_morning": [
-"049b989fa3",
-"শুভ সকাল! %1$s তৈরি করতে প্রস্তুত।"
-],
-"pet_night": [
-"2f0e3653c8",
-"জিঁজ… ওহ! রাত হয়েছে। বিশ্রামও ভালো।"
-],
-"pet_quiet": [
-"fe1462b51e",
-"কিছু চলছে না। এখানে সব শান্ত!"
-],
-"pet_reminds": [
-"af6639de92",
-"কাক! রিমাইন্ডার: %1$s"
-],
-"pet_show": [
-"6c788b17fe",
-"টোডুকে দেখান"
-],
-"pet_stopped": [
-"ba26cc9a04",
-"Android %1$s বন্ধ করেছে। চালিয়ে যেতে নিচে ট্যাপ করুন।"
-],
-"pet_tips@00": [
-"9b9485d91d",
-"বামে সোয়াইপ করুন, টার্মিনালে যাবেন।"
-],
-"pet_tips@01": [
-"6f8af50170",
-"টার্মিনালে a টাইপ করলে এজেন্ট ডাকবেন।"
-],
-"pet_tips@02": [
-"024b3b5d2e",
-"Ctrl দুবার ট্যাপ করলে তা চাপা থাকবে।"
-],
-"pet_tips@03": [
-"49d8d5a1b8",
-"অ্যাপে দীর্ঘক্ষণ চাপ দিলে তা উপরে পিন হবে।"
-],
-"pet_tips@04": [
-"ee9d6e15f2",
-"infina theme next চেষ্টা করুন। সবগুলোই ভালো লাগে।"
-],
-"pet_tips@05": [
-"db1d54a386",
-"Polly চায় একটি পরিষ্কার git status।"
-],
-"pet_tips@06": [
-"5b9c9122df",
-"আমাকে ধরে রাখুন, আমি শেষ কথাটি আবার বলব। টুইটু!"
-],
-"pet_will_remind": [
-"243f1c343e",
-"বুঝেছি! আমি রিমাইন্ডার দেব: %1$s"
-],
-"pet_working": [
-"348f4e9abb",
-"%1$s, %2$s-তে কাজ করছে।"
-],
-"pin": [
-"e961fa7ba8",
-"শীর্ষে পিন করুন"
-],
-"pin_dock": [
-"11167a59e6",
-"ডকে পিন করুন"
-],
-"project_hint": [
-"9193adb08d",
-"নাম বা Git ঠিকানা"
-],
-"project_running": [
-"f4ccae29e1",
-"চলছে"
-],
-"project_stopped": [
-"fa9d300fee",
-"Android যখন Infina বন্ধ করেছিল তখন এটি খোলা ছিল"
-],
-"projects": [
-"04e2a9728a",
-"প্রজেক্ট"
-],
-"projects_open#one": [
-"17235e6231",
-"%1$dটি প্রজেক্ট খোলা"
-],
-"projects_open#other": [
-"93cef68271",
-"%1$dটি প্রজেক্ট খোলা"
-],
-"projects_running": [
-"a312667cec",
-"চলমান প্রজেক্ট"
-],
-"pull_down": [
-"0973624663",
-"ডাউন এজেন্ট"
-],
-"ready": [
-"5fa7aac537",
-"প্রস্তুত"
-],
-"remind_add": [
-"4e679adbfc",
-"রিমাইন্ডার দিন"
-],
-"remind_hint": [
-"019910825f",
-"২০ মিনিট পর স্ট্রেচ করতে"
-],
-"remind_note": [
-"1be5980264",
-"“১ ঘণ্টা ৩০ মিনিট পর ব্রাঞ্চ পুশ করতে” বা “১৮:৩০ টায় বাড়িতে কল করতে” চেষ্টা করুন। ফোন ঘুমালে, অ্যান্ড্রয়েড কয়েক মিনিট দেরি করতে পারে।"
-],
-"remind_wrong": [
-"3f28d125cf",
-"সময় খুঁজে পাইনি। “২০ মিনিট পর স্ট্রেচ করতে” চেষ্টা করুন।"
-],
-"reminders": [
-"7971dd7526",
-"রিমাইন্ডার"
-],
-"remove": [
-"c3812fc4ac",
-"রিমুভ"
-],
-"remove_detail": [
-"4169cadd58",
-"আপনার প্রজেক্ট, সেটিংস এবং লগইন আপনার হোম ফোল্ডারেই থাকবে।"
-],
-"remove_dock": [
-"b27d77465c",
-"ডক থেকে সরান"
-],
-"remove_title": [
-"e4dd7c24e7",
-"%1$s রিমুভ করবেন?"
-],
-"repair": [
-"1196b6c538",
-"মেরামত"
-],
-"reset": [
-"4d02ef3a05",
-"লিনাক্স রিসেট"
-],
-"reset_confirm": [
-"3d9ecc32a8",
-"লিনাক্স মুছুন, আমার ফাইল রাখুন"
-],
-"reset_detail": [
-"c26c9d90c6",
-"এতে সব টার্মিনাল বন্ধ হয়ে যাবে এবং ক্লোড কোড ও কোডেকসহ সব ইনস্টল করা টুলসহ ডেবিয়ান মুছে যাবে। এটি পূর্বাবস্থায় ফেরানো যাবে না।\n\nআপনার হোম ফোল্ডার (/root) সংরক্ষিত থাকবে: প্রজেক্ট, SSH কী, সেটিংস এবং এজেন্ট লগইন।"
-],
-"reset_title": [
-"3aa3b7d827",
-"লিনাক্স রিসেট করবেন?"
-],
-"retry": [
-"d8b8392e2c",
-"আবার চেষ্টা করুন"
-],
-"search_hint": [
-"da5a5e80f3",
-"অ্যাপ এবং প্রজেক্ট খুঁজুন"
-],
-"send": [
-"f6f4688ff2",
-"পাঠান"
-],
-"servers": [
-"68d7beb6df",
-"সার্ভার"
-],
-"servers_hint": [
-"2c1e21b059",
-"টার্মিনালে যোগ করুন: infina ssh add NAME USER@HOST"
-],
-"sessions_running#one": [
-"95c6cb3f79",
-"%1$dটি টার্মিনাল খোলা"
-],
-"sessions_running#other": [
-"fb194ca6ef",
-"%1$dটি টার্মিনাল খোলা"
-],
-"shortcuts": [
-"46e978d0c1",
-"শর্টকাট"
-],
-"size_mb": [
-"7116c5c5b5",
-"%1$d এমবি"
-],
-"speak": [
-"cb09d412cc",
-"কথোপকথন"
-],
-"start": [
-"e4bb9f1ece",
-"শুরু"
-],
-"status_cpu": [
-"54aac653f0",
-"প্রসেসর"
-],
-"status_debian": [
-"183d3b3c03",
-"ডিবিয়ান"
-],
-"status_free": [
-"79e9731751",
-"ফোনে ফাঁকা"
-],
-"status_processes": [
-"4a81a7ba53",
-"প্রসেস"
-],
-"status_storage": [
-"19fc4d6b8f",
-"স্টোরেজ ব্যবহৃত"
-],
-"still_running": [
-"a67bd6c015",
-"কিছু প্রোগ্রাম বন্ধ হয়নি, তাই কিছুই মুছে যায়নি। Infina সম্পূর্ণ বন্ধ করে আবার চেষ্টা করুন।"
-],
-"stop": [
-"cae7d57bc0",
-"বন্ধ"
-],
-"system": [
-"6725e7bbcd",
-"সিস্টেম"
-],
-"terminal": [
-"e0926fdac7",
-"টার্মিনাল"
-],
-"terminal_here": [
-"c7cd2d48bb",
-"এখানে টার্মিনাল"
-],
-"terminal_tab": [
-"afd03e2002",
-"টার্মিনাল %1$d"
-],
-"terminal_widget_hint": [
-"0c59790025",
-"খুলতে ট্যাপ করুন। এখানে লাইভ দেখাবে, খোলা সবগুলোর মধ্যে সোয়াইপ করতে পারবেন।"
-],
-"text_bigger": [
-"cd0f290b32",
-"বড় টেক্সট"
-],
-"text_size": [
-"38775d9593",
-"টেক্সট সাইজ %1$d"
-],
-"text_smaller": [
-"d13cae54a4",
-"ছোট টেক্সট"
-],
-"theme_named": [
-"231ecc27ce",
-"থিম: %1$s"
-],
-"tools": [
-"ea93d6a262",
-"টুলস"
-],
-"tools_and_system": [
-"db39bc0446",
-"টুলস ও সিস্টেম"
-],
-"unpin": [
-"ee3c716130",
-"পিন খুলুন"
-],
-"update": [
-"c1c1009d3f",
-"আপডেট"
-],
-"update_all": [
-"b3cbdc6557",
-"সব আপডেট করুন"
-],
-"usage_left": [
-"4c45b7b65f",
-"%1$d%% বাকি, %2$s"
-],
-"usage_none": [
-"190adc14d5",
-"সাবস্ক্রিপশনে এই এজেন্টটি একবার উত্তর দেওয়ার পর প্ল্যান লিমিট দেখা যাবে।"
-],
-"usage_over": [
-"2e01383acf",
-"%1$s: শেষ রিডিংয়ের পর থেকে পুনরায় সেট হয়েছে"
-],
-"usage_read": [
-"60ebd84268",
-"%1$s পড়ুন"
-],
-"usage_resets": [
-"393a0dd194",
-"%1$s: পুনরায় সেট হবে %2$s"
-],
-"wall_jungle": [
-"30d7c19562",
-"চাঁদের আলোয় জঙ্গল"
-],
-"wall_launch": [
-"1a7e6658ff",
-"সন্ধ্যায় চালু"
-],
-"wall_own": [
-"2132f60460",
-"ছবি বেছে নিন"
-],
-"wall_plain": [
-"8b854ade2c",
-"সাধারণ"
-],
-"wall_system": [
-"2f6c6eea29",
-"অ্যান্ড্রয়েড ওয়ালপেপার"
-],
-"wall_theme": [
-"b999cd6c62",
-"থিম থেকে"
-],
-"wallpaper": [
-"a7f173cdaa",
-"ওয়ালপেপার"
-],
-"wallpaper_named": [
-"14cfd29cb3",
-"ওয়ালপেপার: %1$s"
-],
-"web_apps": [
-"f0a3908792",
-"ওয়েব অ্যাপ"
-],
-"work": [
-"00e13ed7af",
-"কাজ"
-],
-"working_in": [
-"af3d98cc19",
-"%1$s-এ কাজ করছি"
-]
-},
-"cs": {
-"agent": [
-"11b39c9377",
-"Agent"
-],
-"agent_deck": [
-"fc65df001f",
-"Agent deck"
-],
-"agent_default": [
-"94da52ecd6",
-"Výchozí agent"
-],
-"agent_where": [
-"6522e99869",
-"Otevře se v projektu %1$s. Pokud již běží, agent se pouze obnoví, nikoliv spustí znovu."
-],
-"agents": [
-"279b44d2ab",
-"Agenti"
-],
-"agents_none": [
-"f76f3a1ed6",
-"Zatím není nainstalován žádný agent. Pro agenty jsou potřeba tmux a Node.js, které jsou přidány automaticky."
-],
-"agents_working#one": [
-"a23a94b883",
-"%1$d agent pracuje"
-],
-"agents_working#other": [
-"1863fa295a",
-"%1$d agentů pracuje"
-],
-"alerts_detail": [
-"d9376775d4",
-"Upozorní vás, když se dlouhý příkaz nebo agent dokončí, zatímco jste v jiné aplikaci."
-],
-"alerts_off": [
-"680c6d1d88",
-"Dokončená upozornění: vypnuto"
-],
-"alerts_on": [
-"44e3e07806",
-"Dokončená upozornění: zapnuto"
-],
-"app_info": [
-"44cd64f121",
-"Informace o aplikaci"
-],
-"apps": [
-"89dd748442",
-"Aplikace"
-],
-"ask_agent": [
-"52bf20d5a1",
-"Zeptejte se svého agenta: „%1$s“"
-],
-"ask_hint": [
-"4486a8cea3",
-"Otevřít aplikaci nebo se zeptat %1$s…"
-],
-"back": [
-"4fa0834d68",
-"Zpět do terminálu"
-],
-"bell": [
-"5e0074439d",
-"%1$s chce vaši pozornost"
-],
-"boundary": [
-"16d149c038",
-"Linux zde má přístup k vaší domovské složce a internetu. Nemůže číst vaše fotky, jiné aplikace ani nastavení telefonu. Programy uvnitř nejsou navzájem oddělené, takže agent může číst vše ve vaší domovské složce, včetně SSH klíčů."
-],
-"cancel": [
-"19766ed6cc",
-"Zrušit"
-],
-"change_agent": [
-"eb23505db1",
-"Klepněte pro změnu výchozího agenta"
-],
-"changed": [
-"406547f798",
-"%1$s, %2$d změněno"
-],
-"channel_alerts": [
-"3c8011f9bf",
-"Dokončené upozornění"
-],
-"channel_sessions": [
-"ad36e3279d",
-"Otevřené terminály"
-],
-"clean_none": [
-"f221bae56b",
-"Nic k vyčištění"
-],
-"clean_remove": [
-"0cc6070d50",
-"Odebrat vybrané, %1$s"
-],
-"clean_title": [
-"3dc050adb7",
-"Odebrat %1$d položek?"
-],
-"clean_up": [
-"f938c3286f",
-"Vyčistit"
-],
-"clear": [
-"83b12c2216",
-"Vymazat"
-],
-"clip_empty": [
-"195398af71",
-"Text, který zkopírujete, když je Infina otevřená, se zobrazí zde."
-],
-"clip_note": [
-"9b4f392e21",
-"Klepnutím vložíte. Udržuje se pouze do uzavření aplikace a hesla označená jako soukromá jsou vynechána."
-],
-"clipboard": [
-"285d69f0c5",
-"Schránka"
-],
-"close_terminal": [
-"0d863226d9",
-"Zavřít terminál %1$d"
-],
-"continue_last": [
-"78959290e1",
-"Pokračovat naposledy"
-],
-"continue_with": [
-"e4430dd7c4",
-"Pokračovat s %1$s"
-],
-"create": [
-"4759498ac2",
-"Vytvořit"
-],
-"default_agent_start": [
-"6ef7d75568",
-"Spustit výchozího agenta"
-],
-"delete": [
-"e2d0a54968",
-"Smazat"
-],
-"delete_file": [
-"b545dd1651",
-"Tuto akci nelze vrátit."
-],
-"delete_folder": [
-"8cbd789a48",
-"Tím se smaže složka i vše v ní. Tuto akci nelze vrátit."
-],
-"delete_title": [
-"6474596f12",
-"Smazat %1$s?"
-],
-"done": [
-"11a6767d56",
-"Hotovo"
-],
-"done_export": [
-"e032bb15cc",
-"Exportováno %1$s"
-],
-"done_import": [
-"eeb325d8e9",
-"Importováno %1$s"
-],
-"empty_folder": [
-"3043f9fa4d",
-"Tato složka je prázdná"
-],
-"export": [
-"3664895579",
-"Export"
-],
-"fact_battery": [
-"f3d1701e1d",
-"baterie"
-],
-"fact_free": [
-"ad95d5fa65",
-"volné"
-],
-"fact_memory": [
-"c064fbca9d",
-"paměť"
-],
-"fact_tasks": [
-"085154084c",
-"úlohy"
-],
-"fact_theme": [
-"3cb8201e7f",
-"téma"
-],
-"files": [
-"abc7e98928",
-"Soubory"
-],
-"font": [
-"64d0b3adcd",
-"Písmo"
-],
-"font_named": [
-"7891d9906e",
-"Písmo: %1$s"
-],
-"full_screen": [
-"674fe2acd0",
-"Celá obrazovka"
-],
-"health_check": [
-"14290e1d06",
-"Kontrola stavu"
-],
-"hidden_hide": [
-"73fa9a7230",
-"Skrýt skryté"
-],
-"hidden_show": [
-"88ee90bc2e",
-"Zobrazit skryté"
-],
-"home": [
-"3a78695388",
-"Domů"
-],
-"home_detail": [
-"58c5b4e199",
-"Nastaví Infinu jako domovskou obrazovku telefonu s vyhledáváním aplikací a vašimi projekty. Android se vás zeptá na potvrzení. Zde ji můžete vypnout a vrátit se k té předchozí."
-],
-"home_off": [
-"363955e03b",
-"Domovská obrazovka: vypnuto"
-],
-"home_on": [
-"1153842448",
-"Domovská obrazovka: zapnuto"
-],
-"import_file": [
-"2cff9baabf",
-"Import"
-],
-"install": [
-"569ca49f4a",
-"Instalovat"
-],
-"install_detail": [
-"249f9fd571",
-"Přibližně %1$d MB, ze zdroje %2$s. V telefonu je volno %3$d MB. Všechny potřebné závislosti jsou nainstalovány."
-],
-"install_failed": [
-"0aa2be2a39",
-"Instalace se nepodařila"
-],
-"install_title": [
-"c37223fdc9",
-"Instalovat %1$s?"
-],
-"installed": [
-"f8b32f4e92",
-"Nainstalováno"
-],
-"installing": [
-"e93ce5406c",
-"Instalace Debianu…"
-],
-"keys@00": [
-"ee21f61097",
-"#Infina"
-],
-"keys@01": [
-"23754e474a",
-"Ctrl+Shift+P|Menu"
-],
-"keys@02": [
-"9a65da1a4f",
-"Ctrl+`|Stáhnout agenta"
-],
-"keys@03": [
-"246e4c1852",
-"Ctrl+Shift+A|Výchozí agent v posledním projektu"
-],
-"keys@04": [
-"fc7a1f6669",
-"Ctrl+Shift+T / W|Nový / zavřít terminál"
-],
-"keys@05": [
-"fd6ba0cbba",
-"Ctrl+Tab|Další terminál. Přidejte Shift pro předchozí"
-],
-"keys@06": [
-"2fe0d84993",
-"Ctrl+Shift+C / V|Kopírovat / vložit"
-],
-"keys@07": [
-"52b1d68dbe",
-"Ctrl+Shift+H|Historie schránky"
-],
-"keys@08": [
-"9bbc84dc38",
-"Ctrl+Shift+Plus / Minus / 0|Velikost textu"
-],
-"keys@09": [
-"a0b142ab59",
-"#Projekty (tmux)"
-],
-"keys@11": [
-"ff78a4dcd9",
-"Alt+Enter|Rozdělit dolů. Přidejte Shift pro rozdělení vedle"
-],
-"keys@12": [
-"44e0b05963",
-"Alt+Escape|Zavřít panel"
-],
-"keys@14": [
-"be83384013",
-"Alt+Left / Right|Předchozí / další okno"
-],
-"keys@17": [
-"04b8d1e0c1",
-"#Rychlé příkazy"
-],
-"keys@18": [
-"928efabac1",
-"a, cx, cy|Výchozí agent, Claude Code, Codex"
-],
-"keys@19": [
-"b364985849",
-"ga, gd|Vytvořit / odstranit Git worktree"
-],
-"keys@20": [
-"c8786e2e64",
-"tdl claude|Editor, agent a shell dohromady"
-],
-"keys@21": [
-"f84857bb70",
-"t|Připojit tmux"
-],
-"keys_hint": [
-"1ed2647cd6",
-"Vyhledat zkratky"
-],
-"kind_ask": [
-"6a93d45962",
-"Rozhodnete se"
-],
-"kind_keep": [
-"c159e7465c",
-"Uloženo"
-],
-"kind_safe": [
-"78607c12a0",
-"Bezpečné: obnoví se samo"
-],
-"link": [
-"b1b1bdb480",
-"odkaz"
-],
-"linux_not_answering": [
-"b8faf93912",
-"Linux neodpovídá. Zkuste Opravit a poté Resetovat."
-],
-"loading": [
-"ec963ffc91",
-"Načítání…"
-],
-"look": [
-"3907fa7f80",
-"Vzhled"
-],
-"make_default": [
-"f43b942510",
-"Nastavit jako výchozí"
-],
-"manage_agents": [
-"d2bfb8aa4f",
-"Spravovat agenty"
-],
-"menu": [
-"99af6606ff",
-"Menu"
-],
-"menu_hint": [
-"a72e8491eb",
-"Vyhledat všechny akce"
-],
-"needs_tmux": [
-"7f441ef5bd",
-"Projekty potřebují tmux (3 MB). Nainstalujte jej pro zahájení."
-],
-"new_terminal": [
-"fe54455648",
-"Nový terminál"
-],
-"next_pane": [
-"00029ebe01",
-"Další panel"
-],
-"no_agents_working": [
-"ef0e18b0cc",
-"Žádní agenti nepracují"
-],
-"no_git": [
-"145d33a340",
-"Žádný Git"
-],
-"no_match": [
-"0bad25bcef",
-"Žádná aplikace neodpovídá"
-],
-"no_projects": [
-"e403069bad",
-"Zatím žádné projekty. Zadejte název pro spuštění nového nebo vložte Git adresu pro naklonování."
-],
-"no_projects_open": [
-"cb664bc1b2",
-"Žádné projekty otevřené"
-],
-"no_sessions": [
-"e0e0429f28",
-"Žádné otevřené terminály"
-],
-"of_limit": [
-"71e2d6ca5f",
-"%1$d z %2$d"
-],
-"open": [
-"ed077f3d81",
-"Otevřít"
-],
-"open_plain": [
-"058651ca87",
-"Pouze terminál"
-],
-"open_with": [
-"c6c486cf54",
-"S %1$s"
-],
-"paste": [
-"f3380f7b44",
-"Vložit"
-],
-"pet_crowded": [
-"995337ffd5",
-"Používá se %1$d z 32 procesů. Android může některé ukončit. Zavřít něco?"
-],
-"pet_day": [
-"069aea77af",
-"Krkavčí! Co dnes tvoříme?"
-],
-"pet_evening": [
-"50612206a5",
-"Dobrý večer! Ještě jeden commit?"
-],
-"pet_hide": [
-"a6c5e2e462",
-"Skrýt papouška"
-],
-"pet_idle": [
-"5891966436",
-"%1$s je otevřené a čeká na vás."
-],
-"pet_low": [
-"d35056c48c",
-"Zbývá jen %1$d MB místa na telefonu! Zkuste vyčistit."
-],
-"pet_morning": [
-"049b989fa3",
-"Dobré ráno! %1$s je připraveno na stavění."
-],
-"pet_night": [
-"2f0e3653c8",
-"Zzz… ach! Je pozdě. Odpočinek je také dobrý."
-],
-"pet_quiet": [
-"fe1462b51e",
-"Nic neběží. Klid na mé větví!"
-],
-"pet_reminds": [
-"af6639de92",
-"Kvák! Upozornění: %1$s"
-],
-"pet_show": [
-"6c788b17fe",
-"Zobrazit papouška"
-],
-"pet_stopped": [
-"ba26cc9a04",
-"Android ukončil %1$s. Klepnutím níže pokračujte."
-],
-"pet_tips@00": [
-"9b9485d91d",
-"Přejeďte doleva a jste v terminálu."
-],
-"pet_tips@01": [
-"6f8af50170",
-"Napište a v terminálu pro zavolání vašeho agenta."
-],
-"pet_tips@02": [
-"024b3b5d2e",
-"Dvakrát klepněte na Ctrl a zůstane stisknutý."
-],
-"pet_tips@03": [
-"49d8d5a1b8",
-"Dlouze podržte aplikaci pro přichycení nahoru."
-],
-"pet_tips@04": [
-"ee9d6e15f2",
-"Zkuste infina theme next. Líbí se mi všechny."
-],
-"pet_tips@05": [
-"db1d54a386",
-"Polly chce čistý git status."
-],
-"pet_tips@06": [
-"5b9c9122df",
-"Podržte mě a zopakuji poslední větu. Papoušek!"
-],
-"pet_will_remind": [
-"243f1c343e",
-"Rozumím! Připomenu vám: %1$s"
-],
-"pet_working": [
-"348f4e9abb",
-"%1$s pracuje v %2$s."
-],
-"pin": [
-"e961fa7ba8",
-"Připnout nahoru"
-],
-"pin_dock": [
-"11167a59e6",
-"Přichytit k docku"
-],
-"project_hint": [
-"9193adb08d",
-"Název nebo Git adresa"
-],
-"project_running": [
-"f4ccae29e1",
-"Běžící"
-],
-"project_stopped": [
-"fa9d300fee",
-"Byl otevřený, když Android zavřel Infinu"
-],
-"projects": [
-"04e2a9728a",
-"Projekty"
-],
-"projects_open#one": [
-"17235e6231",
-"%1$d projekt otevřen"
-],
-"projects_open#other": [
-"93cef68271",
-"%1$d projektů otevřených"
-],
-"projects_running": [
-"a312667cec",
-"Projekty běžící"
-],
-"pull_down": [
-"0973624663",
-"Agent z dolní lišty"
-],
-"ready": [
-"5fa7aac537",
-"Připraveno"
-],
-"remind_add": [
-"4e679adbfc",
-"Připomenout mi"
-],
-"remind_hint": [
-"019910825f",
-"za 20 min na protažení"
-],
-"remind_note": [
-"1be5980264",
-"Zkuste „za 1h30m na push větvě“ nebo „na zavolání domů v 18:30“. Když telefon spí, Android může být o několik minut později."
-],
-"remind_wrong": [
-"3f28d125cf",
-"Nenašel jsem čas v této větě. Zkuste „za 20 min na protažení“."
-],
-"reminders": [
-"7971dd7526",
-"Upozornění"
-],
-"remove": [
-"c3812fc4ac",
-"Odebrat"
-],
-"remove_detail": [
-"4169cadd58",
-"Vaše projekty, nastavení a přihlašovací údaje zůstanou ve vaší domovské složce."
-],
-"remove_dock": [
-"b27d77465c",
-"Odebrat z docku"
-],
-"remove_title": [
-"e4dd7c24e7",
-"Odebrat %1$s?"
-],
-"repair": [
-"1196b6c538",
-"Oprava"
-],
-"reset": [
-"4d02ef3a05",
-"Resetovat Linux"
-],
-"reset_confirm": [
-"3d9ecc32a8",
-"Smazat Linux, zachovat soubory"
-],
-"reset_detail": [
-"c26c9d90c6",
-"Tím se zavřou všechny terminály a smaže se Debian se všemi nainstalovanými nástroji, včetně Claude Code a Codex. Tuto akci nelze vrátit zpět.\n\nVaše domovská složka (/root) zůstane: projekty, SSH klíče, nastavení a přihlašovací údaje agentů."
-],
-"reset_title": [
-"3aa3b7d827",
-"Resetovat Linux?"
-],
-"retry": [
-"d8b8392e2c",
-"Zkusit znovu"
-],
-"search_hint": [
-"da5a5e80f3",
-"Hledat aplikace a projekty"
-],
-"send": [
-"f6f4688ff2",
-"Odeslat"
-],
-"servers": [
-"68d7beb6df",
-"Servery"
-],
-"servers_hint": [
-"2c1e21b059",
-"Přidejte jeden v terminálu: infina ssh add JMÉNO UŽIVATEL@HOST"
-],
-"sessions_running#one": [
-"95c6cb3f79",
-"%1$d terminál otevřen"
-],
-"sessions_running#other": [
-"fb194ca6ef",
-"%1$d terminálů otevřených"
-],
-"shortcuts": [
-"46e978d0c1",
-"Zkratky"
-],
-"size_mb": [
-"7116c5c5b5",
-"%1$d MB"
-],
-"speak": [
-"cb09d412cc",
-"Mluvit"
-],
-"start": [
-"e4bb9f1ece",
-"Spustit"
-],
-"status_cpu": [
-"54aac653f0",
-"Procesor"
-],
-"status_debian": [
-"183d3b3c03",
-"Debian"
-],
-"status_free": [
-"79e9731751",
-"Volno v telefonu"
-],
-"status_processes": [
-"4a81a7ba53",
-"Procesy"
-],
-"status_storage": [
-"19fc4d6b8f",
-"Využité úložiště"
-],
-"still_running": [
-"a67bd6c015",
-"Některé programy se nezastavily, takže nic nebylo smazáno. Úplně zavřete Infinu a zkuste to znovu."
-],
-"stop": [
-"cae7d57bc0",
-"Zastavit"
-],
-"system": [
-"6725e7bbcd",
-"Systém"
-],
-"terminal": [
-"e0926fdac7",
-"Terminál"
-],
-"terminal_here": [
-"c7cd2d48bb",
-"Terminál zde"
-],
-"terminal_tab": [
-"afd03e2002",
-"Terminál %1$d"
-],
-"terminal_widget_hint": [
-"0c59790025",
-"Klepněte pro otevření. Zobrazuje se zde živě a můžete přejíždět mezi všemi otevřenými."
-],
-"text_bigger": [
-"cd0f290b32",
-"Větší text"
-],
-"text_size": [
-"38775d9593",
-"Velikost textu %1$d"
-],
-"text_smaller": [
-"d13cae54a4",
-"Menší text"
-],
-"theme_named": [
-"231ecc27ce",
-"Téma: %1$s"
-],
-"tools": [
-"ea93d6a262",
-"Nástroje"
-],
-"tools_and_system": [
-"db39bc0446",
-"Nástroje a systém"
-],
-"unpin": [
-"ee3c716130",
-"Odepnout"
-],
-"update": [
-"c1c1009d3f",
-"Aktualizovat"
-],
-"update_all": [
-"b3cbdc6557",
-"Aktualizovat vše"
-],
-"usage_left": [
-"4c45b7b65f",
-"Zbývá %1$d%%, %2$s"
-],
-"usage_none": [
-"190adc14d5",
-"Plány limitů se zobrazí, až tento agent jednou odpoví na předplatném."
-],
-"usage_over": [
-"2e01383acf",
-"%1$s: již se obnovilo od posledního načtení"
-],
-"usage_read": [
-"60ebd84268",
-"Načíst %1$s"
-],
-"usage_resets": [
-"393a0dd194",
-"%1$s: obnoví se %2$s"
-],
-"wall_jungle": [
-"30d7c19562",
-"Měsíčná džungle"
-],
-"wall_launch": [
-"1a7e6658ff",
-"Spustit při soumraku"
-],
-"wall_own": [
-"2132f60460",
-"Vybrat obrázek"
-],
-"wall_plain": [
-"8b854ade2c",
-"Jednobarevná"
-],
-"wall_system": [
-"2f6c6eea29",
-"Android tapeta"
-],
-"wall_theme": [
-"b999cd6c62",
-"Z tématu"
-],
-"wallpaper": [
-"a7f173cdaa",
-"Tapeta"
-],
-"wallpaper_named": [
-"14cfd29cb3",
-"Tapeta: %1$s"
-],
-"web_apps": [
-"f0a3908792",
-"Webové aplikace"
-],
-"work": [
-"00e13ed7af",
-"práce"
-],
-"working_in": [
-"af3d98cc19",
-"Pracuji v %1$s"
-]
-},
 "de": {
 "agent": [
 "11b39c9377",
@@ -2638,6 +160,38 @@
 "6474596f12",
 "%1$s löschen?"
 ],
+"did_alarm": [
+"ac11d8dc77",
+"Wecker für %1$s eingestellt"
+],
+"did_dial": [
+"dfc77f96ea",
+"%1$s ist im Wählprogramm. Tippen zum Anrufen."
+],
+"did_event": [
+"5068b24d28",
+"Trage den Eintrag in deinen Kalender ein."
+],
+"did_open": [
+"1fb17b9bb5",
+"Öffne %1$s"
+],
+"did_search": [
+"b6349949f8",
+"Suche nach %1$s"
+],
+"did_share": [
+"64f1635072",
+"Wähle, wohin du es teilen möchtest."
+],
+"did_timer": [
+"d5a1c9dc6a",
+"Timer eingestellt: %1$s"
+],
+"do_phone": [
+"a147f346e6",
+"Jetzt ausführen: „%1$s“"
+],
 "done": [
 "11a6767d56",
 "Fertig"
@@ -2649,6 +203,10 @@
 "done_import": [
 "eeb325d8e9",
 "%1$s importiert"
+],
+"earlier": [
+"b520538601",
+"Frühere Gespräche"
 ],
 "empty_folder": [
 "3043f9fa4d",
@@ -2750,6 +308,10 @@
 "e93ce5406c",
 "Debian wird eingerichtet…"
 ],
+"keyboard": [
+"2316810a5d",
+"Tastatur"
+],
 "keys@00": [
 "ee21f61097",
 "#Infina"
@@ -2834,6 +396,10 @@
 "78607c12a0",
 "Sicher: kommt von selbst zurück"
 ],
+"language": [
+"a4fe65264e",
+"Sprache"
+],
 "link": [
 "b1b1bdb480",
 "Link"
@@ -2885,10 +451,6 @@
 "no_git": [
 "145d33a340",
 "Kein Git"
-],
-"no_match": [
-"0bad25bcef",
-"Keine passende App"
 ],
 "no_projects": [
 "e403069bad",
@@ -2950,6 +512,10 @@
 "049b989fa3",
 "Guten Morgen! %1$s ist bereit zum Bauen."
 ],
+"pet_mute": [
+"1968cfcf76",
+"Stimme ausschalten"
+],
 "pet_night": [
 "2f0e3653c8",
 "Zzz… oh! Es ist spät. Ausruhen ist auch gut."
@@ -2970,9 +536,13 @@
 "ba26cc9a04",
 "Android hat %1$s geschlossen. Tippe unten, um fortzufahren."
 ],
+"pet_talk": [
+"008c74c6b7",
+"Stimme einschalten"
+],
 "pet_tips@00": [
-"9b9485d91d",
-"Nach links wischen, und du bist im Terminal."
+"14758c4660",
+"Nach links wischen, um deine offenen Terminals zu sehen."
 ],
 "pet_tips@01": [
 "6f8af50170",
@@ -2983,8 +553,8 @@
 "Tippe zweimal auf Strg, und es bleibt gedrückt."
 ],
 "pet_tips@03": [
-"49d8d5a1b8",
-"Drücke lange auf eine App, um sie oben zu fixieren."
+"611d3f07c2",
+"Eine App gedrückt halten und an der Dock-Leiste anheften."
 ],
 "pet_tips@04": [
 "ee9d6e15f2",
@@ -3002,13 +572,41 @@
 "243f1c343e",
 "Alles klar! Ich erinnere dich: %1$s"
 ],
+"pet_woken@00": [
+"d5f2c2f86c",
+"Aua! Warum hast du mich geweckt?"
+],
+"pet_woken@01": [
+"67b5b832dc",
+"Hey! Ich habe von Mangos geträumt."
+],
+"pet_woken@02": [
+"dc4f6f71da",
+"Weißt du, wie spät es ist? Papageien brauchen Schlaf!"
+],
+"pet_woken@03": [
+"8067e77ddb",
+"Schnatter! Leg das Handy weg. Wir sind beide müde."
+],
+"pet_woken@04": [
+"7f66773757",
+"Noch fünf Minuten, bitte."
+],
+"pet_woken@05": [
+"bd62993cb8",
+"Wer hat die Sonne angemacht?"
+],
+"pet_woken@06": [
+"b9909d6fdf",
+"Wenn es um einen Bug geht, kann das bis morgen warten."
+],
+"pet_woken@07": [
+"783cd6d331",
+"Ich bin keine Eule. Ich bin ein Papagei!"
+],
 "pet_working": [
 "348f4e9abb",
 "%1$s arbeitet in %2$s."
-],
-"pin": [
-"e961fa7ba8",
-"Nach oben heften"
 ],
 "pin_dock": [
 "11167a59e6",
@@ -3106,6 +704,10 @@
 "3aa3b7d827",
 "Linux zurücksetzen?"
 ],
+"resume": [
+"d640c7421d",
+"Fortsetzen"
+],
 "retry": [
 "d8b8392e2c",
 "Erneut versuchen"
@@ -3178,6 +780,10 @@
 "cae7d57bc0",
 "Stoppen"
 ],
+"stop_sure": [
+"f2e6c2fe7c",
+"Wirklich?"
+],
 "system": [
 "6725e7bbcd",
 "System"
@@ -3221,10 +827,6 @@
 "tools_and_system": [
 "db39bc0446",
 "Tools und System"
-],
-"unpin": [
-"ee3c716130",
-"Losheften"
 ],
 "update": [
 "c1c1009d3f",
@@ -3297,6 +899,1810 @@
 "working_in": [
 "af3d98cc19",
 "Arbeite in %1$s"
+]
+},
+"es": {
+"agent": [
+"11b39c9377",
+"Agente"
+],
+"agent_deck": [
+"fc65df001f",
+"Mazo de agentes"
+],
+"agent_default": [
+"94da52ecd6",
+"Agente predeterminado"
+],
+"agent_where": [
+"6522e99869",
+"Se abre en el proyecto %1$s. Si hay un agente en ejecución, se reanuda en lugar de iniciar uno nuevo."
+],
+"agents": [
+"279b44d2ab",
+"Agentes"
+],
+"agents_none": [
+"f76f3a1ed6",
+"Aún no hay agentes instalados. Los agentes necesitan tmux y Node.js, que se han añadido automáticamente."
+],
+"agents_working#one": [
+"a23a94b883",
+"%1$d agente trabajando"
+],
+"agents_working#other": [
+"1863fa295a",
+"%1$d agentes trabajando"
+],
+"alerts_detail": [
+"d9376775d4",
+"Te avisa cuando un comando largo o un agente termina mientras estás en otra aplicación."
+],
+"alerts_off": [
+"680c6d1d88",
+"Alertas finalizadas: desactivadas"
+],
+"alerts_on": [
+"44e3e07806",
+"Alertas finalizadas: activadas"
+],
+"app_info": [
+"44cd64f121",
+"Info de la app"
+],
+"apps": [
+"89dd748442",
+"Apps"
+],
+"ask_agent": [
+"52bf20d5a1",
+"Pregúntale a tu agente: “%1$s”"
+],
+"ask_hint": [
+"4486a8cea3",
+"Abre una app o pregúntale a %1$s…"
+],
+"back": [
+"4fa0834d68",
+"Volver a la terminal"
+],
+"bell": [
+"5e0074439d",
+"%1$s quiere tu atención"
+],
+"boundary": [
+"16d149c038",
+"Linux aquí puede acceder a tu carpeta de inicio e internet. No puede leer tus fotos, otras aplicaciones ni la configuración del teléfono. Los programas internos no están separados entre sí, por lo que un agente puede leer todo en tu carpeta de inicio, incluidas las claves SSH."
+],
+"cancel": [
+"19766ed6cc",
+"Cancelar"
+],
+"change_agent": [
+"eb23505db1",
+"Toca para cambiar el agente predeterminado"
+],
+"changed": [
+"406547f798",
+"%1$s, %2$d cambios"
+],
+"channel_alerts": [
+"3c8011f9bf",
+"Alertas finalizadas"
+],
+"channel_sessions": [
+"ad36e3279d",
+"Terminales abiertas"
+],
+"clean_none": [
+"f221bae56b",
+"Nada que limpiar"
+],
+"clean_remove": [
+"0cc6070d50",
+"Eliminar seleccionados, %1$s"
+],
+"clean_title": [
+"3dc050adb7",
+"¿Eliminar %1$d elementos?"
+],
+"clean_up": [
+"f938c3286f",
+"Limpiar"
+],
+"clear": [
+"83b12c2216",
+"Borrar"
+],
+"clip_empty": [
+"195398af71",
+"El texto que copies mientras Infina está abierto aparecerá aquí."
+],
+"clip_note": [
+"9b4f392e21",
+"Toca para pegar. Se borra al cerrar la app y se excluyen las contraseñas marcadas como privadas."
+],
+"clipboard": [
+"285d69f0c5",
+"Portapapeles"
+],
+"close_terminal": [
+"0d863226d9",
+"Cerrar terminal %1$d"
+],
+"continue_last": [
+"78959290e1",
+"Continuar la última sesión"
+],
+"continue_with": [
+"e4430dd7c4",
+"Continuar con %1$s"
+],
+"create": [
+"4759498ac2",
+"Crear"
+],
+"default_agent_start": [
+"6ef7d75568",
+"Iniciar agente predeterminado"
+],
+"delete": [
+"e2d0a54968",
+"Eliminar"
+],
+"delete_file": [
+"b545dd1651",
+"Esta acción no se puede deshacer."
+],
+"delete_folder": [
+"8cbd789a48",
+"Esto eliminará la carpeta y todo su contenido. No se puede deshacer."
+],
+"delete_title": [
+"6474596f12",
+"¿Eliminar %1$s?"
+],
+"did_alarm": [
+"ac11d8dc77",
+"Alarma configurada para %1$s"
+],
+"did_dial": [
+"dfc77f96ea",
+"%1$s está en el marcador. Toca para llamar."
+],
+"did_event": [
+"5068b24d28",
+"Finaliza la entrada en tu calendario."
+],
+"did_open": [
+"1fb17b9bb5",
+"Abriendo %1$s"
+],
+"did_search": [
+"b6349949f8",
+"Buscando %1$s"
+],
+"did_share": [
+"64f1635072",
+"Elige dónde compartirlo."
+],
+"did_timer": [
+"d5a1c9dc6a",
+"Temporizador configurado: %1$s"
+],
+"do_phone": [
+"a147f346e6",
+"Hazlo ahora: “%1$s”"
+],
+"done": [
+"11a6767d56",
+"Hecho"
+],
+"done_export": [
+"e032bb15cc",
+"Exportado %1$s"
+],
+"done_import": [
+"eeb325d8e9",
+"Importado %1$s"
+],
+"earlier": [
+"b520538601",
+"Conversaciones anteriores"
+],
+"empty_folder": [
+"3043f9fa4d",
+"Esta carpeta está vacía"
+],
+"export": [
+"3664895579",
+"Exportar"
+],
+"fact_battery": [
+"f3d1701e1d",
+"batería"
+],
+"fact_free": [
+"ad95d5fa65",
+"libre"
+],
+"fact_memory": [
+"c064fbca9d",
+"memoria"
+],
+"fact_tasks": [
+"085154084c",
+"tareas"
+],
+"fact_theme": [
+"3cb8201e7f",
+"tema"
+],
+"files": [
+"abc7e98928",
+"Archivos"
+],
+"font": [
+"64d0b3adcd",
+"Fuente"
+],
+"font_named": [
+"7891d9906e",
+"Fuente: %1$s"
+],
+"full_screen": [
+"674fe2acd0",
+"Pantalla completa"
+],
+"health_check": [
+"14290e1d06",
+"Comprobación de estado"
+],
+"hidden_hide": [
+"73fa9a7230",
+"Ocultar"
+],
+"hidden_show": [
+"88ee90bc2e",
+"Mostrar ocultos"
+],
+"home": [
+"3a78695388",
+"Inicio"
+],
+"home_detail": [
+"58c5b4e199",
+"Convierte Infina en la pantalla de inicio de tu teléfono, con búsqueda de apps y tus proyectos. Android te pedirá confirmación. Desactívala aquí para volver a la anterior."
+],
+"home_off": [
+"363955e03b",
+"Pantalla de inicio: desactivada"
+],
+"home_on": [
+"1153842448",
+"Pantalla de inicio: activada"
+],
+"import_file": [
+"2cff9baabf",
+"Importar"
+],
+"install": [
+"569ca49f4a",
+"Instalar"
+],
+"install_detail": [
+"249f9fd571",
+"Aprox. %1$d MB, desde %2$s. El teléfono tiene %3$d MB libres. También se instalarán las dependencias necesarias."
+],
+"install_failed": [
+"0aa2be2a39",
+"La instalación no se completó"
+],
+"install_title": [
+"c37223fdc9",
+"¿Instalar %1$s?"
+],
+"installed": [
+"f8b32f4e92",
+"Instalado"
+],
+"installing": [
+"e93ce5406c",
+"Instalando Debian…"
+],
+"keyboard": [
+"2316810a5d",
+"Teclado"
+],
+"keys@00": [
+"ee21f61097",
+"#Infina"
+],
+"keys@01": [
+"23754e474a",
+"Ctrl+Shift+P|Menú"
+],
+"keys@02": [
+"9a65da1a4f",
+"Ctrl+`|Agente desplegable"
+],
+"keys@03": [
+"246e4c1852",
+"Ctrl+Shift+A|Agente predeterminado en el último proyecto"
+],
+"keys@04": [
+"fc7a1f6669",
+"Ctrl+Shift+T / W|Nueva / cerrar terminal"
+],
+"keys@05": [
+"fd6ba0cbba",
+"Ctrl+Tab|Siguiente terminal. Agrega Shift para la anterior"
+],
+"keys@06": [
+"2fe0d84993",
+"Ctrl+Shift+C / V|Copiar / pegar"
+],
+"keys@07": [
+"52b1d68dbe",
+"Ctrl+Shift+H|Historial del portapapeles"
+],
+"keys@08": [
+"9bbc84dc38",
+"Ctrl+Shift+Plus / Minus / 0|Tamaño del texto"
+],
+"keys@09": [
+"a0b142ab59",
+"#Proyectos (tmux)"
+],
+"keys@11": [
+"ff78a4dcd9",
+"Alt+Enter|Dividir abajo. Agrega Shift para dividir al lado"
+],
+"keys@12": [
+"44e0b05963",
+"Alt+Escape|Cerrar panel"
+],
+"keys@17": [
+"04b8d1e0c1",
+"#Comandos cortos"
+],
+"keys@18": [
+"928efabac1",
+"a, cx, cy|Agente predeterminado, Claude Code, Codex"
+],
+"keys@19": [
+"b364985849",
+"ga, gd|Crear / eliminar un worktree de Git"
+],
+"keys@20": [
+"c8786e2e64",
+"tdl claude|Editor, agente y shell juntos"
+],
+"keys@21": [
+"f84857bb70",
+"t|Adjuntar tmux"
+],
+"keys_hint": [
+"1ed2647cd6",
+"Buscar atajos"
+],
+"kind_ask": [
+"6a93d45962",
+"Tú decides"
+],
+"kind_keep": [
+"c159e7465c",
+"Conservado"
+],
+"kind_safe": [
+"78607c12a0",
+"Seguro: se restaura solo"
+],
+"language": [
+"a4fe65264e",
+"Idioma"
+],
+"link": [
+"b1b1bdb480",
+"enlace"
+],
+"linux_not_answering": [
+"b8faf93912",
+"Linux no responde. Prueba Reparar y luego Reiniciar."
+],
+"loading": [
+"ec963ffc91",
+"Comprobando…"
+],
+"look": [
+"3907fa7f80",
+"Apariencia"
+],
+"make_default": [
+"f43b942510",
+"Establecer como predeterminado"
+],
+"manage_agents": [
+"d2bfb8aa4f",
+"Gestionar agentes"
+],
+"menu": [
+"99af6606ff",
+"Menú"
+],
+"menu_hint": [
+"a72e8491eb",
+"Buscar acciones"
+],
+"needs_tmux": [
+"7f441ef5bd",
+"Los proyectos necesitan tmux (3 MB). Instálalo para comenzar."
+],
+"new_terminal": [
+"fe54455648",
+"Nueva terminal"
+],
+"next_pane": [
+"00029ebe01",
+"Siguiente panel"
+],
+"no_agents_working": [
+"ef0e18b0cc",
+"No hay agentes trabajando"
+],
+"no_git": [
+"145d33a340",
+"Sin Git"
+],
+"no_projects": [
+"e403069bad",
+"Aún no hay proyectos. Escribe un nombre para iniciar uno o pega una dirección Git para clonarlo."
+],
+"no_projects_open": [
+"cb664bc1b2",
+"No hay proyectos abiertos"
+],
+"no_sessions": [
+"e0e0429f28",
+"No hay terminales abiertas"
+],
+"of_limit": [
+"71e2d6ca5f",
+"%1$d de %2$d"
+],
+"open": [
+"ed077f3d81",
+"Abrir"
+],
+"open_plain": [
+"058651ca87",
+"Solo terminal"
+],
+"open_with": [
+"c6c486cf54",
+"Con %1$s"
+],
+"paste": [
+"f3380f7b44",
+"Pegar"
+],
+"pet_crowded": [
+"995337ffd5",
+"%1$d de 32 procesos están en uso. Android podría detener algunos. ¿Cerrar algo?"
+],
+"pet_day": [
+"069aea77af",
+"¡Cacareo! ¿Qué vamos a crear hoy?"
+],
+"pet_evening": [
+"50612206a5",
+"¡Buenas noches! ¿Un commit más?"
+],
+"pet_hide": [
+"a6c5e2e462",
+"Ocultar el loro"
+],
+"pet_idle": [
+"5891966436",
+"%1$s está abierto y a la espera."
+],
+"pet_low": [
+"d35056c48c",
+"¡Solo quedan %1$d MB en el teléfono! Prueba a limpiar."
+],
+"pet_morning": [
+"049b989fa3",
+"¡Buenos días! %1$s está listo para construir."
+],
+"pet_mute": [
+"1968cfcf76",
+"Silenciar la voz"
+],
+"pet_night": [
+"2f0e3653c8",
+"Zzz… ¡oh! Es tarde. Descansar también es bueno."
+],
+"pet_quiet": [
+"fe1462b51e",
+"Nada en ejecución. Todo tranquilo en mi posadero."
+],
+"pet_reminds": [
+"af6639de92",
+"¡Cacareo! Recordatorio: %1$s"
+],
+"pet_show": [
+"6c788b17fe",
+"Mostrar el loro"
+],
+"pet_stopped": [
+"ba26cc9a04",
+"Android cerró %1$s. Toca abajo para continuar."
+],
+"pet_talk": [
+"008c74c6b7",
+"Activar la voz"
+],
+"pet_tips@00": [
+"14758c4660",
+"Desliza a la izquierda para ver tus terminales abiertas."
+],
+"pet_tips@01": [
+"6f8af50170",
+"Escribe 'a' en un terminal para llamar a tu agente."
+],
+"pet_tips@02": [
+"024b3b5d2e",
+"Toca Ctrl dos veces y se queda presionado."
+],
+"pet_tips@03": [
+"611d3f07c2",
+"Mantén presionada una app y anclala al dock."
+],
+"pet_tips@04": [
+"ee9d6e15f2",
+"Prueba infina theme next. Me gustan todas."
+],
+"pet_tips@05": [
+"db1d54a386",
+"Polly quiere un git status limpio."
+],
+"pet_tips@06": [
+"5b9c9122df",
+"Manténme presionado y repito lo último que dije. ¡Loro!"
+],
+"pet_will_remind": [
+"243f1c343e",
+"¡Entendido! Te recordaré: %1$s"
+],
+"pet_woken@00": [
+"d5f2c2f86c",
+"¡Ay! ¿Por qué me despiertas?"
+],
+"pet_woken@01": [
+"67b5b832dc",
+"¡Oye! Estaba soñando con mangos."
+],
+"pet_woken@02": [
+"dc4f6f71da",
+"¿Sabes qué hora es? ¡Los loros necesitan dormir!"
+],
+"pet_woken@03": [
+"8067e77ddb",
+"¡Cacareo! Deja el teléfono. Ambos estamos cansados."
+],
+"pet_woken@04": [
+"7f66773757",
+"Cinco minutos más, por favor."
+],
+"pet_woken@05": [
+"bd62993cb8",
+"¿Quién encendió el sol?"
+],
+"pet_woken@06": [
+"b9909d6fdf",
+"Si esto es por un error, puede esperar hasta la mañana."
+],
+"pet_woken@07": [
+"783cd6d331",
+"No soy un búho nocturno. ¡Soy un loro!"
+],
+"pet_working": [
+"348f4e9abb",
+"%1$s está trabajando en %2$s."
+],
+"pin_dock": [
+"11167a59e6",
+"Anclar al dock"
+],
+"project_hint": [
+"9193adb08d",
+"Nombre o dirección Git"
+],
+"project_running": [
+"f4ccae29e1",
+"En ejecución"
+],
+"project_stopped": [
+"fa9d300fee",
+"Estaba abierto cuando Android cerró Infina"
+],
+"projects": [
+"04e2a9728a",
+"Proyectos"
+],
+"projects_open#one": [
+"17235e6231",
+"%1$d proyecto abierto"
+],
+"projects_open#other": [
+"93cef68271",
+"%1$d proyectos abiertos"
+],
+"projects_running": [
+"a312667cec",
+"Proyectos en ejecución"
+],
+"pull_down": [
+"0973624663",
+"Agente desplegable"
+],
+"ready": [
+"5fa7aac537",
+"Listo"
+],
+"remind_add": [
+"4e679adbfc",
+"Recuérdamelo"
+],
+"remind_hint": [
+"019910825f",
+"en 20 min para estirarme"
+],
+"remind_note": [
+"1be5980264",
+"Prueba con “en 1h30m para subir la rama” o “para llamar a casa a las 18:30”. Con el teléfono en reposo, Android podría tardar unos minutos."
+],
+"remind_wrong": [
+"3f28d125cf",
+"No he encontrado una hora en eso. Prueba con “en 20 min para estirarme”."
+],
+"reminders": [
+"7971dd7526",
+"Recordatorios"
+],
+"remove": [
+"c3812fc4ac",
+"Eliminar"
+],
+"remove_detail": [
+"4169cadd58",
+"Tus proyectos, configuraciones y credenciales se mantienen en tu carpeta personal."
+],
+"remove_dock": [
+"b27d77465c",
+"Quitar del dock"
+],
+"remove_title": [
+"e4dd7c24e7",
+"¿Eliminar %1$s?"
+],
+"repair": [
+"1196b6c538",
+"Reparar"
+],
+"reset": [
+"4d02ef3a05",
+"Restablecer Linux"
+],
+"reset_confirm": [
+"3d9ecc32a8",
+"Eliminar Linux, conservar mis archivos"
+],
+"reset_detail": [
+"c26c9d90c6",
+"Esto cierra todas las terminales y elimina Debian con todas las herramientas instaladas, incluidas Claude Code y Codex. No se puede deshacer.\n\nTu carpeta de inicio (/root) se conserva: proyectos, claves SSH, configuraciones y accesos de agentes."
+],
+"reset_title": [
+"3aa3b7d827",
+"¿Restablecer Linux?"
+],
+"resume": [
+"d640c7421d",
+"Reanudar"
+],
+"retry": [
+"d8b8392e2c",
+"Intentar de nuevo"
+],
+"search_hint": [
+"da5a5e80f3",
+"Buscar apps y proyectos"
+],
+"send": [
+"f6f4688ff2",
+"Enviar"
+],
+"servers": [
+"68d7beb6df",
+"Servidores"
+],
+"servers_hint": [
+"2c1e21b059",
+"Añade uno en una terminal: infina ssh add NOMBRE USUARIO@SERVIDOR"
+],
+"sessions_running#one": [
+"95c6cb3f79",
+"%1$d terminal abierta"
+],
+"sessions_running#other": [
+"fb194ca6ef",
+"%1$d terminales abiertas"
+],
+"shortcuts": [
+"46e978d0c1",
+"Atajos"
+],
+"size_mb": [
+"7116c5c5b5",
+"%1$d MB"
+],
+"speak": [
+"cb09d412cc",
+"Hablar"
+],
+"start": [
+"e4bb9f1ece",
+"Iniciar"
+],
+"status_cpu": [
+"54aac653f0",
+"Procesador"
+],
+"status_debian": [
+"183d3b3c03",
+"Debian"
+],
+"status_free": [
+"79e9731751",
+"Libre en el teléfono"
+],
+"status_processes": [
+"4a81a7ba53",
+"Procesos"
+],
+"status_storage": [
+"19fc4d6b8f",
+"Almacenamiento usado"
+],
+"still_running": [
+"a67bd6c015",
+"Algunos programas no se detuvieron, por lo que no se eliminó nada. Cierra Infina por completo y vuelve a intentarlo."
+],
+"stop": [
+"cae7d57bc0",
+"Detener"
+],
+"stop_sure": [
+"f2e6c2fe7c",
+"¿Seguro?"
+],
+"system": [
+"6725e7bbcd",
+"Sistema"
+],
+"terminal": [
+"e0926fdac7",
+"Terminal"
+],
+"terminal_here": [
+"c7cd2d48bb",
+"Terminal aquí"
+],
+"terminal_tab": [
+"afd03e2002",
+"Terminal %1$d"
+],
+"terminal_widget_hint": [
+"0c59790025",
+"Toca para abrir uno. Se muestra aquí en vivo y puedes deslizar entre todas las abiertas."
+],
+"text_bigger": [
+"cd0f290b32",
+"Texto más grande"
+],
+"text_size": [
+"38775d9593",
+"Tamaño del texto %1$d"
+],
+"text_smaller": [
+"d13cae54a4",
+"Texto más pequeño"
+],
+"theme_named": [
+"231ecc27ce",
+"Tema: %1$s"
+],
+"tools": [
+"ea93d6a262",
+"Herramientas"
+],
+"tools_and_system": [
+"db39bc0446",
+"Herramientas y sistema"
+],
+"update": [
+"c1c1009d3f",
+"Actualizar"
+],
+"update_all": [
+"b3cbdc6557",
+"Actualizar todo"
+],
+"usage_left": [
+"4c45b7b65f",
+"%1$d%% restante, %2$s"
+],
+"usage_none": [
+"190adc14d5",
+"Los límites de cuota aparecen después de que este agente haya respondido al menos una vez en una suscripción."
+],
+"usage_over": [
+"2e01383acf",
+"%1$s: se ha reiniciado desde la última lectura"
+],
+"usage_read": [
+"60ebd84268",
+"Leer %1$s"
+],
+"usage_resets": [
+"393a0dd194",
+"%1$s: se reinicia %2$s"
+],
+"wall_jungle": [
+"30d7c19562",
+"Selva iluminada por la luna"
+],
+"wall_launch": [
+"1a7e6658ff",
+"Lanzar al atardecer"
+],
+"wall_own": [
+"2132f60460",
+"Elige una imagen"
+],
+"wall_plain": [
+"8b854ade2c",
+"Liso"
+],
+"wall_system": [
+"2f6c6eea29",
+"Fondo de pantalla de Android"
+],
+"wall_theme": [
+"b999cd6c62",
+"Desde el tema"
+],
+"wallpaper": [
+"a7f173cdaa",
+"Fondo"
+],
+"wallpaper_named": [
+"14cfd29cb3",
+"Fondo: %1$s"
+],
+"web_apps": [
+"f0a3908792",
+"Apps web"
+],
+"work": [
+"00e13ed7af",
+"trabajo"
+],
+"working_in": [
+"af3d98cc19",
+"Trabajando en %1$s"
+]
+},
+"fr": {
+"agent": [
+"11b39c9377",
+"Agent"
+],
+"agent_deck": [
+"fc65df001f",
+"Deck agents"
+],
+"agent_default": [
+"94da52ecd6",
+"Agent par défaut"
+],
+"agent_where": [
+"6522e99869",
+"S'ouvre dans le projet %1$s. Si un agent est déjà en cours, il est réactivé au lieu d'en lancer un second."
+],
+"agents": [
+"279b44d2ab",
+"Agents"
+],
+"agents_none": [
+"f76f3a1ed6",
+"Aucun agent n'est encore installé. Les agents nécessitent tmux et Node.js, qui sont ajoutés automatiquement."
+],
+"agents_working#one": [
+"a23a94b883",
+"%1$d agent en cours"
+],
+"agents_working#other": [
+"1863fa295a",
+"%1$d agents en cours"
+],
+"alerts_detail": [
+"d9376775d4",
+"Vous prévient lorsqu'une commande longue ou un agent se termine pendant que vous êtes dans une autre application."
+],
+"alerts_off": [
+"680c6d1d88",
+"Alertes terminées : désactivées"
+],
+"alerts_on": [
+"44e3e07806",
+"Alertes terminées : activées"
+],
+"app_info": [
+"44cd64f121",
+"Infos sur l'app"
+],
+"apps": [
+"89dd748442",
+"Apps"
+],
+"ask_agent": [
+"52bf20d5a1",
+"Demander à votre agent : « %1$s »"
+],
+"ask_hint": [
+"4486a8cea3",
+"Ouvrir une app ou demander à %1$s…"
+],
+"back": [
+"4fa0834d68",
+"Retour au terminal"
+],
+"bell": [
+"5e0074439d",
+"%1$s souhaite votre attention"
+],
+"boundary": [
+"16d149c038",
+"Linux peut accéder à votre dossier personnel et à Internet. Il ne peut pas lire vos photos, les autres applications ou les paramètres du téléphone. Les programmes à l'intérieur ne sont pas isolés les uns des autres, donc un agent peut tout lire dans votre dossier personnel, y compris les clés SSH."
+],
+"cancel": [
+"19766ed6cc",
+"Annuler"
+],
+"change_agent": [
+"eb23505db1",
+"Appuyer pour changer l'agent par défaut"
+],
+"changed": [
+"406547f798",
+"%1$s, %2$d modifié(s)"
+],
+"channel_alerts": [
+"3c8011f9bf",
+"Alertes terminées"
+],
+"channel_sessions": [
+"ad36e3279d",
+"Terminals ouverts"
+],
+"clean_none": [
+"f221bae56b",
+"Rien à nettoyer"
+],
+"clean_remove": [
+"0cc6070d50",
+"Supprimer la sélection, %1$s"
+],
+"clean_title": [
+"3dc050adb7",
+"Supprimer %1$d éléments ?"
+],
+"clean_up": [
+"f938c3286f",
+"Nettoyer"
+],
+"clear": [
+"83b12c2216",
+"Effacer"
+],
+"clip_empty": [
+"195398af71",
+"Le texte copié pendant que Infina est ouvert apparaît ici."
+],
+"clip_note": [
+"9b4f392e21",
+"Appuyer pour coller. Conservé uniquement jusqu'à la fermeture de l'app, les mots de passe marqués comme privés sont exclus."
+],
+"clipboard": [
+"285d69f0c5",
+"Presse-papiers"
+],
+"close_terminal": [
+"0d863226d9",
+"Fermer le terminal %1$d"
+],
+"continue_last": [
+"78959290e1",
+"Reprendre la dernière session"
+],
+"continue_with": [
+"e4430dd7c4",
+"Continuer avec %1$s"
+],
+"create": [
+"4759498ac2",
+"Créer"
+],
+"default_agent_start": [
+"6ef7d75568",
+"Démarrer l'agent par défaut"
+],
+"delete": [
+"e2d0a54968",
+"Supprimer"
+],
+"delete_file": [
+"b545dd1651",
+"Cette action est irréversible."
+],
+"delete_folder": [
+"8cbd789a48",
+"Cela supprime le dossier et tout son contenu. Cette action est irréversible."
+],
+"delete_title": [
+"6474596f12",
+"Supprimer %1$s ?"
+],
+"did_alarm": [
+"ac11d8dc77",
+"Alarme réglée pour %1$s"
+],
+"did_dial": [
+"dfc77f96ea",
+"%1$s est dans le composeur. Appuyez pour appeler."
+],
+"did_event": [
+"5068b24d28",
+"Terminez l'entrée dans votre calendrier."
+],
+"did_open": [
+"1fb17b9bb5",
+"Ouverture de %1$s"
+],
+"did_search": [
+"b6349949f8",
+"Recherche de %1$s"
+],
+"did_share": [
+"64f1635072",
+"Choisissez où partager."
+],
+"did_timer": [
+"d5a1c9dc6a",
+"Minuteur défini : %1$s"
+],
+"do_phone": [
+"a147f346e6",
+"Faites-le maintenant : « %1$s »"
+],
+"done": [
+"11a6767d56",
+"Terminé"
+],
+"done_export": [
+"e032bb15cc",
+"%1$s exporté"
+],
+"done_import": [
+"eeb325d8e9",
+"%1$s importé"
+],
+"earlier": [
+"b520538601",
+"Conversations précédentes"
+],
+"empty_folder": [
+"3043f9fa4d",
+"Ce dossier est vide"
+],
+"export": [
+"3664895579",
+"Exporter"
+],
+"fact_battery": [
+"f3d1701e1d",
+"batterie"
+],
+"fact_free": [
+"ad95d5fa65",
+"libre"
+],
+"fact_memory": [
+"c064fbca9d",
+"mémoire"
+],
+"fact_tasks": [
+"085154084c",
+"tâches"
+],
+"fact_theme": [
+"3cb8201e7f",
+"thème"
+],
+"files": [
+"abc7e98928",
+"Fichiers"
+],
+"font": [
+"64d0b3adcd",
+"Police"
+],
+"font_named": [
+"7891d9906e",
+"Police : %1$s"
+],
+"full_screen": [
+"674fe2acd0",
+"Plein écran"
+],
+"health_check": [
+"14290e1d06",
+"Vérification"
+],
+"hidden_hide": [
+"73fa9a7230",
+"Masquer les masqués"
+],
+"hidden_show": [
+"88ee90bc2e",
+"Afficher les masqués"
+],
+"home": [
+"3a78695388",
+"Accueil"
+],
+"home_detail": [
+"58c5b4e199",
+"Définit Infina comme écran d'accueil de votre téléphone, avec recherche d'applications et vos projets. Android vous demandera de confirmer. Désactivez-le ici pour revenir à votre ancien écran d'accueil."
+],
+"home_off": [
+"363955e03b",
+"Écran d'accueil : désactivé"
+],
+"home_on": [
+"1153842448",
+"Écran d'accueil : activé"
+],
+"import_file": [
+"2cff9baabf",
+"Importer"
+],
+"install": [
+"569ca49f4a",
+"Installer"
+],
+"install_detail": [
+"249f9fd571",
+"Environ %1$d Mo, depuis %2$s. Il reste %3$d Mo sur le téléphone. Tout ce dont il a besoin sera installé automatiquement."
+],
+"install_failed": [
+"0aa2be2a39",
+"L’installation a échoué"
+],
+"install_title": [
+"c37223fdc9",
+"Installer %1$s ?"
+],
+"installed": [
+"f8b32f4e92",
+"Installé"
+],
+"installing": [
+"e93ce5406c",
+"Installation de Debian…"
+],
+"keyboard": [
+"2316810a5d",
+"Clavier"
+],
+"keys@00": [
+"ee21f61097",
+"#Infina"
+],
+"keys@01": [
+"23754e474a",
+"Ctrl+Shift+P|Menu"
+],
+"keys@02": [
+"9a65da1a4f",
+"Ctrl+`|Agent déroulant"
+],
+"keys@03": [
+"246e4c1852",
+"Ctrl+Shift+A|Agent par défaut du dernier projet"
+],
+"keys@04": [
+"fc7a1f6669",
+"Ctrl+Shift+T / W|Nouveau / fermer terminal"
+],
+"keys@05": [
+"fd6ba0cbba",
+"Ctrl+Tab|Terminal suivant. Ajouter Shift pour le précédent"
+],
+"keys@06": [
+"2fe0d84993",
+"Ctrl+Shift+C / V|Copier / coller"
+],
+"keys@07": [
+"52b1d68dbe",
+"Ctrl+Shift+H|Historique du presse-papiers"
+],
+"keys@08": [
+"9bbc84dc38",
+"Ctrl+Shift+Plus / Minus / 0|Taille du texte"
+],
+"keys@09": [
+"a0b142ab59",
+"#Projets (tmux)"
+],
+"keys@11": [
+"ff78a4dcd9",
+"Alt+Enter|Diviser en bas. Ajouter Shift pour diviser à côté"
+],
+"keys@12": [
+"44e0b05963",
+"Alt+Escape|Fermer le panneau"
+],
+"keys@17": [
+"04b8d1e0c1",
+"#Commandes courtes"
+],
+"keys@18": [
+"928efabac1",
+"a, cx, cy|Agent par défaut, Claude Code, Codex"
+],
+"keys@19": [
+"b364985849",
+"ga, gd|Créer / supprimer un worktree Git"
+],
+"keys@20": [
+"c8786e2e64",
+"tdl claude|Éditeur, agent et shell ensemble"
+],
+"keys@21": [
+"f84857bb70",
+"t|Attacher tmux"
+],
+"keys_hint": [
+"1ed2647cd6",
+"Rechercher des raccourcis"
+],
+"kind_ask": [
+"6a93d45962",
+"À vous de décider"
+],
+"kind_keep": [
+"c159e7465c",
+"Conservé"
+],
+"kind_safe": [
+"78607c12a0",
+"Sûr : revient tout seul"
+],
+"language": [
+"a4fe65264e",
+"Langue"
+],
+"link": [
+"b1b1bdb480",
+"lien"
+],
+"linux_not_answering": [
+"b8faf93912",
+"Linux ne répond pas. Essayez Réparer, puis Réinitialiser."
+],
+"loading": [
+"ec963ffc91",
+"Chargement…"
+],
+"look": [
+"3907fa7f80",
+"Apparence"
+],
+"make_default": [
+"f43b942510",
+"Définir par défaut"
+],
+"manage_agents": [
+"d2bfb8aa4f",
+"Gérer les agents"
+],
+"menu": [
+"99af6606ff",
+"Menu"
+],
+"menu_hint": [
+"a72e8491eb",
+"Rechercher toutes les actions"
+],
+"needs_tmux": [
+"7f441ef5bd",
+"Les projets nécessitent tmux (3 Mo). Installez-le pour commencer."
+],
+"new_terminal": [
+"fe54455648",
+"Nouveau terminal"
+],
+"next_pane": [
+"00029ebe01",
+"Volet suivant"
+],
+"no_agents_working": [
+"ef0e18b0cc",
+"Aucun agent en cours"
+],
+"no_git": [
+"145d33a340",
+"Pas de Git"
+],
+"no_projects": [
+"e403069bad",
+"Aucun projet pour le moment. Tapez un nom pour en créer un, ou collez une adresse Git pour le cloner."
+],
+"no_projects_open": [
+"cb664bc1b2",
+"Aucun projet ouvert"
+],
+"no_sessions": [
+"e0e0429f28",
+"Aucun terminal ouvert"
+],
+"of_limit": [
+"71e2d6ca5f",
+"%1$d sur %2$d"
+],
+"open": [
+"ed077f3d81",
+"Ouvrir"
+],
+"open_plain": [
+"058651ca87",
+"Terminal uniquement"
+],
+"open_with": [
+"c6c486cf54",
+"Avec %1$s"
+],
+"paste": [
+"f3380f7b44",
+"Coller"
+],
+"pet_crowded": [
+"995337ffd5",
+"%1$d processus sur 32 sont en cours d'utilisation. Android pourrait en arrêter certains. En fermer un ?"
+],
+"pet_day": [
+"069aea77af",
+"Cricri ! Qu'est-ce qu'on fabrique aujourd'hui ?"
+],
+"pet_evening": [
+"50612206a5",
+"Bonsoir ! Un dernier commit ?"
+],
+"pet_hide": [
+"a6c5e2e462",
+"Masquer le perroquet"
+],
+"pet_idle": [
+"5891966436",
+"%1$s est ouvert et t'attend."
+],
+"pet_low": [
+"d35056c48c",
+"Plus que %1$d Mo sur le téléphone ! Essaye de nettoyer."
+],
+"pet_morning": [
+"049b989fa3",
+"Bonjour ! %1$s est prêt à coder."
+],
+"pet_mute": [
+"1968cfcf76",
+"Couper le son"
+],
+"pet_night": [
+"2f0e3653c8",
+"Zzz… oh ! Il est tard. Le repos est aussi important."
+],
+"pet_quiet": [
+"fe1462b51e",
+"Rien ne tourne. Tout est calme sur mon perchoir !"
+],
+"pet_reminds": [
+"af6639de92",
+"Cric ! Rappel : %1$s"
+],
+"pet_show": [
+"6c788b17fe",
+"Afficher le perroquet"
+],
+"pet_stopped": [
+"ba26cc9a04",
+"Android a fermé %1$s. Appuie ci-dessous pour reprendre."
+],
+"pet_talk": [
+"008c74c6b7",
+"Activer le son"
+],
+"pet_tips@00": [
+"14758c4660",
+"Fais glisser vers la gauche pour voir tes terminaux ouverts."
+],
+"pet_tips@01": [
+"6f8af50170",
+"Tape a dans un terminal pour appeler ton agent."
+],
+"pet_tips@02": [
+"024b3b5d2e",
+"Appuie deux fois sur Ctrl et il reste enfoncé."
+],
+"pet_tips@03": [
+"611d3f07c2",
+"Maintiens une app et épingle-la au dock."
+],
+"pet_tips@04": [
+"ee9d6e15f2",
+"Essaie infina theme next. J'aime tous les thèmes."
+],
+"pet_tips@05": [
+"db1d54a386",
+"Polly veut un git status propre."
+],
+"pet_tips@06": [
+"5b9c9122df",
+"Maintiens-moi et je répète la dernière chose que j'ai dite. Perroquet !"
+],
+"pet_will_remind": [
+"243f1c343e",
+"Reçu ! Je vous rappellerai : %1$s"
+],
+"pet_woken@00": [
+"d5f2c2f86c",
+"Aïe ! Pourquoi tu m'as réveillé ?"
+],
+"pet_woken@01": [
+"67b5b832dc",
+"Hé ! Je faisais un rêve aux mangues."
+],
+"pet_woken@02": [
+"dc4f6f71da",
+"Tu sais quelle heure il est ? Les perroquets ont besoin de dormir !"
+],
+"pet_woken@03": [
+"8067e77ddb",
+"Squawk ! Pose le téléphone. On est tous les deux fatigués."
+],
+"pet_woken@04": [
+"7f66773757",
+"Cinq minutes de plus, s'il te plaît."
+],
+"pet_woken@05": [
+"bd62993cb8",
+"Qui a allumé le soleil ?"
+],
+"pet_woken@06": [
+"b9909d6fdf",
+"Si c'est à cause d'un bug, ça peut attendre le matin."
+],
+"pet_woken@07": [
+"783cd6d331",
+"Je ne suis pas un nocturne. Je suis un perroquet !"
+],
+"pet_working": [
+"348f4e9abb",
+"%1$s travaille dans %2$s."
+],
+"pin_dock": [
+"11167a59e6",
+"Épingler au dock"
+],
+"project_hint": [
+"9193adb08d",
+"Nom ou adresse Git"
+],
+"project_running": [
+"f4ccae29e1",
+"En cours"
+],
+"project_stopped": [
+"fa9d300fee",
+"Était ouvert quand Android a fermé Infina"
+],
+"projects": [
+"04e2a9728a",
+"Projets"
+],
+"projects_open#one": [
+"17235e6231",
+"%1$d projet ouvert"
+],
+"projects_open#other": [
+"93cef68271",
+"%1$d projets ouverts"
+],
+"projects_running": [
+"a312667cec",
+"Projets en cours"
+],
+"pull_down": [
+"0973624663",
+"Agent déroulant"
+],
+"ready": [
+"5fa7aac537",
+"Prêt"
+],
+"remind_add": [
+"4e679adbfc",
+"Rappel-moi"
+],
+"remind_hint": [
+"019910825f",
+"dans 20 min pour s'étirer"
+],
+"remind_note": [
+"1be5980264",
+"Essayez « dans 1h30 pour pousser la branche » ou « pour appeler à la maison à 18h30 ». Pendant que le téléphone est en veille, Android peut être en retard de quelques minutes."
+],
+"remind_wrong": [
+"3f28d125cf",
+"Je n'ai pas trouvé de durée dans ce message. Essayez « dans 20 min pour s'étirer »."
+],
+"reminders": [
+"7971dd7526",
+"Rappels"
+],
+"remove": [
+"c3812fc4ac",
+"Supprimer"
+],
+"remove_detail": [
+"4169cadd58",
+"Vos projets, paramètres et identifiants restent dans votre dossier personnel."
+],
+"remove_dock": [
+"b27d77465c",
+"Retirer du dock"
+],
+"remove_title": [
+"e4dd7c24e7",
+"Supprimer %1$s ?"
+],
+"repair": [
+"1196b6c538",
+"Réparer"
+],
+"reset": [
+"4d02ef3a05",
+"Réinitialiser Linux"
+],
+"reset_confirm": [
+"3d9ecc32a8",
+"Supprimer Linux, garder mes fichiers"
+],
+"reset_detail": [
+"c26c9d90c6",
+"Cela ferme tous les terminaux et supprime Debian avec tous les outils installés, y compris Claude Code et Codex. Cette action est irréversible.\n\nVotre dossier personnel (/root) est conservé : projets, clés SSH, paramètres et identifiants des agents."
+],
+"reset_title": [
+"3aa3b7d827",
+"Réinitialiser Linux ?"
+],
+"resume": [
+"d640c7421d",
+"Reprendre"
+],
+"retry": [
+"d8b8392e2c",
+"Réessayer"
+],
+"search_hint": [
+"da5a5e80f3",
+"Rechercher des apps et projets"
+],
+"send": [
+"f6f4688ff2",
+"Envoyer"
+],
+"servers": [
+"68d7beb6df",
+"Serveurs"
+],
+"servers_hint": [
+"2c1e21b059",
+"Ajoutez-en un dans un terminal : infina ssh add NOM UTILISATEUR@HOTE"
+],
+"sessions_running#one": [
+"95c6cb3f79",
+"%1$d terminal ouvert"
+],
+"sessions_running#other": [
+"fb194ca6ef",
+"%1$d terminaux ouverts"
+],
+"shortcuts": [
+"46e978d0c1",
+"Raccourcis"
+],
+"size_mb": [
+"7116c5c5b5",
+"%1$d Mo"
+],
+"speak": [
+"cb09d412cc",
+"Parler"
+],
+"start": [
+"e4bb9f1ece",
+"Démarrer"
+],
+"status_cpu": [
+"54aac653f0",
+"Processeur"
+],
+"status_debian": [
+"183d3b3c03",
+"Debian"
+],
+"status_free": [
+"79e9731751",
+"Espace libre sur le téléphone"
+],
+"status_processes": [
+"4a81a7ba53",
+"Processus"
+],
+"status_storage": [
+"19fc4d6b8f",
+"Stockage utilisé"
+],
+"still_running": [
+"a67bd6c015",
+"Certains programmes n'ont pas été arrêtés, donc rien n'a été supprimé. Fermez complètement Infina et réessayez."
+],
+"stop": [
+"cae7d57bc0",
+"Arrêter"
+],
+"stop_sure": [
+"f2e6c2fe7c",
+"Confirmer ?"
+],
+"system": [
+"6725e7bbcd",
+"Système"
+],
+"terminal": [
+"e0926fdac7",
+"Terminal"
+],
+"terminal_here": [
+"c7cd2d48bb",
+"Terminal ici"
+],
+"terminal_tab": [
+"afd03e2002",
+"Terminal %1$d"
+],
+"terminal_widget_hint": [
+"0c59790025",
+"Appuie pour en ouvrir un. Il s'affiche ici en direct, et tu peux glisser entre tous ceux qui sont ouverts."
+],
+"text_bigger": [
+"cd0f290b32",
+"Texte plus grand"
+],
+"text_size": [
+"38775d9593",
+"Taille du texte %1$d"
+],
+"text_smaller": [
+"d13cae54a4",
+"Texte plus petit"
+],
+"theme_named": [
+"231ecc27ce",
+"Thème : %1$s"
+],
+"tools": [
+"ea93d6a262",
+"Outils"
+],
+"tools_and_system": [
+"db39bc0446",
+"Outils et système"
+],
+"update": [
+"c1c1009d3f",
+"Mettre à jour"
+],
+"update_all": [
+"b3cbdc6557",
+"Tout mettre à jour"
+],
+"usage_left": [
+"4c45b7b65f",
+"%1$d%% restant, %2$s"
+],
+"usage_none": [
+"190adc14d5",
+"Les limites d'utilisation apparaîtront après la première réponse de cet agent avec un abonnement."
+],
+"usage_over": [
+"2e01383acf",
+"%1$s : a été réinitialisé depuis la dernière lecture"
+],
+"usage_read": [
+"60ebd84268",
+"Lire %1$s"
+],
+"usage_resets": [
+"393a0dd194",
+"%1$s : réinitialisation %2$s"
+],
+"wall_jungle": [
+"30d7c19562",
+"Jungle en pleine lune"
+],
+"wall_launch": [
+"1a7e6658ff",
+"Lancement au crépuscule"
+],
+"wall_own": [
+"2132f60460",
+"Choisir une image"
+],
+"wall_plain": [
+"8b854ade2c",
+"Uni"
+],
+"wall_system": [
+"2f6c6eea29",
+"Fond d'écran Android"
+],
+"wall_theme": [
+"b999cd6c62",
+"Depuis le thème"
+],
+"wallpaper": [
+"a7f173cdaa",
+"Fond d'écran"
+],
+"wallpaper_named": [
+"14cfd29cb3",
+"Fond d'écran : %1$s"
+],
+"web_apps": [
+"f0a3908792",
+"Apps web"
+],
+"work": [
+"00e13ed7af",
+"travail"
+],
+"working_in": [
+"af3d98cc19",
+"Travail dans %1$s"
 ]
 },
 "hi": {
@@ -3460,6 +2866,38 @@
 "6474596f12",
 "%1$s मिटाएँ?"
 ],
+"did_alarm": [
+"ac11d8dc77",
+"%1$s का अलार्म लगा दिया"
+],
+"did_dial": [
+"dfc77f96ea",
+"%1$s डायलर में है। कॉल के लिए दबाएँ।"
+],
+"did_event": [
+"5068b24d28",
+"कैलेंडर में बाकी भर दें।"
+],
+"did_open": [
+"1fb17b9bb5",
+"%1$s खोल रहा हूँ"
+],
+"did_search": [
+"b6349949f8",
+"%1$s खोज रहा हूँ"
+],
+"did_share": [
+"64f1635072",
+"चुनें कि कहाँ भेजना है।"
+],
+"did_timer": [
+"d5a1c9dc6a",
+"टाइमर लगा दिया: %1$s"
+],
+"do_phone": [
+"a147f346e6",
+"अभी करें: “%1$s”"
+],
 "done": [
 "11a6767d56",
 "हो गया"
@@ -3471,6 +2909,10 @@
 "done_import": [
 "eeb325d8e9",
 "%1$s आ गई"
+],
+"earlier": [
+"b520538601",
+"पिछली बातचीत"
 ],
 "empty_folder": [
 "3043f9fa4d",
@@ -3900,6 +3342,10 @@
 "3aa3b7d827",
 "Linux रीसेट करें?"
 ],
+"resume": [
+"d640c7421d",
+"फिर शुरू करें"
+],
 "retry": [
 "d8b8392e2c",
 "फिर कोशिश करें"
@@ -3967,6 +3413,10 @@
 "stop": [
 "cae7d57bc0",
 "रोकें"
+],
+"stop_sure": [
+"f2e6c2fe7c",
+"पक्का?"
 ],
 "system": [
 "6725e7bbcd",
@@ -4083,6 +3533,1826 @@
 "working_in": [
 "af3d98cc19",
 "%1$s में काम कर रहा है"
+]
+},
+"pt-rBR": {
+"agent": [
+"11b39c9377",
+"Agente"
+],
+"agent_deck": [
+"fc65df001f",
+"Barra de agentes"
+],
+"agent_default": [
+"94da52ecd6",
+"Agente padrão"
+],
+"agent_where": [
+"6522e99869",
+"Abre no projeto %1$s. Um agente em execução é retomado, não iniciado novamente."
+],
+"agents": [
+"279b44d2ab",
+"Agentes"
+],
+"agents_none": [
+"f76f3a1ed6",
+"Nenhum agente instalado ainda. Os agentes precisam do tmux e do Node.js, que já foram adicionados para você."
+],
+"agents_working#one": [
+"a23a94b883",
+"%1$d agente trabalhando"
+],
+"agents_working#other": [
+"1863fa295a",
+"%1$d agentes trabalhando"
+],
+"alerts_detail": [
+"d9376775d4",
+"Avisa quando um comando longo ou um agente termina enquanto você está em outro app."
+],
+"alerts_off": [
+"680c6d1d88",
+"Alertas finalizados: desativados"
+],
+"alerts_on": [
+"44e3e07806",
+"Alertas finalizados: ativados"
+],
+"app_info": [
+"44cd64f121",
+"Info do app"
+],
+"apps": [
+"89dd748442",
+"Apps"
+],
+"ask_agent": [
+"52bf20d5a1",
+"Pergunte ao seu agente: “%1$s”"
+],
+"ask_hint": [
+"4486a8cea3",
+"Abra um app ou pergunte ao %1$s…"
+],
+"back": [
+"4fa0834d68",
+"Voltar ao terminal"
+],
+"bell": [
+"5e0074439d",
+"%1$s quer sua atenção"
+],
+"boundary": [
+"16d149c038",
+"O Linux aqui pode acessar sua pasta pessoal e a internet. Não pode ler suas fotos, outros apps ou configurações do celular. Os programas internos não são isolados entre si, então um agente pode ler tudo na sua pasta pessoal, incluindo chaves SSH."
+],
+"cancel": [
+"19766ed6cc",
+"Cancelar"
+],
+"change_agent": [
+"eb23505db1",
+"Toque para trocar o agente padrão"
+],
+"changed": [
+"406547f798",
+"%1$s, %2$d alterado(s)"
+],
+"channel_alerts": [
+"3c8011f9bf",
+"Alertas finalizados"
+],
+"channel_sessions": [
+"ad36e3279d",
+"Terminais abertos"
+],
+"clean_none": [
+"f221bae56b",
+"Nada para limpar"
+],
+"clean_remove": [
+"0cc6070d50",
+"Remover selecionados, %1$s"
+],
+"clean_title": [
+"3dc050adb7",
+"Remover %1$d itens?"
+],
+"clean_up": [
+"f938c3286f",
+"Limpar"
+],
+"clear": [
+"83b12c2216",
+"Limpar"
+],
+"clip_empty": [
+"195398af71",
+"O texto copiado enquanto o Infina estiver aberto aparece aqui."
+],
+"clip_note": [
+"9b4f392e21",
+"Toque para colar. Mantido apenas até o app fechar; senhas marcadas como privadas são ignoradas."
+],
+"clipboard": [
+"285d69f0c5",
+"Área de transferência"
+],
+"close_terminal": [
+"0d863226d9",
+"Fechar terminal %1$d"
+],
+"continue_last": [
+"78959290e1",
+"Continuar o último"
+],
+"continue_with": [
+"e4430dd7c4",
+"Continuar com %1$s"
+],
+"create": [
+"4759498ac2",
+"Criar"
+],
+"default_agent_start": [
+"6ef7d75568",
+"Iniciar agente padrão"
+],
+"delete": [
+"e2d0a54968",
+"Excluir"
+],
+"delete_file": [
+"b545dd1651",
+"Isso não pode ser desfeito."
+],
+"delete_folder": [
+"8cbd789a48",
+"Isso exclui a pasta e tudo dentro dela. Não pode ser desfeito."
+],
+"delete_title": [
+"6474596f12",
+"Excluir %1$s?"
+],
+"did_alarm": [
+"ac11d8dc77",
+"Alarme definido para %1$s"
+],
+"did_dial": [
+"dfc77f96ea",
+"%1$s está no discador. Toque para ligar."
+],
+"did_event": [
+"5068b24d28",
+"Finalize a entrada no seu calendário."
+],
+"did_open": [
+"1fb17b9bb5",
+"Abrindo %1$s"
+],
+"did_search": [
+"b6349949f8",
+"Pesquisando por %1$s"
+],
+"did_share": [
+"64f1635072",
+"Escolha onde compartilhar."
+],
+"did_timer": [
+"d5a1c9dc6a",
+"Temporizador definido: %1$s"
+],
+"do_phone": [
+"a147f346e6",
+"Faça agora: “%1$s”"
+],
+"done": [
+"11a6767d56",
+"Feito"
+],
+"done_export": [
+"e032bb15cc",
+"%1$s exportado"
+],
+"done_import": [
+"eeb325d8e9",
+"%1$s importado"
+],
+"earlier": [
+"b520538601",
+"Conversas anteriores"
+],
+"empty_folder": [
+"3043f9fa4d",
+"Esta pasta está vazia"
+],
+"export": [
+"3664895579",
+"Exportar"
+],
+"fact_battery": [
+"f3d1701e1d",
+"bateria"
+],
+"fact_free": [
+"ad95d5fa65",
+"livre"
+],
+"fact_memory": [
+"c064fbca9d",
+"memória"
+],
+"fact_tasks": [
+"085154084c",
+"tarefas"
+],
+"fact_theme": [
+"3cb8201e7f",
+"tema"
+],
+"files": [
+"abc7e98928",
+"Arquivos"
+],
+"font": [
+"64d0b3adcd",
+"Fonte"
+],
+"font_named": [
+"7891d9906e",
+"Fonte: %1$s"
+],
+"full_screen": [
+"674fe2acd0",
+"Tela cheia"
+],
+"health_check": [
+"14290e1d06",
+"Verificação de saúde"
+],
+"hidden_hide": [
+"73fa9a7230",
+"Ocultar"
+],
+"hidden_show": [
+"88ee90bc2e",
+"Mostrar ocultos"
+],
+"home": [
+"3a78695388",
+"Início"
+],
+"home_detail": [
+"58c5b4e199",
+"Define o Infina como a tela inicial do seu celular, com busca de apps e seus projetos. O Android pedirá confirmação. Desative aqui para voltar à tela anterior."
+],
+"home_off": [
+"363955e03b",
+"Tela inicial: desligada"
+],
+"home_on": [
+"1153842448",
+"Tela inicial: ligada"
+],
+"import_file": [
+"2cff9baabf",
+"Importar"
+],
+"install": [
+"569ca49f4a",
+"Instalar"
+],
+"install_detail": [
+"249f9fd571",
+"Cerca de %1$d MB, de %2$s. O celular tem %3$d MB livres. Tudo o que for necessário já está instalado."
+],
+"install_failed": [
+"0aa2be2a39",
+"Instalação não concluída"
+],
+"install_title": [
+"c37223fdc9",
+"Instalar %1$s?"
+],
+"installed": [
+"f8b32f4e92",
+"Instalado"
+],
+"installing": [
+"e93ce5406c",
+"Instalando Debian…"
+],
+"keyboard": [
+"2316810a5d",
+"Teclado"
+],
+"keys@00": [
+"ee21f61097",
+"#Infina"
+],
+"keys@01": [
+"23754e474a",
+"Ctrl+Shift+P|Menu"
+],
+"keys@02": [
+"9a65da1a4f",
+"Ctrl+`|Puxar agente"
+],
+"keys@03": [
+"246e4c1852",
+"Ctrl+Shift+A|Agente padrão no último projeto"
+],
+"keys@04": [
+"fc7a1f6669",
+"Ctrl+Shift+T / W|Novo / fechar terminal"
+],
+"keys@05": [
+"fd6ba0cbba",
+"Ctrl+Tab|Próximo terminal. Adicione Shift para o anterior"
+],
+"keys@06": [
+"2fe0d84993",
+"Ctrl+Shift+C / V|Copiar / colar"
+],
+"keys@07": [
+"52b1d68dbe",
+"Ctrl+Shift+H|Histórico da área de transferência"
+],
+"keys@09": [
+"a0b142ab59",
+"#Projetos (tmux)"
+],
+"keys@11": [
+"ff78a4dcd9",
+"Alt+Enter|Dividir abaixo. Adicione Shift para dividir ao lado"
+],
+"keys@12": [
+"44e0b05963",
+"Alt+Escape|Fechar painel"
+],
+"keys@17": [
+"04b8d1e0c1",
+"#Comandos curtos"
+],
+"keys@18": [
+"928efabac1",
+"a, cx, cy|Agente padrão, Claude Code, Codex"
+],
+"keys@19": [
+"b364985849",
+"ga, gd|Criar / remover worktree do Git"
+],
+"keys@20": [
+"c8786e2e64",
+"tdl claude|Editor, agente e shell juntos"
+],
+"keys@21": [
+"f84857bb70",
+"t|Anexar ao tmux"
+],
+"keys_hint": [
+"1ed2647cd6",
+"Pesquisar atalhos"
+],
+"kind_ask": [
+"6a93d45962",
+"Você decide"
+],
+"kind_keep": [
+"c159e7465c",
+"Mantido"
+],
+"kind_safe": [
+"78607c12a0",
+"Seguro: restaura sozinho"
+],
+"language": [
+"a4fe65264e",
+"Idioma"
+],
+"link": [
+"b1b1bdb480",
+"link"
+],
+"linux_not_answering": [
+"b8faf93912",
+"Linux não está respondendo. Tente Reparar e depois Reiniciar."
+],
+"loading": [
+"ec963ffc91",
+"Verificando…"
+],
+"look": [
+"3907fa7f80",
+"Aparência"
+],
+"make_default": [
+"f43b942510",
+"Tornar padrão"
+],
+"manage_agents": [
+"d2bfb8aa4f",
+"Gerenciar agentes"
+],
+"menu": [
+"99af6606ff",
+"Menu"
+],
+"menu_hint": [
+"a72e8491eb",
+"Pesquisar ações"
+],
+"needs_tmux": [
+"7f441ef5bd",
+"Projetos precisam do tmux (3 MB). Instale-o para começar."
+],
+"new_terminal": [
+"fe54455648",
+"Novo terminal"
+],
+"next_pane": [
+"00029ebe01",
+"Próximo painel"
+],
+"no_agents_working": [
+"ef0e18b0cc",
+"Nenhum agente ativo"
+],
+"no_git": [
+"145d33a340",
+"Sem Git"
+],
+"no_projects": [
+"e403069bad",
+"Nenhum projeto ainda. Digite um nome para começar um, ou cole um endereço Git para cloná-lo."
+],
+"no_projects_open": [
+"cb664bc1b2",
+"Nenhum projeto aberto"
+],
+"no_sessions": [
+"e0e0429f28",
+"Nenhum terminal aberto"
+],
+"of_limit": [
+"71e2d6ca5f",
+"%1$d de %2$d"
+],
+"open": [
+"ed077f3d81",
+"Abrir"
+],
+"open_plain": [
+"058651ca87",
+"Somente terminal"
+],
+"open_with": [
+"c6c486cf54",
+"Com %1$s"
+],
+"paste": [
+"f3380f7b44",
+"Colar"
+],
+"pet_crowded": [
+"995337ffd5",
+"%1$d de 32 processos estão em uso. O Android pode interromper alguns. Fechar algo?"
+],
+"pet_day": [
+"069aea77af",
+"Cacareco! O que vamos criar hoje?"
+],
+"pet_evening": [
+"50612206a5",
+"Boa noite! Mais um commit?"
+],
+"pet_hide": [
+"a6c5e2e462",
+"Ocultar o papagaio"
+],
+"pet_idle": [
+"5891966436",
+"%1$s está aberto e aguardando você."
+],
+"pet_low": [
+"d35056c48c",
+"Só restam %1$d MB no celular! Tente Limpar."
+],
+"pet_morning": [
+"049b989fa3",
+"Bom dia! %1$s está pronto para construir."
+],
+"pet_mute": [
+"1968cfcf76",
+"Desativar a voz"
+],
+"pet_night": [
+"2f0e3653c8",
+"Zzz… ah! Está tarde. Descansar também é bom."
+],
+"pet_quiet": [
+"fe1462b51e",
+"Nada está rodando. Tudo tranquilo no meu poleiro!"
+],
+"pet_reminds": [
+"af6639de92",
+"Cacareco! Lembrete: %1$s"
+],
+"pet_show": [
+"6c788b17fe",
+"Mostrar o papagaio"
+],
+"pet_stopped": [
+"ba26cc9a04",
+"O Android fechou %1$s. Toque abaixo para continuar."
+],
+"pet_talk": [
+"008c74c6b7",
+"Ativar a voz"
+],
+"pet_tips@00": [
+"14758c4660",
+"Deslize para a esquerda para ver seus terminais abertos."
+],
+"pet_tips@01": [
+"6f8af50170",
+"Digite 'a' em um terminal para chamar seu agente."
+],
+"pet_tips@02": [
+"024b3b5d2e",
+"Toque duas vezes no Ctrl e ele fica pressionado."
+],
+"pet_tips@03": [
+"611d3f07c2",
+"Segure um app e fixe-o na barra."
+],
+"pet_tips@04": [
+"ee9d6e15f2",
+"Tente 'infina theme next'. Gosto de todos."
+],
+"pet_tips@05": [
+"db1d54a386",
+"Polly quer um git status limpo."
+],
+"pet_tips@06": [
+"5b9c9122df",
+"Segure-me e repito o que disse. Piu!"
+],
+"pet_will_remind": [
+"243f1c343e",
+"Entendi! Vou lembrar você: %1$s"
+],
+"pet_woken@00": [
+"d5f2c2f86c",
+"Ai! Por que me acordou?"
+],
+"pet_woken@01": [
+"67b5b832dc",
+"Ei! Eu estava sonhando com mangas."
+],
+"pet_woken@02": [
+"dc4f6f71da",
+"Você sabe que horas são? Papagaios precisam dormir!"
+],
+"pet_woken@03": [
+"8067e77ddb",
+"Piu! Deixe o celular. Estamos cansados."
+],
+"pet_woken@04": [
+"7f66773757",
+"Mais cinco minutinhos, por favor."
+],
+"pet_woken@05": [
+"bd62993cb8",
+"Quem acendeu o sol?"
+],
+"pet_woken@06": [
+"b9909d6fdf",
+"Se é sobre um bug, pode esperar até de manhã."
+],
+"pet_woken@07": [
+"783cd6d331",
+"Não sou coruja. Sou um papagaio!"
+],
+"pet_working": [
+"348f4e9abb",
+"%1$s está trabalhando em %2$s."
+],
+"pin_dock": [
+"11167a59e6",
+"Fixar na barra"
+],
+"project_hint": [
+"9193adb08d",
+"Nome ou endereço Git"
+],
+"project_running": [
+"f4ccae29e1",
+"Em execução"
+],
+"project_stopped": [
+"fa9d300fee",
+"Estava aberto quando o Android fechou o Infina"
+],
+"projects": [
+"04e2a9728a",
+"Projetos"
+],
+"projects_open#one": [
+"17235e6231",
+"%1$d projeto aberto"
+],
+"projects_open#other": [
+"93cef68271",
+"%1$d projetos abertos"
+],
+"projects_running": [
+"a312667cec",
+"Projetos em execução"
+],
+"pull_down": [
+"0973624663",
+"Puxar agente"
+],
+"ready": [
+"5fa7aac537",
+"Pronto"
+],
+"remind_add": [
+"4e679adbfc",
+"Lembrar-me"
+],
+"remind_hint": [
+"019910825f",
+"em 20 min para alongar"
+],
+"remind_note": [
+"1be5980264",
+"Tente “em 1h30m para empurrar a branch” ou “para ligar para casa às 18:30”. Enquanto o celular dorme, o Android pode atrasar alguns minutos."
+],
+"remind_wrong": [
+"3f28d125cf",
+"Não consegui encontrar um horário nisso. Tente “em 20 min para alongar”."
+],
+"reminders": [
+"7971dd7526",
+"Lembretes"
+],
+"remove": [
+"c3812fc4ac",
+"Remover"
+],
+"remove_detail": [
+"4169cadd58",
+"Seus projetos, configurações e senhas permanecem na sua pasta pessoal."
+],
+"remove_dock": [
+"b27d77465c",
+"Remover da barra"
+],
+"remove_title": [
+"e4dd7c24e7",
+"Remover %1$s?"
+],
+"repair": [
+"1196b6c538",
+"Reparar"
+],
+"reset": [
+"4d02ef3a05",
+"Redefinir Linux"
+],
+"reset_confirm": [
+"3d9ecc32a8",
+"Excluir Linux, manter meus arquivos"
+],
+"reset_detail": [
+"c26c9d90c6",
+"Isso fecha todos os terminais e exclui o Debian com todas as ferramentas instaladas, incluindo Claude Code e Codex. Não pode ser desfeito.\n\nSua pasta pessoal (/root) é mantida: projetos, chaves SSH, configurações e logins de agentes."
+],
+"reset_title": [
+"3aa3b7d827",
+"Redefinir Linux?"
+],
+"resume": [
+"d640c7421d",
+"Retomar"
+],
+"retry": [
+"d8b8392e2c",
+"Tentar novamente"
+],
+"search_hint": [
+"da5a5e80f3",
+"Buscar apps e projetos"
+],
+"send": [
+"f6f4688ff2",
+"Enviar"
+],
+"servers": [
+"68d7beb6df",
+"Servidores"
+],
+"servers_hint": [
+"2c1e21b059",
+"Adicione um no terminal: infina ssh add NOME USUARIO@HOST"
+],
+"sessions_running#one": [
+"95c6cb3f79",
+"%1$d terminal aberto"
+],
+"sessions_running#other": [
+"fb194ca6ef",
+"%1$d terminais abertos"
+],
+"shortcuts": [
+"46e978d0c1",
+"Atalhos"
+],
+"size_mb": [
+"7116c5c5b5",
+"%1$d MB"
+],
+"speak": [
+"cb09d412cc",
+"Falar"
+],
+"start": [
+"e4bb9f1ece",
+"Iniciar"
+],
+"status_cpu": [
+"54aac653f0",
+"Processador"
+],
+"status_debian": [
+"183d3b3c03",
+"Debian"
+],
+"status_free": [
+"79e9731751",
+"Livre no celular"
+],
+"status_processes": [
+"4a81a7ba53",
+"Processos"
+],
+"status_storage": [
+"19fc4d6b8f",
+"Armazenamento usado"
+],
+"still_running": [
+"a67bd6c015",
+"Alguns programas não foram encerrados, então nada foi excluído. Feche completamente o Infina e tente novamente."
+],
+"stop": [
+"cae7d57bc0",
+"Parar"
+],
+"stop_sure": [
+"f2e6c2fe7c",
+"Tem certeza?"
+],
+"system": [
+"6725e7bbcd",
+"Sistema"
+],
+"terminal": [
+"e0926fdac7",
+"Terminal"
+],
+"terminal_here": [
+"c7cd2d48bb",
+"Terminal aqui"
+],
+"terminal_tab": [
+"afd03e2002",
+"Terminal %1$d"
+],
+"terminal_widget_hint": [
+"0c59790025",
+"Toque para abrir. Ele aparece aqui ao vivo, e você pode deslizar entre todos os abertos."
+],
+"text_bigger": [
+"cd0f290b32",
+"Texto maior"
+],
+"text_size": [
+"38775d9593",
+"Tamanho do texto %1$d"
+],
+"text_smaller": [
+"d13cae54a4",
+"Texto menor"
+],
+"theme_named": [
+"231ecc27ce",
+"Tema: %1$s"
+],
+"tools": [
+"ea93d6a262",
+"Ferramentas"
+],
+"tools_and_system": [
+"db39bc0446",
+"Ferramentas e sistema"
+],
+"update": [
+"c1c1009d3f",
+"Atualizar"
+],
+"update_all": [
+"b3cbdc6557",
+"Atualizar tudo"
+],
+"usage_left": [
+"4c45b7b65f",
+"%1$d%% restantes, %2$s"
+],
+"usage_none": [
+"190adc14d5",
+"Os limites de plano aparecem após este agente responder uma vez em uma assinatura."
+],
+"usage_over": [
+"2e01383acf",
+"%1$s: já foi redefinido desde a última leitura"
+],
+"usage_read": [
+"60ebd84268",
+"Ler %1$s"
+],
+"usage_resets": [
+"393a0dd194",
+"%1$s: redefine %2$s"
+],
+"wall_jungle": [
+"30d7c19562",
+"Selva iluminada pela lua"
+],
+"wall_launch": [
+"1a7e6658ff",
+"Lançar ao anoitecer"
+],
+"wall_own": [
+"2132f60460",
+"Escolher uma imagem"
+],
+"wall_plain": [
+"8b854ade2c",
+"Simples"
+],
+"wall_system": [
+"2f6c6eea29",
+"Papel de parede do Android"
+],
+"wall_theme": [
+"b999cd6c62",
+"Do tema"
+],
+"wallpaper": [
+"a7f173cdaa",
+"Papel de parede"
+],
+"wallpaper_named": [
+"14cfd29cb3",
+"Papel de parede: %1$s"
+],
+"web_apps": [
+"f0a3908792",
+"Web apps"
+],
+"work": [
+"00e13ed7af",
+"trabalho"
+],
+"working_in": [
+"af3d98cc19",
+"Trabalhando em %1$s"
+]
+},
+"zh-rCN": {
+"agent": [
+"11b39c9377",
+"智能助手"
+],
+"agent_deck": [
+"fc65df001f",
+"AI 助手面板"
+],
+"agent_default": [
+"94da52ecd6",
+"默认智能体"
+],
+"agent_where": [
+"6522e99869",
+"在 %1$s 项目中打开。若智能体已在运行，则恢复其状态，而非重新启动。"
+],
+"agents": [
+"279b44d2ab",
+"智能体"
+],
+"agents_none": [
+"f76f3a1ed6",
+"尚未安装任何智能体。智能体需要 tmux 和 Node.js，已为您自动安装。"
+],
+"agents_working#one": [
+"a23a94b883",
+"%1$d 个代理正在运行"
+],
+"agents_working#other": [
+"1863fa295a",
+"%1$d 个代理正在运行"
+],
+"alerts_detail": [
+"d9376775d4",
+"当你在其他应用时，通知你长命令或代理已完成。"
+],
+"alerts_off": [
+"680c6d1d88",
+"完成提醒：关闭"
+],
+"alerts_on": [
+"44e3e07806",
+"完成提醒：开启"
+],
+"app_info": [
+"44cd64f121",
+"应用信息"
+],
+"apps": [
+"89dd748442",
+"应用"
+],
+"ask_agent": [
+"52bf20d5a1",
+"询问你的助手：“%1$s”"
+],
+"ask_hint": [
+"4486a8cea3",
+"打开应用或询问 %1$s…"
+],
+"back": [
+"4fa0834d68",
+"返回终端"
+],
+"bell": [
+"5e0074439d",
+"%1$s 需要你注意"
+],
+"boundary": [
+"16d149c038",
+"此处的 Linux 可访问你的主文件夹和互联网，但无法读取你的照片、其他应用或手机设置。内部程序未相互隔离，因此代理可读取主文件夹中的所有数据（包括 SSH 密钥）。"
+],
+"cancel": [
+"19766ed6cc",
+"取消"
+],
+"change_agent": [
+"eb23505db1",
+"点击更改默认助手"
+],
+"changed": [
+"406547f798",
+"%1$s，%2$d 已更改"
+],
+"channel_alerts": [
+"3c8011f9bf",
+"完成提醒"
+],
+"channel_sessions": [
+"ad36e3279d",
+"已打开的终端"
+],
+"clean_none": [
+"f221bae56b",
+"无需清理"
+],
+"clean_remove": [
+"0cc6070d50",
+"移除已选，%1$s"
+],
+"clean_title": [
+"3dc050adb7",
+"移除 %1$d 项？"
+],
+"clean_up": [
+"f938c3286f",
+"清理"
+],
+"clear": [
+"83b12c2216",
+"清除"
+],
+"clip_empty": [
+"195398af71",
+"在 Infina 运行时复制的文本将显示在此处。"
+],
+"clip_note": [
+"9b4f392e21",
+"点击粘贴。仅在应用关闭前保留，且标记为私有的密码将被排除。"
+],
+"clipboard": [
+"285d69f0c5",
+"剪贴板"
+],
+"close_terminal": [
+"0d863226d9",
+"关闭终端 %1$d"
+],
+"continue_last": [
+"78959290e1",
+"继续上次"
+],
+"continue_with": [
+"e4430dd7c4",
+"使用 %1$s 继续"
+],
+"create": [
+"4759498ac2",
+"创建"
+],
+"default_agent_start": [
+"6ef7d75568",
+"启动默认助手"
+],
+"delete": [
+"e2d0a54968",
+"删除"
+],
+"delete_file": [
+"b545dd1651",
+"此操作无法撤销。"
+],
+"delete_folder": [
+"8cbd789a48",
+"这将删除文件夹及其所有内容，且无法撤销。"
+],
+"delete_title": [
+"6474596f12",
+"删除 %1$s？"
+],
+"did_alarm": [
+"ac11d8dc77",
+"闹钟已设置：%1$s"
+],
+"did_dial": [
+"dfc77f96ea",
+"%1$s 已在拨号器中，点击拨打。"
+],
+"did_event": [
+"5068b24d28",
+"在日历中完成此条目。"
+],
+"did_open": [
+"1fb17b9bb5",
+"正在打开 %1$s"
+],
+"did_search": [
+"b6349949f8",
+"正在搜索 %1$s"
+],
+"did_share": [
+"64f1635072",
+"选择分享位置。"
+],
+"did_timer": [
+"d5a1c9dc6a",
+"计时器已设置：%1$s"
+],
+"do_phone": [
+"a147f346e6",
+"立即执行：“%1$s”"
+],
+"done": [
+"11a6767d56",
+"完成"
+],
+"done_export": [
+"e032bb15cc",
+"已导出 %1$s"
+],
+"done_import": [
+"eeb325d8e9",
+"已导入 %1$s"
+],
+"earlier": [
+"b520538601",
+"之前的对话"
+],
+"empty_folder": [
+"3043f9fa4d",
+"此文件夹为空"
+],
+"export": [
+"3664895579",
+"导出"
+],
+"fact_battery": [
+"f3d1701e1d",
+"电池"
+],
+"fact_free": [
+"ad95d5fa65",
+"可用"
+],
+"fact_memory": [
+"c064fbca9d",
+"内存"
+],
+"fact_tasks": [
+"085154084c",
+"任务"
+],
+"fact_theme": [
+"3cb8201e7f",
+"主题"
+],
+"files": [
+"abc7e98928",
+"文件"
+],
+"font": [
+"64d0b3adcd",
+"字体"
+],
+"font_named": [
+"7891d9906e",
+"字体：%1$s"
+],
+"full_screen": [
+"674fe2acd0",
+"全屏"
+],
+"health_check": [
+"14290e1d06",
+"健康检查"
+],
+"hidden_hide": [
+"73fa9a7230",
+"隐藏"
+],
+"hidden_show": [
+"88ee90bc2e",
+"显示隐藏"
+],
+"home": [
+"3a78695388",
+"主页"
+],
+"home_detail": [
+"58c5b4e199",
+"将 Infina 设为手机主屏幕，包含应用搜索和你的项目。Android 会要求你确认。在此关闭可恢复旧主屏幕。"
+],
+"home_off": [
+"363955e03b",
+"主屏幕：已关闭"
+],
+"home_on": [
+"1153842448",
+"主屏幕：已开启"
+],
+"import_file": [
+"2cff9baabf",
+"导入"
+],
+"install": [
+"569ca49f4a",
+"安装"
+],
+"install_detail": [
+"249f9fd571",
+"约 %1$d MB，来自 %2$s。手机剩余 %3$d MB。所需依赖将一并安装。"
+],
+"install_failed": [
+"0aa2be2a39",
+"安装未成功"
+],
+"install_title": [
+"c37223fdc9",
+"安装 %1$s？"
+],
+"installed": [
+"f8b32f4e92",
+"已安装"
+],
+"installing": [
+"e93ce5406c",
+"正在安装 Debian…"
+],
+"keyboard": [
+"2316810a5d",
+"键盘"
+],
+"keys@00": [
+"ee21f61097",
+"#Infina"
+],
+"keys@01": [
+"23754e474a",
+"Ctrl+Shift+P|菜单"
+],
+"keys@02": [
+"9a65da1a4f",
+"Ctrl+`|下拉代理"
+],
+"keys@03": [
+"246e4c1852",
+"Ctrl+Shift+A|上次项目的默认代理"
+],
+"keys@04": [
+"fc7a1f6669",
+"Ctrl+Shift+T / W|新建 / 关闭终端"
+],
+"keys@05": [
+"fd6ba0cbba",
+"Ctrl+Tab|下一个终端。加 Shift 为上一个"
+],
+"keys@06": [
+"2fe0d84993",
+"Ctrl+Shift+C / V|复制 / 粘贴"
+],
+"keys@07": [
+"52b1d68dbe",
+"Ctrl+Shift+H|剪贴板历史"
+],
+"keys@08": [
+"9bbc84dc38",
+"Ctrl+Shift+Plus / Minus / 0|文本大小"
+],
+"keys@09": [
+"a0b142ab59",
+"#项目 (tmux)"
+],
+"keys@10": [
+"59182b03c2",
+"Ctrl+Space, then o|下一个窗格。窗格键也可实现此功能"
+],
+"keys@11": [
+"ff78a4dcd9",
+"Alt+Enter|下方拆分。加 Shift 为右侧拆分"
+],
+"keys@12": [
+"44e0b05963",
+"Alt+Escape|关闭窗格"
+],
+"keys@13": [
+"665948dc79",
+"Alt+1 to 9|跳转到指定窗口"
+],
+"keys@14": [
+"be83384013",
+"Alt+Left / Right|上一个 / 下一个窗口"
+],
+"keys@15": [
+"1595145576",
+"Ctrl+Space, then c|新建窗口"
+],
+"keys@16": [
+"893da0315c",
+"Ctrl+Space, then ?|所有 tmux 快捷键"
+],
+"keys@17": [
+"04b8d1e0c1",
+"#快捷命令"
+],
+"keys@18": [
+"928efabac1",
+"a, cx, cy|默认智能体, Claude Code, Codex"
+],
+"keys@19": [
+"b364985849",
+"ga, gd|创建/移除 Git worktree"
+],
+"keys@20": [
+"c8786e2e64",
+"tdl claude|编辑器、智能体和终端合一"
+],
+"keys@21": [
+"f84857bb70",
+"t|连接 tmux"
+],
+"keys_hint": [
+"1ed2647cd6",
+"搜索快捷键"
+],
+"kind_ask": [
+"6a93d45962",
+"由你决定"
+],
+"kind_keep": [
+"c159e7465c",
+"已保留"
+],
+"kind_safe": [
+"78607c12a0",
+"安全：会自动恢复"
+],
+"language": [
+"a4fe65264e",
+"语言"
+],
+"link": [
+"b1b1bdb480",
+"快捷方式"
+],
+"linux_not_answering": [
+"b8faf93912",
+"Linux 无响应。请尝试修复，然后重置。"
+],
+"loading": [
+"ec963ffc91",
+"检查中…"
+],
+"look": [
+"3907fa7f80",
+"外观"
+],
+"make_default": [
+"f43b942510",
+"设为默认"
+],
+"manage_agents": [
+"d2bfb8aa4f",
+"管理 AI 助手"
+],
+"menu": [
+"99af6606ff",
+"菜单"
+],
+"menu_hint": [
+"a72e8491eb",
+"搜索所有操作"
+],
+"needs_tmux": [
+"7f441ef5bd",
+"项目需要 tmux（3 MB）。安装后即可开始。"
+],
+"new_terminal": [
+"fe54455648",
+"新建终端"
+],
+"next_pane": [
+"00029ebe01",
+"下一个窗格"
+],
+"no_agents_working": [
+"ef0e18b0cc",
+"无 AI 助手运行中"
+],
+"no_git": [
+"145d33a340",
+"无 Git"
+],
+"no_projects": [
+"e403069bad",
+"暂无项目。输入名称以新建，或粘贴 Git 地址以克隆。"
+],
+"no_projects_open": [
+"cb664bc1b2",
+"未打开项目"
+],
+"no_sessions": [
+"e0e0429f28",
+"没有打开的终端"
+],
+"of_limit": [
+"71e2d6ca5f",
+"%1$d / %2$d"
+],
+"open": [
+"ed077f3d81",
+"打开"
+],
+"open_plain": [
+"058651ca87",
+"仅终端"
+],
+"open_with": [
+"c6c486cf54",
+"使用 %1$s 打开"
+],
+"paste": [
+"f3380f7b44",
+"粘贴"
+],
+"pet_crowded": [
+"995337ffd5",
+"32 个进程中已使用 %1$d 个。Android 可能会停止部分进程。要关闭一些吗？"
+],
+"pet_day": [
+"069aea77af",
+"嘎！今天我们要做什么？"
+],
+"pet_evening": [
+"50612206a5",
+"晚上好！再来一次提交？"
+],
+"pet_hide": [
+"a6c5e2e462",
+"隐藏鹦鹉"
+],
+"pet_idle": [
+"5891966436",
+"%1$s 已打开，等待您的指令。"
+],
+"pet_low": [
+"d35056c48c",
+"手机仅剩 %1$d MB 空间！试试清理。"
+],
+"pet_morning": [
+"049b989fa3",
+"早上好！%1$s 已准备好开始构建。"
+],
+"pet_mute": [
+"1968cfcf76",
+"关闭语音"
+],
+"pet_night": [
+"2f0e3653c8",
+"Zzz… 哦！夜深了。休息也很好。"
+],
+"pet_quiet": [
+"fe1462b51e",
+"没有正在运行的进程。我的栖木上一片宁静！"
+],
+"pet_reminds": [
+"af6639de92",
+"叽叽！提醒：%1$s"
+],
+"pet_show": [
+"6c788b17fe",
+"显示鹦鹉"
+],
+"pet_stopped": [
+"ba26cc9a04",
+"Android 已关闭 %1$s。点击下方以继续。"
+],
+"pet_talk": [
+"008c74c6b7",
+"开启语音"
+],
+"pet_tips@00": [
+"14758c4660",
+"向左滑动查看已打开的终端。"
+],
+"pet_tips@01": [
+"6f8af50170",
+"在终端中输入 a 即可召唤你的 AI 助手。"
+],
+"pet_tips@02": [
+"024b3b5d2e",
+"双击 Ctrl 键可将其锁定。"
+],
+"pet_tips@03": [
+"611d3f07c2",
+"长按应用图标可将其固定到停靠栏。"
+],
+"pet_tips@04": [
+"ee9d6e15f2",
+"试试 infina theme next 吧，我都喜欢。"
+],
+"pet_tips@05": [
+"db1d54a386",
+"Polly 希望 git status 是干净的。"
+],
+"pet_tips@06": [
+"5b9c9122df",
+"长按我，我会重复刚才说的话。叽叽！"
+],
+"pet_will_remind": [
+"243f1c343e",
+"收到！我会提醒你：%1$s"
+],
+"pet_woken@00": [
+"d5f2c2f86c",
+"哎哟！你怎么把我吵醒了？"
+],
+"pet_woken@01": [
+"67b5b832dc",
+"嘿！我刚才还在梦到芒果呢。"
+],
+"pet_woken@02": [
+"dc4f6f71da",
+"你知道现在几点了吗？鹦鹉也需要睡觉！"
+],
+"pet_woken@03": [
+"8067e77ddb",
+"叽叽！放下手机吧，我们都累了。"
+],
+"pet_woken@04": [
+"7f66773757",
+"再睡五分钟嘛。"
+],
+"pet_woken@05": [
+"bd62993cb8",
+"谁把太阳打开了？"
+],
+"pet_woken@06": [
+"b9909d6fdf",
+"如果是关于 bug 的事，可以等到早上再说。"
+],
+"pet_woken@07": [
+"783cd6d331",
+"我不是夜猫子，我是鹦鹉！"
+],
+"pet_working": [
+"348f4e9abb",
+"%1$s 正在 %2$s 中工作。"
+],
+"pin_dock": [
+"11167a59e6",
+"固定到停靠栏"
+],
+"project_hint": [
+"9193adb08d",
+"名称或 Git 地址"
+],
+"project_running": [
+"f4ccae29e1",
+"运行中"
+],
+"project_stopped": [
+"fa9d300fee",
+"Android 关闭 Infina 时处于打开状态"
+],
+"projects": [
+"04e2a9728a",
+"项目"
+],
+"projects_open#one": [
+"17235e6231",
+"已打开 %1$d 个项目"
+],
+"projects_open#other": [
+"93cef68271",
+"已打开 %1$d 个项目"
+],
+"projects_running": [
+"a312667cec",
+"运行中的项目"
+],
+"pull_down": [
+"0973624663",
+"下拉助手"
+],
+"ready": [
+"5fa7aac537",
+"就绪"
+],
+"remind_add": [
+"4e679adbfc",
+"提醒我"
+],
+"remind_hint": [
+"019910825f",
+"20 分钟后提醒伸展"
+],
+"remind_note": [
+"1be5980264",
+"试试“1小时30分钟后推送分支”或“18:30 打电话回家”。手机休眠时，Android 可能会延迟几分钟。"
+],
+"remind_wrong": [
+"3f28d125cf",
+"未找到时间。试试“20 分钟后提醒伸展”。"
+],
+"reminders": [
+"7971dd7526",
+"提醒"
+],
+"remove": [
+"c3812fc4ac",
+"卸载"
+],
+"remove_detail": [
+"4169cadd58",
+"您的项目、设置和登录信息将保留在主文件夹中。"
+],
+"remove_dock": [
+"b27d77465c",
+"从停靠栏移除"
+],
+"remove_title": [
+"e4dd7c24e7",
+"卸载 %1$s？"
+],
+"repair": [
+"1196b6c538",
+"修复"
+],
+"reset": [
+"4d02ef3a05",
+"重置 Linux"
+],
+"reset_confirm": [
+"3d9ecc32a8",
+"删除 Linux，保留文件"
+],
+"reset_detail": [
+"c26c9d90c6",
+"这将关闭所有终端并删除 Debian 及所有已安装的工具（包括 Claude Code 和 Codex）。此操作不可撤销。\n\n你的主文件夹 (/root) 会保留：项目、SSH 密钥、设置和代理登录信息。"
+],
+"reset_title": [
+"3aa3b7d827",
+"重置 Linux？"
+],
+"resume": [
+"d640c7421d",
+"继续"
+],
+"retry": [
+"d8b8392e2c",
+"重试"
+],
+"search_hint": [
+"da5a5e80f3",
+"搜索应用和项目"
+],
+"send": [
+"f6f4688ff2",
+"发送"
+],
+"servers": [
+"68d7beb6df",
+"服务器"
+],
+"servers_hint": [
+"2c1e21b059",
+"在终端中添加：infina ssh add NAME USER@HOST"
+],
+"sessions_running#one": [
+"95c6cb3f79",
+"已打开 %1$d 个终端"
+],
+"sessions_running#other": [
+"fb194ca6ef",
+"已打开 %1$d 个终端"
+],
+"shortcuts": [
+"46e978d0c1",
+"快捷键"
+],
+"size_mb": [
+"7116c5c5b5",
+"%1$d MB"
+],
+"speak": [
+"cb09d412cc",
+"语音"
+],
+"start": [
+"e4bb9f1ece",
+"开始"
+],
+"status_cpu": [
+"54aac653f0",
+"处理器"
+],
+"status_debian": [
+"183d3b3c03",
+"Debian"
+],
+"status_free": [
+"79e9731751",
+"手机可用空间"
+],
+"status_processes": [
+"4a81a7ba53",
+"进程"
+],
+"status_storage": [
+"19fc4d6b8f",
+"已用存储"
+],
+"still_running": [
+"a67bd6c015",
+"部分程序未停止，因此未执行删除。请完全关闭 Infina 后重试。"
+],
+"stop": [
+"cae7d57bc0",
+"停止"
+],
+"stop_sure": [
+"f2e6c2fe7c",
+"确定？"
+],
+"system": [
+"6725e7bbcd",
+"系统"
+],
+"terminal": [
+"e0926fdac7",
+"终端"
+],
+"terminal_here": [
+"c7cd2d48bb",
+"终端"
+],
+"terminal_tab": [
+"afd03e2002",
+"终端 %1$d"
+],
+"terminal_widget_hint": [
+"0c59790025",
+"点击打开一个。它会实时显示在这里，你可以滑动切换所有已打开的终端。"
+],
+"text_bigger": [
+"cd0f290b32",
+"增大字体"
+],
+"text_size": [
+"38775d9593",
+"文字大小 %1$d"
+],
+"text_smaller": [
+"d13cae54a4",
+"减小字体"
+],
+"theme_named": [
+"231ecc27ce",
+"主题：%1$s"
+],
+"tools": [
+"ea93d6a262",
+"工具"
+],
+"tools_and_system": [
+"db39bc0446",
+"工具与系统"
+],
+"update": [
+"c1c1009d3f",
+"更新"
+],
+"update_all": [
+"b3cbdc6557",
+"全部更新"
+],
+"usage_left": [
+"4c45b7b65f",
+"剩余 %1$d%%，%2$s"
+],
+"usage_none": [
+"190adc14d5",
+"订阅后，该智能体首次回答时才会显示计划限额。"
+],
+"usage_over": [
+"2e01383acf",
+"%1$s：自上次读取后已重置"
+],
+"usage_read": [
+"60ebd84268",
+"读取 %1$s"
+],
+"usage_resets": [
+"393a0dd194",
+"%1$s：将于 %2$s 重置"
+],
+"wall_jungle": [
+"30d7c19562",
+"月光丛林"
+],
+"wall_launch": [
+"1a7e6658ff",
+"黄昏启动"
+],
+"wall_own": [
+"2132f60460",
+"选择图片"
+],
+"wall_plain": [
+"8b854ade2c",
+"纯色"
+],
+"wall_system": [
+"2f6c6eea29",
+"Android 壁纸"
+],
+"wall_theme": [
+"b999cd6c62",
+"来自主题"
+],
+"wallpaper": [
+"a7f173cdaa",
+"壁纸"
+],
+"wallpaper_named": [
+"14cfd29cb3",
+"壁纸：%1$s"
+],
+"web_apps": [
+"f0a3908792",
+"网页应用"
+],
+"work": [
+"00e13ed7af",
+"工作区"
+],
+"working_in": [
+"af3d98cc19",
+"正在 %1$s 中工作"
 ]
 }
 }

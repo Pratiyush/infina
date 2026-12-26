@@ -38,6 +38,14 @@ class InfinaApp : Application() {
     /** Projects and what works in them, kept fresh while the home screen shows. */
     var running by mutableStateOf<List<Pair<String, List<String>>>>(emptyList())
 
+    /** Reads it again at once, after something was stopped. */
+    fun refreshRunning() {
+        thread(name = "running") {
+            val now = if (tmux.isRunning) parseRunning(linux.run("infina", "running", "--tsv").orEmpty()) else emptyList()
+            Handler(Looper.getMainLooper()).post { running = now }
+        }
+    }
+
     /** The key row on the home screen types into this. */
     var homeInput: TerminalInput? by mutableStateOf(null)
 
@@ -112,6 +120,11 @@ class InfinaApp : Application() {
         override fun setWallpaper(name: String) = wallpaper.set(name)
         override fun remind(at: Long, text: String) = this@InfinaApp.reminders.add(Reminder(at, text))
         override fun reminders() = this@InfinaApp.reminders.list.sortedBy { it.at }.map { it.at to it.text }
+        override fun phone(action: PhoneAction): String? {
+            if (action is PhoneAction.App && launcher.known.isEmpty()) launcher.load()
+            return action.run(this@InfinaApp, this@InfinaApp)
+        }
+        override val onScreen get() = alerts.appVisible || alerts.homeVisible
         override fun reloadWebApps() = webApps.reload()
         override fun petSay(text: String) = pet.hear(text)
         override fun petName(name: String) = pet.rename(name)

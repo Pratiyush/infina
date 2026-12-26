@@ -167,6 +167,17 @@
     <string name="wallpaper">वॉलपेपर</string>
     <string name="font">फ़ॉन्ट</string>
     <string name="keyboard">कीबोर्ड</string>
+    <string name="stop_sure">पक्का?</string>
+    <string name="earlier">पिछली बातचीत</string>
+    <string name="resume">फिर शुरू करें</string>
+    <string name="did_timer">टाइमर लगा दिया: %1$s</string>
+    <string name="did_alarm">%1$s का अलार्म लगा दिया</string>
+    <string name="did_open">%1$s खोल रहा हूँ</string>
+    <string name="did_search">%1$s खोज रहा हूँ</string>
+    <string name="did_dial">%1$s डायलर में है। कॉल के लिए दबाएँ।</string>
+    <string name="did_event">कैलेंडर में बाकी भर दें।</string>
+    <string name="did_share">चुनें कि कहाँ भेजना है।</string>
+    <string name="do_phone">अभी करें: “%1$s”</string>
     <string name="language">भाषा</string>
     <string name="wall_launch">शाम की उड़ान</string>
     <string name="wall_jungle">चाँदनी जंगल</string>

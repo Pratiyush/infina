@@ -4,7 +4,9 @@ import android.animation.ValueAnimator
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.drawable.ColorDrawable
+import android.content.res.Configuration
 import android.os.Bundle
+import android.os.LocaleList
 import android.speech.RecognizerIntent
 import android.view.KeyEvent
 import android.view.WindowManager
@@ -53,6 +55,7 @@ class HomeActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        shownLocales = resources.configuration.locales
         setContent {
             LaunchedEffect(Palette.theme.isLight, app.wallpaper.choice) {
                 styleBars()
@@ -64,6 +67,13 @@ class HomeActivity : ComponentActivity() {
             CompositionLocalProvider(LocalMotion provides (visits >= 0 && ValueAnimator.areAnimatorsEnabled())) { HomeScreen(this) }
         }
     }
+
+    /** Android hands over a new language before the text in it is ready, so start the screen afresh. */
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (newConfig.locales != shownLocales) { shownLocales = newConfig.locales; window.decorView.post { recreate() } }
+    }
+    private var shownLocales: LocaleList? = null
 
     override fun onStart() { super.onStart(); app.alerts.homeVisible = true; app.reminders.check(); visits++ }
     override fun onStop() { app.alerts.homeVisible = false; app.voice.close(); super.onStop() }
@@ -81,7 +91,13 @@ class HomeActivity : ComponentActivity() {
     }
 
     private val speech = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
-        r.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.let { query = it; drawer = true }
+        r.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.let { said ->
+            query = said
+            drawer = true
+            // Spoken requests run at once, without a second tap.
+            val done = if (parseReminder(said, System.currentTimeMillis()) == null) parsePhone(said)?.run(app, this) else null
+            if (done != null) { app.pet.hear(done); closeDrawer() }
+        }
     }
     /** Android's own dictation, which asks for the microphone itself. */
     fun listen(): Boolean = try {

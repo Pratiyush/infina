@@ -21,6 +21,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -121,8 +123,11 @@ internal fun LiveTerminal(activity: HomeActivity, tab: Tab, modifier: Modifier) 
     val client = remember { TerminalInput(app.ui, app.sessions) }
     Frame(modifier, strong = app.sessions.current === tab) {
         Column {
-            Row(Modifier.fillMaxWidth().height(44.dp).padding(start = 14.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().height(44.dp).padding(start = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                 Label(tab.title ?: tab.label, Palette.accent, 13, Modifier.weight(1f), bold = true)
+                val small = stringResource(R.string.text_smaller); val big = stringResource(R.string.text_bigger)
+                Box(Modifier.size(44.dp).clip(ButtonShape).clickable(role = Role.Button) { app.ui.changeFont(app.ui.fontSize - 1) }.semantics { contentDescription = small }, Alignment.Center) { Label("A", Palette.dim, 12) }
+                Box(Modifier.size(44.dp).clip(ButtonShape).clickable(role = Role.Button) { app.ui.changeFont(app.ui.fontSize + 1) }.semantics { contentDescription = big }, Alignment.Center) { Label("A", Palette.dim, 19) }
                 GlyphButton(Icon.Expand, stringResource(R.string.full_screen), Palette.dim) { app.sessions.select(tab); activity.inTerminal() }
             }
             TerminalPane(app, tab, client, (app.ui.fontSize - 2).coerceAtLeast(8), Modifier.weight(1f).fillMaxWidth().padding(start = 8.dp, end = 8.dp, bottom = 6.dp)) { app.homeInput = client }
@@ -172,9 +177,21 @@ internal fun DeckPage(activity: HomeActivity) {
     var agents by remember { mutableStateOf<List<Agent>?>(null) }
     var tools by remember { mutableStateOf<Map<String, Tool>>(emptyMap()) }
     val running = app.running
-    LaunchedEffect(activity.visits, app.sessions.tabs.size) {
+    var earlier by remember { mutableStateOf<List<Pair<String, String>>>(emptyList()) }
+    var turn by remember { mutableIntStateOf(0) }
+    var sure by remember { mutableStateOf<String?>(null) }
+    /** Stopping asks for a second tap. Then everything here is read again. */
+    val stop = { key: String, command: Array<String> ->
+        if (sure != key) sure = key
+        else {
+            sure = null
+            app.runHidden(*command) { app.refreshRunning(); turn++ }
+        }
+    }
+    LaunchedEffect(activity.visits, app.sessions.tabs.size, turn) {
         while (true) {
             if (app.runtime.isInstalled) withContext(Dispatchers.IO) {
+                earlier = parseProjects(app.linux.run("infina", "projects", "--tsv").orEmpty()).flatMap { p -> p.resumable.map { p.name to it } }
                 val a = parseAgents(app.linux.run("infina", "agent", "list", "--tsv").orEmpty())
                 if (tools.isEmpty()) tools = parseTools(app.linux.run("infina", "tools", "--tsv").orEmpty()).associateBy { it.id }
                 agents = a
@@ -202,6 +219,7 @@ internal fun DeckPage(activity: HomeActivity) {
                             Label(tools[a.id]?.name ?: a.id, Palette.text, 16, bold = true)
                             Label(if (where != null) stringResource(R.string.working_in, where) else stringResource(R.string.ready), if (where != null) Palette.good else Palette.dim, 12)
                         }
+                        if (where != null) TextButton(stringResource(if (sure == a.id) R.string.stop_sure else R.string.stop), Palette.danger) { stop(a.id, arrayOf("infina", "agent", "stop", a.id, where)) }
                         TextButton(stringResource(if (where != null) R.string.open else R.string.start)) {
                             activity.inTerminal { it.app.sessions.openAgent(where ?: it.app.linux.existingProject(it.app.ui.lastProject), "--agent", a.id) }
                         }
@@ -219,6 +237,17 @@ internal fun DeckPage(activity: HomeActivity) {
                 ) {
                     Glyph(Icon.Folder, Palette.good)
                     Column(Modifier.weight(1f)) { Label(project, Palette.text, 15); Label(programs.joinToString(" + ").ifEmpty { stringResource(R.string.ready) }, Palette.dim, 12) }
+                    TextButton(stringResource(if (sure == project) R.string.stop_sure else R.string.stop), Palette.danger) { stop(project, arrayOf("infina", "stop", project)) }
+                }
+            }
+        }
+        if (earlier.isNotEmpty()) Frame(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), Arrangement.spacedBy(10.dp)) {
+                Label(stringResource(R.string.earlier), Palette.dim, 13)
+                for ((project, agent) in earlier) Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+                    Glyph(Icon.Agents, Palette.dim)
+                    Column(Modifier.weight(1f)) { Label(tools[agent]?.name ?: agent, Palette.text, 15); Label(project, Palette.dim, 12) }
+                    TextButton(stringResource(R.string.resume)) { activity.inTerminal { it.app.sessions.openAgent(project, "--agent", agent, "--continue") } }
                 }
             }
         }

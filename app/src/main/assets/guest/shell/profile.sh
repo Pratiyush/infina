@@ -26,6 +26,8 @@ if [ -n "$BASH_VERSION" ] && [ -n "$PS1" ]; then
   PS0='${_infina_none:$((_infina_t0=SECONDS)):0}'
   _infina_done() {
     local rc=$? took cmd
+    # Starship runs first and changes $?, but keeps the real result here.
+    [ -z "$STARSHIP_CMD_STATUS" ] || rc=$STARSHIP_CMD_STATUS
     [ -n "$_infina_t0" ] || return $rc
     took=$((SECONDS - _infina_t0)); unset _infina_t0
     if [ $took -ge 20 ]; then
@@ -38,8 +40,5 @@ if [ -n "$BASH_VERSION" ] && [ -n "$PS1" ]; then
 fi
 if [ -n "$BASH_VERSION" ] && [ -n "$PS1" ] && [ -x /usr/bin/starship ]; then
   [ -f ~/.config/starship.toml ] || export STARSHIP_CONFIG=/opt/infina/shell/starship.toml
-  _infina_ps0=$PS0
   eval "$(starship init bash)"
-  # Starship replaces PS0, which also times commands for the finished alerts. Keep both.
-  case "$PS0" in *_infina_t0*) ;; *) PS0="$_infina_ps0$PS0" ;; esac
 fi

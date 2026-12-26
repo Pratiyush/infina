@@ -25,6 +25,11 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -119,7 +124,9 @@ internal fun AskBar(activity: HomeActivity, apps: List<AppEntry>) {
             } else Glyph(Icon.Search, Palette.dim, 20.dp)
             BasicTextField(
                 activity.query, { activity.query = it; activity.drawer = true },
-                Modifier.weight(1f).focusRequester(activity.focus).onFocusChanged { if (it.isFocused) activity.drawer = true }.padding(vertical = 14.dp).semantics { contentDescription = hint },
+                Modifier.weight(1f).focusRequester(activity.focus).onFocusChanged { if (it.isFocused) activity.drawer = true }
+                    // A physical Enter sends too. Without this it would add a line, as the field can wrap.
+                    .onPreviewKeyEvent { e -> (e.key == Key.Enter || e.key == Key.NumPadEnter).also { if (it && e.type == KeyEventType.KeyDown) items.go() } }.padding(vertical = 14.dp).semantics { contentDescription = hint },
                 textStyle = TextStyle(Palette.text, 16.sp, fontFamily = Mono), maxLines = 4, cursorBrush = SolidColor(Palette.accent),
                 keyboardOptions = KeyboardOptions(KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Go),
                 keyboardActions = KeyboardActions(onGo = { items.go() }),
@@ -140,8 +147,11 @@ internal class Results(
     fun go() {
         val app = activity.app
         val reminder = parseReminder(query, System.currentTimeMillis())
+        // Requests such as "set a timer for 10 minutes" need no agent. An app that is not found goes on below.
+        val done = if (reminder == null) parsePhone(query)?.run(app, activity) else null
         when {
             reminder != null -> { app.reminders.add(reminder); app.pet.hear(activity.getString(R.string.pet_will_remind, reminder.text)); activity.closeDrawer() }
+            done != null -> { app.pet.hear(done); activity.closeDrawer() }
             agent != null && isForAgent(query, count) -> ask()
             query.isBlank() -> {}
             apps.isNotEmpty() && (apps[0].label.startsWith(query.trim(), true) || actions.isEmpty()) -> open(apps[0])
@@ -174,6 +184,7 @@ internal fun Drawer(activity: HomeActivity, apps: List<AppEntry>) {
     val grouped = remember(r) { r.apps.partition { !it.isWork } }
     Frame(Modifier.fillMaxSize()) {
         LazyVerticalGrid(GridCells.Adaptive(82.dp), Modifier.fillMaxSize(), contentPadding = PaddingValues(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (parsePhone(activity.query) != null) wide("phone") { Line(Icon.Send, stringResource(R.string.do_phone, activity.query.trim()), Palette.good) { r.go() } }
             if (activity.query.isNotBlank()) wide("ask") {
                 Line(Icon.Agents, stringResource(R.string.ask_agent, activity.query.trim()), Palette.accent) { r.ask() }
             }

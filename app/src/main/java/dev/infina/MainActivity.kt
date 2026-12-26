@@ -5,7 +5,9 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.content.res.Configuration
 import android.os.Bundle
+import android.os.LocaleList
 import android.provider.Settings
 import android.util.Log
 import android.view.KeyEvent
@@ -37,6 +39,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        shownLocales = resources.configuration.locales
         prepare()
         setContent {
             LaunchedEffect(Palette.theme.isLight) { styleBars() }
@@ -67,6 +70,13 @@ class MainActivity : ComponentActivity() {
         val lost = if (app.tmux.isRunning) emptySet() else app.ui.lastOpen
         if (lost.isEmpty()) app.sessions.open() else { stoppedProjects = lost; app.ui.panel = Panel.Projects }
     }
+
+    /** Android hands over a new language before the text in it is ready, so start the screen afresh. */
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (newConfig.locales != shownLocales) { shownLocales = newConfig.locales; window.decorView.post { recreate() } }
+    }
+    private var shownLocales: LocaleList? = null
 
     private fun openPending(): Boolean {
         val action = app.ui.pending ?: return false
