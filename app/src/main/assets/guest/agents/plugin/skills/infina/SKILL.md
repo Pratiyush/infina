@@ -33,12 +33,21 @@ You are in Debian (arm64) on an Android phone, inside the Infina app. It runs th
 | Projects | `infina projects`, `infina new NAME` |
 | Second branch at once | `infina worktree add BRANCH` |
 | Copy text for the user | `some-command \| infina copy` |
+| Remind the user later | `infina remind 20m "text"` |
 | Tell the user something finished | `infina notify "text"` |
 | Change the look | `infina theme list`, `infina theme set NAME` |
 | Open another terminal | `infina tab new COMMAND` |
 | Find space to free | `infina clean` (lists only) |
 
 Projects live in `~/projects`. Update Claude Code or Codex only with `infina install claude` or `infina install codex`: their own updaters leave a broken install here.
+
+## Making a theme
+
+Write `~/.config/infina/themes/NAME/colors.toml`. Every value is a six-digit hex colour in double quotes, except `mode`, which is "dark" or "light":
+
+`mode`, `accent`, `selection`, `muted`, `background`, `dark_background`, `darker_background`, `lighter_background`, `foreground`, `dark_foreground`, `light_foreground`, `bright_foreground`, `red`, `yellow`, `orange`, `green`, `cyan`, `blue`, `magenta`, `brown`, and `bright_red`, `bright_yellow`, `bright_green`, `bright_cyan`, `bright_blue`, `bright_magenta`.
+
+Use `/opt/infina/themes/tokyo-night/colors.toml` as the model. Keep `foreground` on `background` at a contrast of 7 to 1 or more, and the colours at 4.5 to 1. Then run `infina theme set NAME`.
 
 ## Ask the user first
 

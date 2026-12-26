@@ -70,48 +70,35 @@ private fun TerminalScreen(activity: MainActivity, sessions: SessionManager, ui:
     // Landscape with the keyboard open: give the terminal the room.
     val tight = maxHeight < 260.dp
     Column(Modifier.fillMaxSize()) {
-        if (!tight || tab == null) TabBar(sessions, { ui.panel = Panel.Projects }) { activity.run(Action.NewTab) }
+        if (!tight || tab == null) TabBar(activity, sessions, { ui.panel = Panel.Projects }) { activity.run(Action.NewTab) }
         if (tab == null) {
             Message(stringResource(R.string.no_sessions), button = stringResource(R.string.new_terminal)) { activity.run(Action.NewTab) }
             return@Column
         }
-        val px = with(LocalDensity.current) { ui.fontSize.sp.roundToPx() }
-        AndroidView(
-            modifier = Modifier.weight(1f).fillMaxWidth().background(Palette.background).padding(horizontal = 4.dp),
-            factory = { c ->
-                TerminalView(c, null).apply {
-                    setTerminalViewClient(client)
-                    setTextSize(px)
-                    setTypeface(c.resources.getFont(R.font.jetbrains_mono_regular))
-                    isFocusable = true
-                    isFocusableInTouchMode = true
-                    defaultFocusHighlightEnabled = false
-                    client.view = this
-                    activity.terminal = this
-                    // Focus only sticks once attached. Without it Android swallows the first Enter or arrow
-                    // key after a touch, before the app sees it.
-                    doOnAttach { post { requestFocus() } }
-                    sessions.onRedraw = { if (it === mTermSession) onScreenUpdated() }
-                }
-            },
-            update = { v ->
-                if (v.isSelectingText && v.mTermSession !== tab.session) v.stopTextSelectionMode()
-                if (v.tag != px) { v.setTextSize(px); v.tag = px }
-                if (v.attachSession(tab.session)) { v.onScreenUpdated(); v.requestFocus() }
-            },
-            onRelease = {
-                client.view = null
-                activity.terminal = null
-                sessions.onRedraw = null
-            },
-        )
-        KeyRow(client, if (tight) 40.dp else 48.dp, tab.project != null)
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            TerminalPane(activity.app, tab, client, ui.fontSize, Modifier.fillMaxSize().background(Palette.background).padding(horizontal = 4.dp)) { v ->
+                activity.terminal = v
+                // Focus only sticks once attached. Without it Android swallows the first Enter or arrow
+                // key after a touch, before the app sees it.
+                v.doOnAttach { v.post { v.requestFocus() } }
+            }
+            val quake = sessions.quake
+            if (activity.quakeShown && quake != null) Column(Modifier.fillMaxWidth().fillMaxHeight(0.7f).background(Palette.background)) {
+                val slid = remember { TerminalInput(ui, sessions).also { activity.quakeInput = it } }
+                val under = activity.terminal
+                TerminalPane(activity.app, quake, slid, ui.fontSize, Modifier.weight(1f).fillMaxWidth().padding(horizontal = 4.dp)) { v -> activity.terminal = v; v.doOnAttach { v.post { v.requestFocus() } } }
+                DisposableEffect(Unit) { onDispose { activity.terminal = under; under?.requestFocus() } }
+                Box(Modifier.fillMaxWidth().height(3.dp).background(Palette.accent))
+            }
+        }
+        LaunchedEffect(tab) { activity.terminal?.requestFocus() }
+        KeyRow(if (activity.quakeShown && sessions.quake != null) activity.quakeInput ?: client else client, if (tight) 40.dp else 48.dp, tab.project != null)
     }
     }
 }
 
 @Composable
-private fun TabBar(sessions: SessionManager, onMenu: () -> Unit, onNew: () -> Unit) {
+private fun TabBar(activity: MainActivity, sessions: SessionManager, onMenu: () -> Unit, onNew: () -> Unit) {
     Row(Modifier.fillMaxWidth().height(52.dp).background(Palette.bar).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         GlyphButton(Icon.Menu, stringResource(R.string.tools_and_system), onClick = onMenu)
         Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(4.dp)) {
@@ -131,35 +118,63 @@ private fun TabBar(sessions: SessionManager, onMenu: () -> Unit, onNew: () -> Un
                 }
             }
         }
+        GlyphButton(Icon.Agents, stringResource(R.string.pull_down), if (activity.quakeShown) Palette.accent else Palette.dim) { activity.toggleQuake() }
         GlyphButton(Icon.Plus, stringResource(R.string.new_terminal), onClick = onNew)
     }
 }
 
+/** The same key row, on the home screen. */
+@Composable
+internal fun HomeKeys(app: InfinaApp) { app.homeInput?.let { Box(Modifier.clip(FrameShape)) { KeyRow(it, 48.dp, it.tab?.project != null) } } }
+
+/**
+ * The keys a phone keyboard lacks, in two rows that always fit. The arrows sit together as on a real
+ * keyboard, under the right thumb. Short of height, everything goes on one row that scrolls.
+ */
 @Composable
 private fun KeyRow(client: TerminalInput, height: Dp, inProject: Boolean) {
-    Row(Modifier.fillMaxWidth().height(height).background(Palette.bar).horizontalScroll(rememberScrollState())) {
-        // tmux prefix, then the key our tmux.conf binds.
-        if (inProject) Key("pane", stringResource(R.string.next_pane)) { client.write("\u0000o") }
-        Key("esc", "Escape") { client.send(KeyEvent.KEYCODE_ESCAPE) }
-        Key("tab", "Tab") { client.send(KeyEvent.KEYCODE_TAB) }
-        Key("ctrl", "Control", client.ctrl) { client.ctrl = client.ctrl.tapped() }
-        Key("alt", "Alt", client.alt) { client.alt = client.alt.tapped() }
-        Key("←", "Left", repeat = true) { client.send(KeyEvent.KEYCODE_DPAD_LEFT) }
-        Key("↓", "Down", repeat = true) { client.send(KeyEvent.KEYCODE_DPAD_DOWN) }
-        Key("↑", "Up", repeat = true) { client.send(KeyEvent.KEYCODE_DPAD_UP) }
-        Key("→", "Right", repeat = true) { client.send(KeyEvent.KEYCODE_DPAD_RIGHT) }
-        for (c in listOf("/", "-", "|", "~")) Key(c, c) { client.type(c) }
-        Key("paste", stringResource(R.string.paste)) { client.paste() }
-        Key("home", "Home") { client.send(KeyEvent.KEYCODE_MOVE_HOME) }
-        Key("end", "End") { client.send(KeyEvent.KEYCODE_MOVE_END) }
-        Key("pgup", "Page up", repeat = true) { client.send(KeyEvent.KEYCODE_PAGE_UP) }
-        Key("pgdn", "Page down", repeat = true) { client.send(KeyEvent.KEYCODE_PAGE_DOWN) }
-        Key("kbd", "Keyboard") { client.toggleKeyboard() }
+    val arrow = { k: Int -> { client.send(k) } }
+    if (height < 48.dp) Row(Modifier.fillMaxWidth().height(height).background(Palette.bar).horizontalScroll(rememberScrollState())) {
+        val m = Modifier.widthIn(min = 46.dp)
+        if (inProject) Key("pane", stringResource(R.string.next_pane), m) { client.write("\u0000o") }
+        Key("esc", "Escape", m) { client.send(KeyEvent.KEYCODE_ESCAPE) }
+        Key("tab", "Tab", m) { client.send(KeyEvent.KEYCODE_TAB) }
+        Key("ctrl", "Control", m, client.ctrl) { client.ctrl = client.ctrl.tapped() }
+        Key("alt", "Alt", m, client.alt) { client.alt = client.alt.tapped() }
+        Key("←", "Left", m, repeat = true, onPress = arrow(KeyEvent.KEYCODE_DPAD_LEFT))
+        Key("↓", "Down", m, repeat = true, onPress = arrow(KeyEvent.KEYCODE_DPAD_DOWN))
+        Key("↑", "Up", m, repeat = true, onPress = arrow(KeyEvent.KEYCODE_DPAD_UP))
+        Key("→", "Right", m, repeat = true, onPress = arrow(KeyEvent.KEYCODE_DPAD_RIGHT))
+        for (c in listOf("/", "-", "|", "~")) Key(c, c, m) { client.type(c) }
+        Key("paste", stringResource(R.string.paste), m) { client.paste() }
+    } else Column(Modifier.fillMaxWidth().background(Palette.bar).padding(2.dp)) {
+        Row(Modifier.fillMaxWidth().height(46.dp)) {
+            val m = Modifier.weight(1f)
+            Key("esc", "Escape", m) { client.send(KeyEvent.KEYCODE_ESCAPE) }
+            if (inProject) Key("pane", stringResource(R.string.next_pane), m) { client.write("\u0000o") } else Key("~", "~", m) { client.type("~") }
+            Key("/", "/", m) { client.type("/") }
+            Key("|", "|", m) { client.type("|") }
+            Key("-", "-", m) { client.type("-") }
+            Key("home", "Home", m) { client.send(KeyEvent.KEYCODE_MOVE_HOME) }
+            Key("↑", "Up", m, repeat = true, onPress = arrow(KeyEvent.KEYCODE_DPAD_UP))
+            Key("end", "End", m) { client.send(KeyEvent.KEYCODE_MOVE_END) }
+        }
+        Row(Modifier.fillMaxWidth().height(46.dp)) {
+            val m = Modifier.weight(1f)
+            Key("tab", "Tab", m) { client.send(KeyEvent.KEYCODE_TAB) }
+            Key("ctrl", "Control", m, client.ctrl) { client.ctrl = client.ctrl.tapped() }
+            Key("alt", "Alt", m, client.alt) { client.alt = client.alt.tapped() }
+            Key("paste", stringResource(R.string.paste), m) { client.paste() }
+            Key("kbd", stringResource(R.string.keyboard), m) { client.toggleKeyboard() }
+            Key("←", "Left", m, repeat = true, onPress = arrow(KeyEvent.KEYCODE_DPAD_LEFT))
+            Key("↓", "Down", m, repeat = true, onPress = arrow(KeyEvent.KEYCODE_DPAD_DOWN))
+            Key("→", "Right", m, repeat = true, onPress = arrow(KeyEvent.KEYCODE_DPAD_RIGHT))
+        }
     }
 }
 
 @Composable
-private fun Key(label: String, description: String, sticky: Sticky? = null, repeat: Boolean = false, onPress: () -> Unit) {
+private fun Key(label: String, description: String, modifier: Modifier, sticky: Sticky? = null, repeat: Boolean = false, onPress: () -> Unit) {
     val press by rememberUpdatedState(onPress)
     val view = LocalView.current
     val active = sticky != null && sticky != Sticky.Off
@@ -176,17 +191,17 @@ private fun Key(label: String, description: String, sticky: Sticky? = null, repe
         }
     }
     Box(
-        Modifier.fillMaxHeight().widthIn(min = 46.dp).padding(horizontal = 2.dp, vertical = 5.dp).clip(RoundedCornerShape(10.dp))
+        modifier.fillMaxHeight().padding(horizontal = 2.dp, vertical = 3.dp).clip(RoundedCornerShape(10.dp))
             .background(if (active) Palette.accent else Palette.key).then(gesture)
             .semantics {
                 contentDescription = description
                 role = Role.Button
                 if (sticky != null) stateDescription = sticky.name
                 onClick { press(); true }
-            }.padding(horizontal = 10.dp),
+            }.padding(horizontal = 1.dp),
         Alignment.Center,
     ) {
-        Label(if (sticky == Sticky.Locked) "$label•" else label, if (active) Palette.onAccent else Palette.text)
+        Label(if (sticky == Sticky.Locked) "$label•" else label, if (active) Palette.onAccent else Palette.text, if (label.length > 1) 13 else 17)
     }
 }
 

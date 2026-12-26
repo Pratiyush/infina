@@ -21,10 +21,20 @@ class ControlTest {
         override fun themes() = listOf("nord", "gruvbox")
         override var theme = "nord"
         override fun setTheme(id: String) = (id in themes()).also { if (it) theme = id }
+        override fun fonts() = listOf("a", "b")
+        override var font = "a"
+        override fun setFont(name: String) = (name in fonts()).also { if (it) font = name }
+        override fun setWallpaper(name: String) = name in Wallpaper.CHOICES
+        val asked = mutableListOf<Pair<Long, String>>()
+        override fun remind(at: Long, text: String) { asked += at to text }
+        override fun reminders() = asked
+        override fun reloadWebApps() {}
         var said = ""; var called = ""; var visible = true
         override fun petSay(text: String) { said = text }
         override fun petName(name: String) { called = name }
         override fun petShow(on: Boolean) { visible = on }
+        var talks = true
+        override fun petTalk(on: Boolean) { talks = on }
     }
     private val f = Fake()
     private fun run(vararg a: String) = control(a.toList(), f)
@@ -69,7 +79,14 @@ class ControlTest {
         assertEquals("gruvbox\n", run("theme", "next").text); assertEquals("nord\n", run("theme", "next").text)
         assertEquals(1, run("theme", "set", "../x").code); assertEquals(0, run("theme", "set", "gruvbox").code); assertEquals("gruvbox", f.theme)
         run("pet", "say", "hello", "there"); assertEquals("hello there", f.said)
-        run("pet", "name", "Kiwi"); assertEquals("Kiwi", f.called); run("pet", "hide"); assertFalse(f.visible); assertEquals(2, run("pet", "fly").code)
+        run("pet", "name", "Kiwi"); assertEquals("Kiwi", f.called); run("pet", "hide"); assertFalse(f.visible); run("pet", "mute"); assertFalse(f.talks); assertEquals(2, run("pet", "fly").code)
+    }
+
+    @Test fun fontWallpaperRemind() {
+        assertEquals("* a\n  b\n", run("font", "list").text); assertEquals(0, run("font", "set", "b").code); assertEquals("b", f.font); assertEquals(1, run("font", "set", "zz").code)
+        assertEquals(0, run("wallpaper", "jungle").code); assertEquals(2, run("wallpaper", "../x").code)
+        assertEquals("No reminders\n", run("remind").text); assertEquals(0, run("remind", "20m", "drink", "tea").code); assertEquals("drink tea", f.asked[0].second)
+        assertEquals(2, run("remind", "soon", "x").code); assertEquals(2, run("remind", "20m").code)
     }
 
     @Test fun projectNames() {

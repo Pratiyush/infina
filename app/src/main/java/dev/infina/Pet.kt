@@ -24,6 +24,7 @@ interface PetWords {
     fun quiet(): String
     fun greeting(hour: Int): String
     val tips: List<String>
+    val woken: List<String>
 }
 
 fun isPetAsleep(hour: Int) = hour >= 23 || hour < 6
@@ -50,6 +51,10 @@ class Pet(context: Context) {
     private val prefs = context.getSharedPreferences("pet", Context.MODE_PRIVATE)
     var enabled by mutableStateOf(prefs.getBoolean("enabled", true))
         private set
+    /** Whether it says things out loud. */
+    var talks by mutableStateOf(prefs.getBoolean("talks", true))
+        private set
+    fun letTalk(on: Boolean) { talks = on; prefs.edit().putBoolean("talks", on).apply() }
     var name by mutableStateOf(prefs.getString("name", null) ?: "Mithu")
         private set
     val queue = mutableStateListOf<String>().apply { addAll(prefs.getString("queue", "").orEmpty().split('\n').filter { it.isNotEmpty() }) }

@@ -59,7 +59,7 @@ internal fun TextButton(text: String, color: Color = Palette.accent, onClick: ()
 internal fun MainButton(text: String, onClick: () -> Unit) = Pill(text, Palette.onAccent, Palette.accent, onClick)
 
 @Composable
-private fun Pill(text: String, color: Color, fill: Color, onClick: () -> Unit) {
+internal fun Pill(text: String, color: Color, fill: Color, onClick: () -> Unit) {
     Box(
         Modifier.heightIn(min = 48.dp).clip(ButtonShape).background(fill).clickable(role = Role.Button, onClick = onClick).padding(horizontal = 18.dp, vertical = 8.dp),
         Alignment.Center,
@@ -87,6 +87,14 @@ enum class Icon(val path: String) {
     Back("M19 12H5 M11 6l-6 6 6 6"),
     Search("M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14 M16 16l4 4"),
     Folder("M3 8a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"),
+    Expand("M9 4H4v5 M15 4h5v5 M9 20H4v-5 M15 20h5v-5"),
+    Mic("M12 4a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V7a3 3 0 0 0-3-3 M6 11a6 6 0 0 0 12 0 M12 17v3"),
+    Send("M5 12h13 M12 6l6 6-6 6"),
+    Look("M12 4a8 8 0 1 0 0 16c1.500 0 2-1 1.500-2c-.600-1.300 .300-2.500 1.800-2.500H17a3 3 0 0 0 3-3C20 7.600 16.400 4 12 4 M8 12h0 M10 8h0 M14.500 8h0"),
+    Keys("M3 7h18v10H3z M7 11h0 M11 11h0 M15 11h0 M8 14h8"),
+    Bell("M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15z M10 20h4"),
+    Clip("M8 5h8v3H8z M8 6H6v14h12V6h-2 M9 12h6 M9 16h4"),
+    Refresh("M19 12a7 7 0 1 1-2-4.900 M19 4v4h-4"),
     Check("M5 12l5 5 9-10"),
 }
 

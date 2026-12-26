@@ -20,6 +20,7 @@ class Alerts(private val context: Context) {
     private val manager = context.getSystemService(NotificationManager::class.java)
     private var last = 0L
     var appVisible = false
+    var homeVisible = false
     var enabled by mutableStateOf(prefs.getBoolean("enabled", false) && allowed())
         private set
 
@@ -35,7 +36,7 @@ class Alerts(private val context: Context) {
     /** Main thread. Returns whether an alert was shown. */
     fun post(text: String): Boolean {
         val now = SystemClock.elapsedRealtime()
-        if (!enabled || !allowed() || appVisible || now - last < MIN_GAP_MS) return false
+        if (!enabled || !allowed() || appVisible || homeVisible || now - last < MIN_GAP_MS) return false
         last = now
         manager.createNotificationChannel(
             NotificationChannel(CHANNEL, context.getString(R.string.channel_alerts), NotificationManager.IMPORTANCE_DEFAULT),
@@ -46,6 +47,15 @@ class Alerts(private val context: Context) {
             .setContentTitle(clean).setContentIntent(open).setAutoCancel(true)
             .setVisibility(Notification.VISIBILITY_PRIVATE).build())
         return true
+    }
+
+    /** Reminders always show: the user asked for them. Without permission, the parrot still tells. */
+    fun remind(text: String) {
+        if (!allowed()) return
+        manager.createNotificationChannel(NotificationChannel("reminders", context.getString(R.string.reminders), NotificationManager.IMPORTANCE_HIGH))
+        val open = PendingIntent.getActivity(context, 2, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+        manager.notify(text.hashCode(), Notification.Builder(context, "reminders").setSmallIcon(R.drawable.ic_prompt).setContentTitle(text)
+            .setContentIntent(open).setAutoCancel(true).setCategory(Notification.CATEGORY_REMINDER).build())
     }
 
     fun clear() = manager.cancel(ID)

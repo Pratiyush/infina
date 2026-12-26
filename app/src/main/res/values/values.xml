@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Infina</string>
+    <string name="app_name" translatable="false">Infina</string>
     <string name="installing">Setting up Debian…</string>
     <string name="install_failed">Setup did not finish</string>
     <string name="retry">Try again</string>
@@ -87,14 +87,11 @@ Your home folder (/root) is kept: projects, SSH keys, settings and agent logins.
     <string name="kind_keep">Kept</string>
     <string name="terminal">Terminal</string>
     <string name="search_hint">Search apps and projects</string>
-    <string name="no_match">No app matches</string>
-    <string name="pin">Pin to top</string>
-    <string name="unpin">Unpin</string>
     <string name="app_info">App info</string>
     <string name="work">work</string>
     <string name="home_on">Home screen: on</string>
     <string name="home_off">Home screen: off</string>
-    <string name="home_detail">Makes Infina your phone\'s home screen, with app search and your projects. Android asks you to confirm. Turn it off here to go back to your old one. Widgets are not supported.</string>
+    <string name="home_detail">Makes Infina your phone\'s home screen, with app search and your projects. Android asks you to confirm. Turn it off here to go back to your old one.</string>
     <string name="agent">Agent</string>
     <string name="agents">Agents</string>
     <string name="agents_none">No agent is installed yet. Agents need tmux and Node.js, which are added for you.</string>
@@ -124,14 +121,114 @@ Your home folder (/root) is kept: projects, SSH keys, settings and agent logins.
     <string name="pet_idle">%1$s is open and waiting for you.</string>
     <string name="pet_stopped">Android closed %1$s. Tap it below to carry on.</string>
     <string name="pet_quiet">Nothing is running. All quiet on my perch!</string>
+    <string name="pet_mute">Turn the voice off</string>
+    <string name="pet_talk">Turn the voice on</string>
+    <string-array name="pet_woken">
+        <item>Ouch! Why did you wake me up?</item>
+        <item>Hey! I was dreaming about mangoes.</item>
+        <item>Do you know what time it is? Parrots need sleep!</item>
+        <item>Squawk! Put the phone down. We are both tired.</item>
+        <item>Five more minutes, please.</item>
+        <item>Who turned on the sun?</item>
+        <item>If this is about a bug, it can wait until morning.</item>
+        <item>I am not a night owl. I am a parrot!</item>
+    </string-array>
     <string-array name="pet_tips">
-        <item>Swipe left and you are in the terminal.</item>
+        <item>Swipe left to see your open terminals.</item>
         <item>Type a in a terminal to call your agent.</item>
         <item>Tap Ctrl twice and it stays pressed.</item>
-        <item>Long-press an app to pin it to the top.</item>
+        <item>Hold an app and pin it to the dock.</item>
         <item>Try infina theme next. I like all of them.</item>
         <item>Polly wants a clean git status.</item>
         <item>Hold me and I repeat the last thing I said. Parrot!</item>
+    </string-array>
+    <string name="terminal_widget_hint">Tap to open one. It shows here live, and you can swipe between all that are open.</string>
+    <string name="full_screen">Full screen</string>
+    <string name="no_projects_open">No projects open</string>
+    <string name="fact_battery">battery</string>
+    <string name="fact_memory">memory</string>
+    <string name="fact_free">free</string>
+    <string name="fact_tasks">tasks</string>
+    <string name="fact_theme">theme</string>
+    <string name="agent_deck">Agent deck</string>
+    <string name="no_agents_working">No agents working</string>
+    <string name="working_in">Working in %1$s</string>
+    <string name="ready">Ready</string>
+    <string name="manage_agents">Manage agents</string>
+    <string name="done">Done</string>
+    <string name="pin_dock">Pin to dock</string>
+    <string name="remove_dock">Remove from dock</string>
+    <string name="ask_hint">Open an app or ask %1$s…</string>
+    <string name="ask_agent">Ask your agent: “%1$s”</string>
+    <string name="change_agent">Tap to change the default agent</string>
+    <string name="speak">Speak</string>
+    <string name="send">Send</string>
+    <string name="apps">Apps</string>
+    <string name="web_apps">Web apps</string>
+    <string name="menu">Menu</string>
+    <string name="menu_hint">Search every action</string>
+    <string name="shortcuts">Shortcuts</string>
+    <string name="keys_hint">Search shortcuts</string>
+    <string name="clipboard">Clipboard</string>
+    <string name="clip_empty">Text you copy while Infina is open shows up here.</string>
+    <string name="clip_note">Tap to paste. Kept only until the app closes, and passwords marked as private are left out.</string>
+    <string name="clear">Clear</string>
+    <string name="reminders">Reminders</string>
+    <string name="remind_hint">in 20 min to stretch</string>
+    <string name="remind_add">Remind me</string>
+    <string name="remind_note">Try “in 1h30m to push the branch” or “to call home at 18:30”. While the phone sleeps, Android may be a few minutes late.</string>
+    <string name="remind_wrong">I could not find a time in that. Try “in 20 min to stretch”.</string>
+    <string name="pet_will_remind">Got it! I will remind you: %1$s</string>
+    <string name="pet_reminds">Squawk! Reminder: %1$s</string>
+    <string name="default_agent_start">Start default agent</string>
+    <string name="pull_down">Pull-down agent</string>
+    <string name="update_all">Update everything</string>
+    <string name="theme_named">Theme: %1$s</string>
+    <string name="font_named">Font: %1$s</string>
+    <string name="wallpaper_named">Wallpaper: %1$s</string>
+    <string name="wallpaper">Wallpaper</string>
+    <string name="font">Font</string>
+    <string name="keyboard">Keyboard</string>
+    <string name="language">Language</string>
+    <string name="wall_launch">Launch at dusk</string>
+    <string name="wall_jungle">Moonlit jungle</string>
+    <string name="wall_theme">From the theme</string>
+    <string name="wall_system">Android wallpaper</string>
+    <string name="wall_plain">Plain</string>
+    <string name="wall_own">Choose a picture</string>
+    <string name="text_bigger">Bigger text</string>
+    <string name="text_smaller">Smaller text</string>
+    <plurals name="projects_open">
+        <item quantity="one">%1$d project open</item>
+        <item quantity="other">%1$d projects open</item>
+    </plurals>
+    <plurals name="agents_working">
+        <item quantity="one">%1$d agent working</item>
+        <item quantity="other">%1$d agents working</item>
+    </plurals>
+    <string-array name="keys">
+        <item>#Infina</item>
+        <item>Ctrl+Shift+P|Menu</item>
+        <item>Ctrl+`|Pull-down agent</item>
+        <item>Ctrl+Shift+A|Default agent in the last project</item>
+        <item>Ctrl+Shift+T / W|New / close terminal</item>
+        <item>Ctrl+Tab|Next terminal. Add Shift for the previous one</item>
+        <item>Ctrl+Shift+C / V|Copy / paste</item>
+        <item>Ctrl+Shift+H|Clipboard history</item>
+        <item>Ctrl+Shift+Plus / Minus / 0|Text size</item>
+        <item>#Projects (tmux)</item>
+        <item>Ctrl+Space, then o|Next pane. The pane key does the same</item>
+        <item>Alt+Enter|Split below. Add Shift to split beside</item>
+        <item>Alt+Escape|Close pane</item>
+        <item>Alt+1 to 9|Go to a window</item>
+        <item>Alt+Left / Right|Previous / next window</item>
+        <item>Ctrl+Space, then c|New window</item>
+        <item>Ctrl+Space, then ?|All tmux keys</item>
+        <item>#Short commands</item>
+        <item>a, cx, cy|Default agent, Claude Code, Codex</item>
+        <item>ga, gd|Make / remove a Git worktree</item>
+        <item>tdl claude|Editor, agent and shell together</item>
+        <item>t|Attach tmux</item>
     </string-array>
     <plurals name="sessions_running">
         <item quantity="one">%1$d terminal open</item>

@@ -39,7 +39,7 @@ class ThemeTest {
     private val words = object : PetWords {
         override fun low(freeMb: Long) = "low"; override fun crowded(processes: Int) = "crowded"; override fun working(project: String, programs: String) = "$project:$programs"
         override fun idle(project: String) = "$project idle"; override fun stopped(projects: String) = "stopped $projects"; override fun quiet() = "quiet"
-        override fun greeting(hour: Int) = "hi"; override val tips = listOf("a")
+        override fun greeting(hour: Int) = "hi"; override val tips = listOf("a"); override val woken = listOf("ouch")
     }
 
     @Test fun parrotBriefsMostUrgentFirst() {
@@ -47,6 +47,7 @@ class ThemeTest {
         assertEquals(listOf("site" to listOf("claude", "node"), "notes" to emptyList()), running)
         assertEquals(listOf("low", "crowded", "stopped x, y", "site:claude + node", "notes idle"), briefing(Situation(10, 300, 25, running, listOf("x", "y")), words))
         assertEquals(listOf("quiet"), briefing(Situation(10, 9000, 3, emptyList(), emptyList()), words))
+        assertEquals(listOf(true, false, false, true), (1..4).map { grumbles(true, it) }); assertFalse(grumbles(false, 1))
         assertTrue(isPetAsleep(23) && isPetAsleep(2)); assertFalse(isPetAsleep(6) || isPetAsleep(22))
     }
 }

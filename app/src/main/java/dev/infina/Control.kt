@@ -19,9 +19,17 @@ interface ControlTarget {
     fun themes(): List<String>
     val theme: String
     fun setTheme(id: String): Boolean
+    fun fonts(): List<String>
+    val font: String
+    fun setFont(name: String): Boolean
+    fun setWallpaper(name: String): Boolean
+    fun remind(at: Long, text: String)
+    fun reminders(): List<Pair<Long, String>>
+    fun reloadWebApps()
     fun petSay(text: String)
     fun petName(name: String)
     fun petShow(on: Boolean)
+    fun petTalk(on: Boolean)
     /** Blocking, called off the main thread. */
     fun startTmux(): Boolean
 }
@@ -43,7 +51,9 @@ fun control(args: List<String>, target: ControlTarget): Reply {
             }
             else -> bad("usage: infina tab new|list|switch|close")
         }
-        "font" -> {
+        "font" -> if (rest.firstOrNull() == "list") ok(target.fonts().joinToString("\n") { if (it == target.font) "* $it" else "  $it" })
+        else if (rest.firstOrNull() == "set") { val n = rest.getOrNull(1).orEmpty(); if (target.setFont(n)) ok(n) else Reply(1, "There is no font called '$n'. See: infina font list\n") }
+        else {
             target.fontSize = when (val v = rest.firstOrNull()) {
                 "+" -> target.fontSize + 1
                 "-" -> target.fontSize - 1
@@ -55,6 +65,13 @@ fun control(args: List<String>, target: ControlTarget): Reply {
         "copy" -> rest.firstOrNull()?.takeIf { it.isNotEmpty() }?.let { target.copy(it); ok() } ?: bad("Nothing to copy")
         "tmux-host" -> if (target.startTmux()) ok() else Reply(1, "tmux did not start\n")
         "notify" -> rest.joinToString(" ").takeIf { it.isNotBlank() }?.let { target.notify(it); ok() } ?: bad("usage: infina notify TEXT")
+        "wallpaper" -> if (target.setWallpaper(rest.firstOrNull().orEmpty())) ok() else bad("usage: infina wallpaper ${Wallpaper.CHOICES.joinToString("|")}")
+        "webapps" -> { target.reloadWebApps(); ok() }
+        "remind" -> if (rest.isEmpty() || rest[0] == "list") ok(target.reminders().joinToString("\n") { (at, text) -> "%tF %<tR  %s".format(at, text) }.ifEmpty { "No reminders" })
+        else {
+            val at = parseWhen(rest[0], System.currentTimeMillis()); val text = rest.drop(1).joinToString(" ").take(140)
+            if (at == null || text.isBlank()) bad("usage: infina remind 20m|1h30m|18:30 TEXT") else { target.remind(at, text); ok("I will remind you at %tR".format(at)) }
+        }
         "theme" -> when (rest.firstOrNull() ?: "current") {
             "current" -> ok(target.theme)
             "list" -> ok(target.themes().joinToString("\n") { if (it == target.theme) "* $it" else "  $it" })
@@ -71,7 +88,8 @@ fun control(args: List<String>, target: ControlTarget): Reply {
                 "say" -> { target.petSay(text); ok() }
                 "name" -> { target.petName(text); ok() }
                 "show", "hide" -> { target.petShow(rest[0] == "show"); ok() }
-                else -> bad("usage: infina pet say TEXT|name NAME|show|hide")
+                "talk", "mute" -> { target.petTalk(rest[0] == "talk"); ok() }
+                else -> bad("usage: infina pet say TEXT|name NAME|show|hide|talk|mute")
             }
         }
         "show" -> when (rest.firstOrNull()) {

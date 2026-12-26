@@ -1,5 +1,8 @@
 package dev.infina
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -18,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** One tap changes the app, the terminal, tmux and the prompt together. */
@@ -36,12 +40,22 @@ internal fun LookView(app: InfinaApp) {
                     Column(Modifier.weight(1f), Arrangement.spacedBy(8.dp)) {
                         Label(app.pet.name, Palette.text, 17, bold = true)
                         TextButton(stringResource(if (app.pet.enabled) R.string.pet_hide else R.string.pet_show)) { app.pet.enable(!app.pet.enabled) }
+                        if (app.pet.enabled) TextButton(stringResource(if (app.pet.talks) R.string.pet_mute else R.string.pet_talk)) { app.pet.letTalk(!app.pet.talks) }
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Label(stringResource(R.string.text_size, app.ui.fontSize), Palette.text, 14, Modifier.weight(1f))
                     TextButton("A-") { app.ui.changeFont(app.ui.fontSize - 1) }
                     TextButton("A+") { app.ui.changeFont(app.ui.fontSize + 1) }
+                }
+            }
+        }
+        item(span = { GridItemSpan(maxLineSpan) }) { Wallpapers(app) }
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            Card {
+                Label(stringResource(R.string.font), Palette.dim, 13)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (f in app.fonts.list()) Choice(f, f == app.fonts.name) { app.fonts.set(f) }
                 }
             }
         }
@@ -66,6 +80,24 @@ private fun Swatch(t: Theme, chosen: Boolean, onPick: () -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Label(t.name, of(t.text), 13, Modifier.weight(1f), bold = chosen)
             if (chosen) Glyph(Icon.Check, of(t.accent), 18.dp)
+        }
+    }
+}
+
+@Composable
+private fun Choice(text: String, on: Boolean, onClick: () -> Unit) = if (on) MainButton(text, onClick) else TextButton(text, onClick = onClick)
+
+@Composable
+private fun Wallpapers(app: InfinaApp) {
+    val scope = rememberCoroutineScope()
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) scope.launch { if (withContext(Dispatchers.IO) { runCatching { app.wallpaper.import(uri) }.isSuccess }) app.wallpaper.useOwn() }
+    }
+    Card {
+        Label(stringResource(R.string.wallpaper), Palette.dim, 13)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            for ((id, name) in WALLPAPERS) Choice(stringResource(name), app.wallpaper.choice == id) { app.wallpaper.set(id) }
+            Choice(stringResource(R.string.wall_own), app.wallpaper.choice == "own") { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
         }
     }
 }

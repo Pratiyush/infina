@@ -36,3 +36,10 @@ if [ -n "$BASH_VERSION" ] && [ -n "$PS1" ]; then
   }
   PROMPT_COMMAND="_infina_done${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
 fi
+if [ -n "$BASH_VERSION" ] && [ -n "$PS1" ] && [ -x /usr/bin/starship ]; then
+  [ -f ~/.config/starship.toml ] || export STARSHIP_CONFIG=/opt/infina/shell/starship.toml
+  _infina_ps0=$PS0
+  eval "$(starship init bash)"
+  # Starship replaces PS0, which also times commands for the finished alerts. Keep both.
+  case "$PS0" in *_infina_t0*) ;; *) PS0="$_infina_ps0$PS0" ;; esac
+fi

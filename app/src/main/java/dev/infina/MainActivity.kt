@@ -2,7 +2,11 @@ package dev.infina
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.util.Log
 import android.view.KeyEvent
 import androidx.activity.ComponentActivity
@@ -22,7 +26,7 @@ sealed interface Setup {
 }
 
 class MainActivity : ComponentActivity() {
-    private val app get() = application as InfinaApp
+    val app get() = application as InfinaApp
     var setup by mutableStateOf<Setup>(Setup.Working)
         private set
     /** Projects that were open when Android closed the app. */
@@ -65,13 +69,10 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun openPending(): Boolean {
-        val name = app.ui.pendingProject
-        val agent = app.ui.pendingAgent
-        if (name == null && !agent) return false
-        app.ui.pendingProject = null
-        app.ui.pendingAgent = false
-        if (agent) startAgent() else { app.ui.panel = null; app.sessions.openProject(name!!) }
-        return true
+        val action = app.ui.pending ?: return false
+        app.ui.pending = null
+        action(this)
+        return app.sessions.tabs.isNotEmpty()
     }
 
     override fun onStart() {
@@ -134,6 +135,24 @@ class MainActivity : ComponentActivity() {
         app.sessions.openAgent(app.linux.existingProject(app.ui.lastProject))
     }
 
+    /** The agent that slides down over whatever is open. */
+    internal var quakeInput: TerminalInput? = null
+    var quakeShown by mutableStateOf(false)
+        private set
+    fun toggleQuake(show: Boolean = !quakeShown) {
+        if (show && !app.linux.agentReady()) { app.ui.panel = Panel.Agents; return }
+        if (show) { app.ui.panel = null; if (app.sessions.tabs.isEmpty()) app.sessions.open(); app.sessions.openQuake() }
+        quakeShown = show
+    }
+
+    /** Android's own page for choosing this app's language. */
+    fun chooseLanguage() {
+        if (Build.VERSION.SDK_INT >= 33) startActivity(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.fromParts("package", packageName, null)))
+    }
+
+    /** Asks once, when the user first adds something that needs notifications. */
+    fun askForAlerts() { if (!app.alerts.allowed()) askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS) }
+
     fun run(action: Action) {
         val s = app.sessions
         when (action) {
@@ -142,6 +161,9 @@ class MainActivity : ComponentActivity() {
             Action.NextTab -> s.step(1)
             Action.PreviousTab -> s.step(-1)
             Action.Agent -> if (setup == Setup.Ready) startAgent()
+            Action.Menu -> app.ui.panel = if (app.ui.panel == Panel.Menu) null else Panel.Menu
+            Action.Quake -> if (setup == Setup.Ready) toggleQuake()
+            Action.Clips -> app.ui.panel = Panel.Clips
             Action.Copy -> s.copy(terminal?.activeSelectedText)
             Action.Paste -> s.current?.let { s.paste(it.session) }
             Action.FontUp -> app.ui.changeFont(app.ui.fontSize + 1)

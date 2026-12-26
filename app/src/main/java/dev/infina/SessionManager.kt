@@ -32,8 +32,14 @@ class SessionManager(
     val tabs = mutableStateListOf<Tab>()
     var current by mutableStateOf<Tab?>(null)
         private set
-    /** Set by the visible screen to redraw when its session changes. */
-    var onRedraw: ((TerminalSession) -> Unit)? = null
+    /** The agent that slides down over any screen. Not one of the tabs. */
+    var quake by mutableStateOf<Tab?>(null)
+        private set
+    private val watchers = LinkedHashSet<(TerminalSession) -> Unit>()
+    /** Screens showing a terminal are told when it changes. */
+    fun watch(f: (TerminalSession) -> Unit) { watchers += f }
+    fun unwatch(f: (TerminalSession) -> Unit) { watchers -= f }
+    private fun redraw(s: TerminalSession) = watchers.toList().forEach { it(s) }
 
     fun open(command: List<String> = LinuxRuntime.LOGIN_SHELL, label: String = "bash", project: String? = null): Tab {
         val spec = runtime.launch(command)
@@ -43,6 +49,10 @@ class SessionManager(
         )
         val number = generateSequence(1) { it + 1 }.first { n -> tabs.none { it.number == n } }
         return Tab(number, session, label, project).also { tabs += it; current = it; updateService() }
+    }
+
+    fun openQuake(): Tab = quake ?: open(listOf("/bin/bash", "-lc", "exec infina agent --project scratch"), "agent").also { t ->
+        tabs -= t; current = tabs.lastOrNull(); quake = t; updateService()
     }
 
     fun select(tab: Tab) { if (tab in tabs) current = tab }
@@ -91,26 +101,26 @@ class SessionManager(
     }
 
     /** Gives open terminals the new theme's colours. */
-    fun recolour() = tabs.forEach { t -> t.session.emulator?.let { it.mColors.reset(); onRedraw?.invoke(t.session) } }
+    fun recolour() = (tabs + listOfNotNull(quake)).forEach { t -> t.session.emulator?.let { it.mColors.reset(); redraw(t.session) } }
 
     fun updateService() {
         saveOpen(tabs.mapNotNull { it.project }.toSet())
-        SessionService.update(context, tabs.isNotEmpty() || projectsRunning())
+        SessionService.update(context, tabs.isNotEmpty() || quake != null || projectsRunning())
     }
 
     private fun tabOf(s: TerminalSession) = tabs.firstOrNull { it.session === s }
 
-    override fun onTextChanged(s: TerminalSession) { onRedraw?.invoke(s) }
+    override fun onTextChanged(s: TerminalSession) = redraw(s)
     override fun onTitleChanged(s: TerminalSession) { tabOf(s)?.title = s.title?.takeIf { it.isNotBlank() } }
 
     /** A clean exit closes the tab. A failure stays on screen so the user can read why. */
-    override fun onSessionFinished(s: TerminalSession) { if (s.exitStatus == 0) tabOf(s)?.let(::close) }
+    override fun onSessionFinished(s: TerminalSession) { if (quake?.session === s) { quake = null; updateService() } else if (s.exitStatus == 0) tabOf(s)?.let(::close) }
 
     override fun onCopyTextToClipboard(s: TerminalSession, text: String?) = copy(text)
     override fun onPasteTextFromClipboard(s: TerminalSession?) { s?.let(::paste) }
     /** Programs ring the bell when they want attention. */
     override fun onBell(s: TerminalSession) { tabOf(s)?.let { alerts.post(context.getString(R.string.bell, it.title ?: it.label)) } }
-    override fun onColorsChanged(s: TerminalSession) { onRedraw?.invoke(s) }
+    override fun onColorsChanged(s: TerminalSession) = redraw(s)
     override fun onTerminalCursorStateChange(state: Boolean) {}
 
     fun copy(text: String?) {

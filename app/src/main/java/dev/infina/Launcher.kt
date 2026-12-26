@@ -7,6 +7,11 @@ import android.content.Intent
 import android.content.pm.LauncherActivityInfo
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
+import android.net.Uri
+import android.provider.MediaStore
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import android.graphics.drawable.Drawable
 import android.os.Handler
 import android.os.Looper
@@ -73,9 +78,30 @@ class Launcher(private val context: Context) {
         return { apps.unregisterCallback(callback) }
     }
 
-    var pinned: List<String>
-        get() = prefs.getString("pinned", "").orEmpty().split('\n').filter { it.isNotEmpty() }
-        set(v) = prefs.edit().putString("pinned", v.distinct().joinToString("\n")).apply()
+    /** Keys of the apps in the dock, in order. Null in storage until the first defaults are chosen. */
+    var dock by mutableStateOf(prefs.getString("dock", null)?.split('\n')?.filter { it.isNotEmpty() }.orEmpty())
+        private set
+    @Volatile private var defaults: List<String>? = null
+
+    /** Blocking. The first dock: phone, messages, camera, browser and WhatsApp, as far as the phone has them. */
+    fun fillDock(apps: List<AppEntry>) {
+        if (prefs.contains("dock")) return
+        val wanted = listOf(
+            Intent(Intent.ACTION_DIAL), Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_MESSAGING),
+            Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA), Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com")).addCategory(Intent.CATEGORY_BROWSABLE),
+        ).map { context.packageManager.resolveActivity(it, PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName ?: context.packageManager.resolveActivity(it, 0)?.activityInfo?.packageName } + "com.whatsapp"
+        val own = apps.filter { !it.isWork }
+        defaults = wanted.mapNotNull { p -> own.firstOrNull { it.info?.componentName?.packageName == p }?.key }.distinct()
+    }
+    fun refreshDock() { defaults?.let { save(it); defaults = null } }
+
+    private fun save(keys: List<String>) { dock = keys; prefs.edit().putString("dock", keys.joinToString("\n")).apply() }
+    fun pin(key: String) = save((dock + key).distinct())
+    fun unpin(key: String) = save(dock - key)
+    fun moveInDock(key: String, by: Int) {
+        val from = dock.indexOf(key); val to = from + by
+        if (from >= 0 && to in dock.indices) save(dock.toMutableList().apply { add(to, removeAt(from)) })
+    }
 
     val isHome get() = context.getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_HOME)
 

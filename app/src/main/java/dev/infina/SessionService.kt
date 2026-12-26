@@ -31,7 +31,7 @@ class SessionService : Service() {
         else startForeground(1, n)
         if (pending > 0) pending--
         // With the id, this does nothing if a newer start is on its way.
-        if (count == 0 && !app.tmux.isRunning) stopSelf(id)
+        if (count == 0 && app.sessions.quake == null && !app.tmux.isRunning) stopSelf(id)
         return START_NOT_STICKY
     }
 

@@ -17,6 +17,8 @@ object Palette {
     val background get() = of(theme.background)
     val bar get() = of(theme.surface)
     val key get() = of(theme.raised)
+    /** Lines and borders. */
+    val edge get() = of(theme.edge)
     val text get() = of(theme.text)
     val dim get() = of(theme.dim)
     val accent get() = of(theme.accent)

@@ -6,16 +6,14 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
-enum class Panel { Projects, Agents, Files, Tools, System, Clean, Look }
+enum class Panel { Projects, Agents, Files, Tools, System, Clean, Look, Menu, Keys, Clips, Reminders }
 
 /** Screen state that both the interface and the `infina` command can change. Main thread only. */
 class UiState(context: Context) {
     private val prefs = context.getSharedPreferences("terminal", Context.MODE_PRIVATE)
     /** The open panel, or null while the terminal is showing. */
-    /** A project the home screen asked for. The terminal opens it once Linux is ready. */
-    var pendingProject by mutableStateOf<String?>(null)
-    /** The home screen asked for the default agent. */
-    var pendingAgent = false
+    /** What the home screen asked for. Done once the terminal screen is showing and Linux is ready. */
+    var pending: ((MainActivity) -> Unit)? = null
     var panel by mutableStateOf<Panel?>(null)
     /** Where one tap starts an agent: the last project opened, or a scratch folder. */
     var lastProject: String

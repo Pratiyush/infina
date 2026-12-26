@@ -39,9 +39,9 @@ fun PanelScreen(activity: MainActivity, app: InfinaApp, panel: Panel) {
     var confirm by remember(panel) { mutableStateOf<Confirm?>(null) }
     val view = LocalView.current
     // The terminal's keyboard would cover half the panel, and nothing here takes typing.
-    LaunchedEffect(panel) { view.windowInsetsController?.hide(WindowInsets.Type.ime()) }
-    BackHandler { app.ui.panel = if (panel == Panel.Clean || panel == Panel.Look) Panel.System else null }
-    val sub = panel == Panel.Clean || panel == Panel.Look
+    LaunchedEffect(panel) { if (panel != Panel.Menu) view.windowInsetsController?.hide(WindowInsets.Type.ime()) }
+    BackHandler { app.ui.panel = if (panel.isSub) Panel.System else null }
+    val sub = panel.isSub
     Column(Modifier.fillMaxSize().background(Palette.background)) {
         Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             GlyphButton(Icon.Back, stringResource(R.string.back)) { app.ui.panel = if (sub) Panel.System else null }
@@ -57,6 +57,10 @@ fun PanelScreen(activity: MainActivity, app: InfinaApp, panel: Panel) {
                     Panel.Agents -> AgentsView(activity, app)
                     Panel.Files -> FilesView(activity, app) { confirm = it }
                     Panel.Look -> LookView(app)
+                    Panel.Menu -> MenuView(activity)
+                    Panel.Keys -> KeysView()
+                    Panel.Clips -> ClipView(activity)
+                    Panel.Reminders -> RemindView(activity)
                     Panel.Clean -> CleanView(activity, app) { confirm = it }
                     Panel.Tools -> ToolsView(activity, app) { confirm = it }
                     Panel.System -> SystemView(activity, app) { confirm = it }
@@ -71,7 +75,20 @@ fun PanelScreen(activity: MainActivity, app: InfinaApp, panel: Panel) {
     }
 }
 
-private val Panel.title get() = when (this) {
+private val Panel.isSub get() = this in setOf(Panel.Clean, Panel.Look, Panel.Keys, Panel.Clips, Panel.Reminders)
+internal val Panel.icon get() = when (this) {
+    Panel.Projects -> Icon.Projects
+    Panel.Agents -> Icon.Agents
+    Panel.Files -> Icon.Files
+    Panel.Tools -> Icon.Tools
+    Panel.System, Panel.Menu -> Icon.System
+    Panel.Clean -> Icon.Refresh
+    Panel.Look -> Icon.Look
+    Panel.Keys -> Icon.Keys
+    Panel.Clips -> Icon.Clip
+    Panel.Reminders -> Icon.Bell
+}
+internal val Panel.title get() = when (this) {
     Panel.Projects -> R.string.projects
     Panel.Agents -> R.string.agents
     Panel.Files -> R.string.files
@@ -79,12 +96,16 @@ private val Panel.title get() = when (this) {
     Panel.System -> R.string.system
     Panel.Clean -> R.string.clean_up
     Panel.Look -> R.string.look
+    Panel.Menu -> R.string.menu
+    Panel.Keys -> R.string.shortcuts
+    Panel.Clips -> R.string.clipboard
+    Panel.Reminders -> R.string.reminders
 }
 
 /** At the bottom, within reach of a thumb. */
 @Composable
 private fun NavBar(panel: Panel, onGo: (Panel) -> Unit) {
-    val shown = if (panel == Panel.Clean || panel == Panel.Look) Panel.System else panel
+    val shown = if (panel.isSub) Panel.System else panel
     Row(Modifier.fillMaxWidth().background(Palette.bar).padding(horizontal = 4.dp, vertical = 6.dp)) {
         for ((p, icon) in listOf(Panel.Projects to Icon.Projects, Panel.Agents to Icon.Agents, Panel.Files to Icon.Files, Panel.Tools to Icon.Tools, Panel.System to Icon.System)) {
             val on = p == shown
@@ -181,7 +202,9 @@ private fun SystemView(activity: MainActivity, app: InfinaApp, ask: (Confirm) ->
             Fact(R.string.status_processes, stringResource(R.string.of_limit, processes, LinuxSystem.PROCESS_LIMIT))
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            TextButton(stringResource(R.string.look)) { app.ui.panel = Panel.Look }
+            MainButton(stringResource(R.string.update_all)) { activity.runInTab("update", "update") }
+            for (p in listOf(Panel.Look, Panel.Reminders, Panel.Keys, Panel.Clips)) TextButton(stringResource(p.title)) { app.ui.panel = p }
+            if (Build.VERSION.SDK_INT >= 33) TextButton(stringResource(R.string.language)) { activity.chooseLanguage() }
             TextButton(stringResource(R.string.clean_up)) { app.ui.panel = Panel.Clean }
             TextButton(stringResource(R.string.health_check)) { activity.runInTab("doctor", "doctor") }
             TextButton(stringResource(R.string.repair)) { activity.runInTab("repair", "doctor", "--fix") }

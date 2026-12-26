@@ -2,17 +2,20 @@ package dev.infina
 
 import android.view.KeyEvent
 
-enum class Action { NewTab, CloseTab, NextTab, PreviousTab, Agent, Copy, Paste, FontUp, FontDown, FontReset }
+enum class Action { NewTab, CloseTab, NextTab, PreviousTab, Agent, Menu, Quake, Clips, Copy, Paste, FontUp, FontDown, FontReset }
 
 /** App shortcuts for external keyboards. Everything else belongs to the program in the terminal. */
 fun shortcut(keyCode: Int, ctrl: Boolean, shift: Boolean, alt: Boolean): Action? {
     if (!ctrl || alt) return null
     if (keyCode == KeyEvent.KEYCODE_TAB) return if (shift) Action.PreviousTab else Action.NextTab
+    if (keyCode == KeyEvent.KEYCODE_GRAVE) return Action.Quake
     if (!shift) return null
     return when (keyCode) {
         KeyEvent.KEYCODE_T -> Action.NewTab
         KeyEvent.KEYCODE_W -> Action.CloseTab
         KeyEvent.KEYCODE_A -> Action.Agent
+        KeyEvent.KEYCODE_P -> Action.Menu
+        KeyEvent.KEYCODE_H -> Action.Clips
         KeyEvent.KEYCODE_C -> Action.Copy
         KeyEvent.KEYCODE_V -> Action.Paste
         KeyEvent.KEYCODE_EQUALS, KeyEvent.KEYCODE_PLUS -> Action.FontUp

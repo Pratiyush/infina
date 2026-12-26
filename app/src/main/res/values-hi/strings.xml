@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translated by tools/i18n/translate.py. Corrections from native speakers are welcome. -->
+<resources>
+    <string name="installing">Debian तैयार हो रहा है…</string>
+    <string name="install_failed">सेटअप पूरा नहीं हुआ</string>
+    <string name="retry">फिर कोशिश करें</string>
+    <string name="no_sessions">कोई टर्मिनल खुला नहीं</string>
+    <string name="new_terminal">नया टर्मिनल</string>
+    <string name="close_terminal">टर्मिनल %1$d बंद करें</string>
+    <string name="terminal_tab">टर्मिनल %1$d</string>
+    <string name="paste">पेस्ट</string>
+    <string name="channel_sessions">खुले टर्मिनल</string>
+    <string name="tools_and_system">टूल और सिस्टम</string>
+    <string name="tools">टूल</string>
+    <string name="system">सिस्टम</string>
+    <string name="back">टर्मिनल पर वापस</string>
+    <string name="loading">देख रहे हैं…</string>
+    <string name="linux_not_answering">Linux जवाब नहीं दे रहा। पहले मरम्मत करें, फिर रीसेट।</string>
+    <string name="install">इंस्टॉल</string>
+    <string name="update">अपडेट</string>
+    <string name="remove">हटाएँ</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="size_mb">%1$d MB</string>
+    <string name="install_title">%1$s इंस्टॉल करें?</string>
+    <string name="install_detail">लगभग %1$d MB, %2$s से। फ़ोन में %3$d MB खाली है। ज़रूरी चीज़ें साथ में इंस्टॉल होंगी।</string>
+    <string name="remove_title">%1$s हटाएँ?</string>
+    <string name="remove_detail">आपके प्रोजेक्ट, सेटिंग और लॉगिन होम फ़ोल्डर में बने रहेंगे।</string>
+    <string name="status_storage">इस्तेमाल हुई जगह</string>
+    <string name="status_free">फ़ोन में खाली</string>
+    <string name="status_processes">प्रोसेस</string>
+    <string name="status_cpu">प्रोसेसर</string>
+    <string name="of_limit">%2$d में से %1$d</string>
+    <string name="health_check">जाँच करें</string>
+    <string name="repair">मरम्मत</string>
+    <string name="reset">Linux रीसेट</string>
+    <string name="reset_title">Linux रीसेट करें?</string>
+    <string name="reset_detail">इससे सारे टर्मिनल बंद होंगे और Debian अपने सभी टूल के साथ मिट जाएगा, Claude Code और Codex भी। यह वापस नहीं हो सकता।\n\nआपका होम फ़ोल्डर (/root) बना रहेगा: प्रोजेक्ट, SSH कुंजियाँ, सेटिंग और एजेंट के लॉगिन।</string>
+    <string name="reset_confirm">Linux मिटाएँ, मेरी फ़ाइलें रखें</string>
+    <string name="still_running">कुछ प्रोग्राम बंद नहीं हुए, इसलिए कुछ नहीं मिटाया गया। Infina पूरी तरह बंद करके फिर कोशिश करें।</string>
+    <string name="boundary">यहाँ का Linux आपके होम फ़ोल्डर और इंटरनेट तक पहुँच सकता है। वह आपकी तस्वीरें, दूसरे ऐप या फ़ोन की सेटिंग नहीं पढ़ सकता। अंदर के प्रोग्राम एक-दूसरे से अलग नहीं हैं, इसलिए एजेंट आपके होम फ़ोल्डर की हर चीज़ पढ़ सकता है, SSH कुंजियाँ भी।</string>
+    <string name="projects">प्रोजेक्ट</string>
+    <string name="files">फ़ाइलें</string>
+    <string name="next_pane">अगला पेन</string>
+    <string name="projects_running">प्रोजेक्ट चल रहे हैं</string>
+    <string name="channel_alerts">काम पूरा होने की सूचना</string>
+    <string name="bell">%1$s आपका ध्यान चाहता है</string>
+    <string name="alerts_on">पूरा होने की सूचना: चालू</string>
+    <string name="alerts_off">पूरा होने की सूचना: बंद</string>
+    <string name="alerts_detail">जब आप किसी और ऐप में हों और कोई लंबा कमांड या एजेंट पूरा हो, तब बताता है।</string>
+    <string name="project_hint">नाम या Git पता</string>
+    <string name="create">बनाएँ</string>
+    <string name="no_projects">अभी कोई प्रोजेक्ट नहीं। नाम लिखकर शुरू करें, या Git पता डालकर क्लोन करें।</string>
+    <string name="project_stopped">Android ने Infina बंद किया तब खुला था</string>
+    <string name="project_running">चल रहा है</string>
+    <string name="no_git">Git नहीं</string>
+    <string name="changed">%1$s, %2$d बदले</string>
+    <string name="open_plain">सिर्फ़ टर्मिनल</string>
+    <string name="open_with">%1$s के साथ</string>
+    <string name="stop">रोकें</string>
+    <string name="needs_tmux">प्रोजेक्ट के लिए tmux (3 MB) चाहिए। शुरू करने के लिए इंस्टॉल करें।</string>
+    <string name="servers">सर्वर</string>
+    <string name="servers_hint">टर्मिनल में जोड़ें: infina ssh add NAME USER@HOST</string>
+    <string name="home">होम</string>
+    <string name="terminal_here">यहाँ टर्मिनल</string>
+    <string name="import_file">फ़ाइल लाएँ</string>
+    <string name="export">बाहर भेजें</string>
+    <string name="open">खोलें</string>
+    <string name="delete">मिटाएँ</string>
+    <string name="hidden_show">छिपी दिखाएँ</string>
+    <string name="hidden_hide">छिपी न दिखाएँ</string>
+    <string name="empty_folder">यह फ़ोल्डर खाली है</string>
+    <string name="link">लिंक</string>
+    <string name="delete_title">%1$s मिटाएँ?</string>
+    <string name="delete_file">यह वापस नहीं हो सकता।</string>
+    <string name="delete_folder">फ़ोल्डर और उसकी हर चीज़ मिट जाएगी। यह वापस नहीं हो सकता।</string>
+    <string name="done_import">%1$s आ गई</string>
+    <string name="done_export">%1$s भेज दी</string>
+    <string name="clean_up">सफ़ाई</string>
+    <string name="clean_none">साफ़ करने को कुछ नहीं</string>
+    <string name="clean_remove">चुने हुए हटाएँ, %1$s</string>
+    <string name="clean_title">%1$d चीज़ें हटाएँ?</string>
+    <string name="kind_safe">सुरक्षित: अपने आप वापस आ जाता है</string>
+    <string name="kind_ask">आप तय करें</string>
+    <string name="kind_keep">रखा गया</string>
+    <string name="terminal">टर्मिनल</string>
+    <string name="search_hint">ऐप और प्रोजेक्ट खोजें</string>
+    <string name="app_info">ऐप जानकारी</string>
+    <string name="work">काम</string>
+    <string name="home_on">होम स्क्रीन: चालू</string>
+    <string name="home_off">होम स्क्रीन: बंद</string>
+    <string name="home_detail">Infina को फ़ोन की होम स्क्रीन बनाता है, ऐप खोज और आपके प्रोजेक्ट के साथ। Android आपसे पूछेगा। पुरानी होम स्क्रीन पर लौटने के लिए यहीं बंद करें।</string>
+    <string name="agent">एजेंट</string>
+    <string name="agents">एजेंट</string>
+    <string name="agents_none">अभी कोई एजेंट इंस्टॉल नहीं है। एजेंट को tmux और Node.js चाहिए, वे अपने आप जुड़ जाएँगे।</string>
+    <string name="continue_with">%1$s के साथ आगे बढ़ें</string>
+    <string name="start">शुरू करें</string>
+    <string name="continue_last">पिछला जारी रखें</string>
+    <string name="agent_default">मुख्य एजेंट</string>
+    <string name="make_default">मुख्य बनाएँ</string>
+    <string name="agent_where">प्रोजेक्ट %1$s में खुलता है। चल रहा एजेंट दोबारा शुरू नहीं होता, वही वापस आता है।</string>
+    <string name="usage_left">%1$d%% बचा, %2$s</string>
+    <string name="usage_resets">%1$s: %2$s को रीसेट</string>
+    <string name="usage_over">%1$s: पिछली बार देखने के बाद रीसेट हो चुका</string>
+    <string name="usage_read">%1$s देखा गया</string>
+    <string name="usage_none">सब्सक्रिप्शन पर इस एजेंट के एक बार जवाब देने के बाद सीमा यहाँ दिखेगी।</string>
+    <string name="look">रूप-रंग</string>
+    <string name="installed">इंस्टॉल है</string>
+    <string name="text_size">अक्षर का आकार %1$d</string>
+    <string name="pet_hide">तोते को छिपाएँ</string>
+    <string name="pet_show">तोते को दिखाएँ</string>
+    <string name="pet_low">फ़ोन में सिर्फ़ %1$d MB बचा है! सफ़ाई करके देखो।</string>
+    <string name="pet_morning">सुप्रभात! %1$s काम के लिए तैयार है।</string>
+    <string name="pet_day">टें टें! आज क्या बना रहे हैं?</string>
+    <string name="pet_evening">शुभ संध्या! एक कमिट और?</string>
+    <string name="pet_night">ज़्ज़्ज़… अरे! बहुत रात हो गई। आराम भी ज़रूरी है।</string>
+    <string name="pet_crowded">32 में से %1$d प्रोसेस चल रहे हैं। Android कुछ बंद कर सकता है। कुछ बंद कर दें?</string>
+    <string name="pet_working">%1$s, %2$s में काम कर रहा है।</string>
+    <string name="pet_idle">%1$s खुला है और आपका इंतज़ार कर रहा है।</string>
+    <string name="pet_stopped">Android ने %1$s बंद कर दिया। आगे बढ़ने के लिए उसे खोलो।</string>
+    <string name="pet_quiet">कुछ नहीं चल रहा। मेरी डाल पर शांति है!</string>
+    <string name="pet_mute">आवाज़ बंद करें</string>
+    <string name="pet_talk">आवाज़ चालू करें</string>
+    <string name="terminal_widget_hint">खोलने के लिए दबाएँ। यह यहाँ लाइव दिखेगा, और खुले टर्मिनल के बीच स्वाइप कर सकते हैं।</string>
+    <string name="full_screen">पूरी स्क्रीन</string>
+    <string name="no_projects_open">कोई प्रोजेक्ट खुला नहीं</string>
+    <string name="fact_battery">बैटरी</string>
+    <string name="fact_memory">मेमोरी</string>
+    <string name="fact_free">खाली</string>
+    <string name="fact_tasks">काम</string>
+    <string name="fact_theme">थीम</string>
+    <string name="agent_deck">एजेंट डेक</string>
+    <string name="no_agents_working">कोई एजेंट काम नहीं कर रहा</string>
+    <string name="working_in">%1$s में काम कर रहा है</string>
+    <string name="ready">तैयार</string>
+    <string name="manage_agents">एजेंट सँभालें</string>
+    <string name="done">हो गया</string>
+    <string name="pin_dock">डॉक में लगाएँ</string>
+    <string name="remove_dock">डॉक से हटाएँ</string>
+    <string name="ask_hint">ऐप खोलें या %1$s से पूछें…</string>
+    <string name="ask_agent">एजेंट से पूछें: “%1$s”</string>
+    <string name="change_agent">मुख्य एजेंट बदलने के लिए दबाएँ</string>
+    <string name="speak">बोलें</string>
+    <string name="send">भेजें</string>
+    <string name="apps">ऐप</string>
+    <string name="web_apps">वेब ऐप</string>
+    <string name="menu">मेन्यू</string>
+    <string name="menu_hint">हर काम खोजें</string>
+    <string name="shortcuts">शॉर्टकट</string>
+    <string name="keys_hint">शॉर्टकट खोजें</string>
+    <string name="clipboard">क्लिपबोर्ड</string>
+    <string name="clip_empty">Infina खुला हो तब जो कॉपी करेंगे, वह यहाँ दिखेगा।</string>
+    <string name="clip_note">पेस्ट करने के लिए दबाएँ। ऐप बंद होने तक ही रहता है, और निजी चिह्नित पासवर्ड नहीं रखे जाते।</string>
+    <string name="clear">साफ़ करें</string>
+    <string name="reminders">याद दिलाना</string>
+    <string name="remind_hint">in 20 min to stretch</string>
+    <string name="remind_add">याद दिलाओ</string>
+    <string name="remind_note">अंग्रेज़ी में लिखें, जैसे “in 1h30m to push the branch” या “to call home at 18:30”। फ़ोन सो रहा हो तो कुछ मिनट की देर हो सकती है।</string>
+    <string name="remind_wrong">इसमें समय नहीं मिला। ऐसे लिखें: “in 20 min to stretch”।</string>
+    <string name="pet_will_remind">ठीक है! याद दिला दूँगा: %1$s</string>
+    <string name="pet_reminds">टें टें! याद दिलाना था: %1$s</string>
+    <string name="default_agent_start">मुख्य एजेंट शुरू करें</string>
+    <string name="pull_down">ऊपर से आने वाला एजेंट</string>
+    <string name="update_all">सब कुछ अपडेट करें</string>
+    <string name="theme_named">थीम: %1$s</string>
+    <string name="font_named">फ़ॉन्ट: %1$s</string>
+    <string name="wallpaper_named">वॉलपेपर: %1$s</string>
+    <string name="wallpaper">वॉलपेपर</string>
+    <string name="font">फ़ॉन्ट</string>
+    <string name="keyboard">कीबोर्ड</string>
+    <string name="language">भाषा</string>
+    <string name="wall_launch">शाम की उड़ान</string>
+    <string name="wall_jungle">चाँदनी जंगल</string>
+    <string name="wall_theme">थीम से</string>
+    <string name="wall_system">Android वॉलपेपर</string>
+    <string name="wall_plain">सादा</string>
+    <string name="wall_own">तस्वीर चुनें</string>
+    <string name="text_bigger">बड़े अक्षर</string>
+    <string name="text_smaller">छोटे अक्षर</string>
+    <string-array name="pet_woken">
+        <item>उई! मुझे क्यों जगाया?</item>
+        <item>अरे! मैं आम का सपना देख रहा था।</item>
+        <item>टाइम देखा है? तोतों को भी नींद चाहिए!</item>
+        <item>टें! फ़ोन रख दो। हम दोनों थक गए हैं।</item>
+        <item>बस पाँच मिनट और, प्लीज़।</item>
+        <item>सूरज किसने जला दिया?</item>
+        <item>अगर कोई बग है तो सुबह तक रुक सकता है।</item>
+        <item>मैं उल्लू नहीं हूँ। मैं तोता हूँ!</item>
+    </string-array>
+    <string-array name="pet_tips">
+        <item>बाएँ स्वाइप करो, खुले टर्मिनल दिखेंगे।</item>
+        <item>टर्मिनल में a लिखो, एजेंट आ जाएगा।</item>
+        <item>Ctrl को दो बार दबाओ, वह दबा रहेगा।</item>
+        <item>किसी ऐप को देर तक दबाओ और डॉक में लगाओ।</item>
+        <item>infina theme next चलाओ। मुझे सब पसंद हैं।</item>
+        <item>मिट्ठू को साफ़ git status चाहिए।</item>
+        <item>मुझे दबाए रखो, मैं पिछली बात दोहराऊँगा। तोता हूँ!</item>
+    </string-array>
+    <plurals name="projects_open">
+        <item quantity="one">%1$d प्रोजेक्ट खुला</item>
+        <item quantity="other">%1$d प्रोजेक्ट खुले</item>
+    </plurals>
+    <plurals name="agents_working">
+        <item quantity="one">%1$d एजेंट काम पर</item>
+        <item quantity="other">%1$d एजेंट काम पर</item>
+    </plurals>
+    <string-array name="keys">
+        <item>#Infina</item>
+        <item>Ctrl+Shift+P|Menu</item>
+        <item>Ctrl+`|Pull-down agent</item>
+        <item>Ctrl+Shift+A|Default agent in the last project</item>
+        <item>Ctrl+Shift+T / W|New / close terminal</item>
+        <item>Ctrl+Tab|Next terminal. Add Shift for the previous one</item>
+        <item>Ctrl+Shift+C / V|Copy / paste</item>
+        <item>Ctrl+Shift+H|Clipboard history</item>
+        <item>Ctrl+Shift+Plus / Minus / 0|Text size</item>
+        <item>#Projects (tmux)</item>
+        <item>Ctrl+Space, then o|Next pane. The pane key does the same</item>
+        <item>Alt+Enter|Split below. Add Shift to split beside</item>
+        <item>Alt+Escape|Close pane</item>
+        <item>Alt+1 to 9|Go to a window</item>
+        <item>Alt+Left / Right|Previous / next window</item>
+        <item>Ctrl+Space, then c|New window</item>
+        <item>Ctrl+Space, then ?|All tmux keys</item>
+        <item>#Short commands</item>
+        <item>a, cx, cy|Default agent, Claude Code, Codex</item>
+        <item>ga, gd|Make / remove a Git worktree</item>
+        <item>tdl claude|Editor, agent and shell together</item>
+        <item>t|Attach tmux</item>
+    </string-array>
+    <plurals name="sessions_running">
+        <item quantity="one">%1$d टर्मिनल खुला है</item>
+        <item quantity="other">%1$d टर्मिनल खुले हैं</item>
+    </plurals>
+</resources>

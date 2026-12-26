@@ -11,8 +11,8 @@ android {
         applicationId = "dev.infinna.spike"
         minSdk = 30
         targetSdk = 36
-        versionCode = 7
-        versionName = "0.6.0"
+        versionCode = 8
+        versionName = "0.7.0"
         ndk { abiFilters += "arm64-v8a" }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -34,7 +34,11 @@ android {
     buildFeatures { compose = true; buildConfig = true }
     // PRoot and its loader must exist as real files in the native library directory to be executable.
     packaging { jniLibs { useLegacyPackaging = true; keepDebugSymbols += "**/libproot*.so" } }
-    androidResources { noCompress += "tgz" }
+    androidResources { noCompress += "tgz"; generateLocaleConfig = true }
+    lint {
+        // Languages are filled in step by step, and a missing phrase falls back to English.
+        disable += setOf("MissingTranslation", "MissingQuantity")
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

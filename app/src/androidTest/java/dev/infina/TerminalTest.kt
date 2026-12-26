@@ -40,7 +40,7 @@ class TerminalTest {
 
     private fun screen() = app.sessions.current?.session?.emulator?.screen?.transcriptText.orEmpty()
     private fun type(s: String) = main { app.sessions.current!!.session.write(s) }
-    private fun prompt() = until("a prompt") { screen().trimEnd().endsWith("#") }
+    private fun prompt() = until("a prompt") { screen().trimEnd().let { it.endsWith("#") || it.endsWith(">") } }
 
     @Before fun start() {
         val i = Intent(ins.targetContext, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -179,7 +179,11 @@ class TerminalTest {
                 Panel.Tools -> listOf("Claude Code", "Install")
                 Panel.System -> listOf("Reset Linux", "Health check", "arm64-v8a", "Clean up")
                 Panel.Clean -> listOf("System")
-                Panel.Look -> listOf("Tokyo Night", "Nord")
+                Panel.Look -> listOf("Wallpaper", "Font")
+                Panel.Menu -> listOf("New terminal")
+                Panel.Keys -> listOf("Ctrl+Shift+P")
+                Panel.Clips -> listOf("Clipboard")
+                Panel.Reminders -> listOf("Remind me")
             }
             assertTrue("$p showed $seen", seen.containsAll(expected))
         }

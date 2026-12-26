@@ -1,9 +1,8 @@
 . /opt/infina/lib/projects.sh
 STATE="$HOME/.local/state/infina"
 DEFAULT_FILE="$HOME/.config/infina/agent"
-AGENTS="claude codex"
 
-agent_ready() { case " $AGENTS " in *" $1 "*) [ -e "/usr/local/bin/$1" ] ;; *) return 1 ;; esac; }
+agent_ready() { is_agent "$1" && [ -e "/usr/local/bin/$1" ]; }
 agent_default() {
   local a; a=$(cat "$DEFAULT_FILE" 2>/dev/null)
   agent_ready "$a" && { echo "$a"; return; }
@@ -46,7 +45,7 @@ agent_start() {
   valid_name "$p" || die "'$p' is not a project name"
   [ -d "$PROJECTS/$p" ] || { [ "$p" = scratch ] || die "no project called '$p'"; mkdir -p "$PROJECTS/scratch"; }
   s=$(session_of "$p"); dir="$PROJECTS/$p"; cmd=$(agent_command "$a" "$dir" "$cont")
-  [ -z "$prompt" ] || cmd="$a $(printf %q "$prompt")"
+  [ -z "$prompt" ] || case "$a" in opencode) cmd="opencode --prompt $(printf %q "$prompt")" ;; agy) cmd="agy -i $(printf %q "$prompt")" ;; *) cmd="$a $(printf %q "$prompt")" ;; esac
   if running "$p"; then
     pane=$($TMUX_REAL list-panes -s -t "=$s" -F '#{pane_current_command} #{pane_id}' | awk -v a="$a" '$1==a{print $2; exit}')
     if [ -n "$pane" ] && [ -z "$prompt" ]; then $TMUX_REAL select-window -t "$pane"; $TMUX_REAL select-pane -Z -t "$pane"
@@ -60,11 +59,30 @@ default_agent() {
   check_agents "$1"; mkdir -p "$(dirname "$DEFAULT_FILE")"; echo "$1" > "$DEFAULT_FILE"; echo "$1 is now your default agent."
 }
 
+# Several sign-ins for one agent. "main" is the agent's own, which is never moved or deleted here.
+account() {
+  local sub="$1" a="$2" n="$3" x cur
+  [ "$sub" = list ] || [ -z "$sub" ] || case "$a" in claude|codex) ;; *) die "accounts work for claude and codex" ;; esac
+  case "$sub" in
+    ''|list) for a in claude codex; do cur=$(account_of $a); echo "$a"; echo "  $([ -z "$cur" ] && echo '*' || echo ' ') main"
+        for x in "$ACCOUNTS/$a"/*/; do [ -d "$x" ] && x=$(basename "$x") && echo "  $([ "$x" = "$cur" ] && echo '*' || echo ' ') $x"; done; done ;;
+    add) valid_name "$n" && [ "$n" != main ] || die "usage: infina agent account add claude|codex NAME"
+      mkdir -p "$ACCOUNTS/$a/$n"; chmod 700 "$ACCOUNTS" "$ACCOUNTS/$a" "$ACCOUNTS/$a/$n"; account use "$a" "$n"; echo "Start $a and sign in with the new account." ;;
+    use) if [ "$n" = main ]; then rm -f "$ACCOUNTS/$a.active"; else valid_name "$n" && [ -d "$ACCOUNTS/$a/$n" ] || die "no $a account called '$n'"; echo "$n" > "$ACCOUNTS/$a.active"; fi
+      echo "$a now uses $n. Agents already running keep their account." ;;
+    remove) [ "$n" != main ] && valid_name "$n" && [ -d "$ACCOUNTS/$a/$n" ] || die "no $a account called '$n'"
+      read -rp "Delete the $a account '$n' from this phone, with its sign-in and conversations? [y/N] " x; [[ "$x" == [yY]* ]] || { echo "Kept."; return 1; }
+      [ "$(account_of "$a")" = "$n" ] && rm -f "$ACCOUNTS/$a.active"; rm -rf "${ACCOUNTS:?}/$a/$n"; echo "$n removed." ;;
+    *) die "usage: infina agent account list|add|use|remove claude|codex NAME" ;;
+  esac
+}
+
 agent_cmd() {
   case "$1" in
     list) shift; agents_list "$@" ;;
     default) shift; default_agent "$@" ;;
     prompt) shift; [ -n "$*" ] || die 'usage: infina agent prompt "TASK"'; agent_start --prompt "$*" ;;
+    account) shift; account "$@" ;;
     usage) shift; usage "$@" ;;
     *) agent_start "$@" ;;
   esac

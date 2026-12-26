@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translated by tools/i18n/translate.py. Corrections from native speakers are welcome. -->
+<resources>
+    <string name="installing">Debian wird eingerichtet…</string>
+    <string name="install_failed">Einrichtung nicht abgeschlossen</string>
+    <string name="retry">Erneut versuchen</string>
+    <string name="no_sessions">Keine offenen Terminals</string>
+    <string name="new_terminal">Neues Terminal</string>
+    <string name="close_terminal">Terminal %1$d schließen</string>
+    <string name="terminal_tab">Terminal %1$d</string>
+    <string name="paste">Einfügen</string>
+    <string name="channel_sessions">Offene Terminals</string>
+    <string name="tools_and_system">Tools und System</string>
+    <string name="tools">Tools</string>
+    <string name="system">System</string>
+    <string name="back">Zurück zum Terminal</string>
+    <string name="loading">Wird geprüft…</string>
+    <string name="linux_not_answering">Linux antwortet nicht. Versuche Reparatur, dann Zurücksetzen.</string>
+    <string name="install">Installieren</string>
+    <string name="update">Aktualisieren</string>
+    <string name="remove">Entfernen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="size_mb">%1$d MB</string>
+    <string name="install_title">%1$s installieren?</string>
+    <string name="install_detail">Ca. %1$d MB, von %2$s. Das Telefon hat %3$d MB frei. Erforderliche Pakete werden ebenfalls installiert.</string>
+    <string name="remove_title">%1$s entfernen?</string>
+    <string name="remove_detail">Deine Projekte, Einstellungen und Anmeldungen bleiben im Home-Verzeichnis.</string>
+    <string name="status_debian">Debian</string>
+    <string name="status_storage">Genutzter Speicher</string>
+    <string name="status_free">Freier Speicher auf dem Telefon</string>
+    <string name="status_processes">Prozesse</string>
+    <string name="status_cpu">Prozessor</string>
+    <string name="of_limit">%1$d von %2$d</string>
+    <string name="health_check">Gesundheitscheck</string>
+    <string name="repair">Reparieren</string>
+    <string name="reset">Linux zurücksetzen</string>
+    <string name="reset_title">Linux zurücksetzen?</string>
+    <string name="reset_detail">Dies schließt alle Terminals und löscht Debian mit allen installierten Tools, einschließlich Claude Code und Codex. Dies kann nicht rückgängig gemacht werden.\n\nDein Home-Verzeichnis (/root) bleibt erhalten: Projekte, SSH-Schlüssel, Einstellungen und Agent-Anmeldungen.</string>
+    <string name="reset_confirm">Linux löschen, Dateien behalten</string>
+    <string name="still_running">Einige Programme wurden nicht beendet, daher wurde nichts gelöscht. Schließe Infina vollständig und versuche es erneut.</string>
+    <string name="boundary">Linux kann hier auf dein Home-Verzeichnis und das Internet zugreifen. Es kann deine Fotos, andere Apps oder Telefoneinstellungen nicht lesen. Programme innerhalb sind nicht voneinander getrennt, sodass ein Agent alles in deinem Home-Verzeichnis lesen kann, einschließlich SSH-Schlüssel.</string>
+    <string name="projects">Projekte</string>
+    <string name="files">Dateien</string>
+    <string name="next_pane">Nächstes Fenster</string>
+    <string name="projects_running">Projekte aktiv</string>
+    <string name="channel_alerts">Fertige Warnungen</string>
+    <string name="bell">%1$s möchte deine Aufmerksamkeit</string>
+    <string name="alerts_on">Fertige Warnungen: an</string>
+    <string name="alerts_off">Fertige Warnungen: aus</string>
+    <string name="alerts_detail">Benachrichtigt dich, wenn ein langer Befehl oder ein Agent abgeschlossen wird, während du in einer anderen App bist.</string>
+    <string name="project_hint">Name oder Git-Adresse</string>
+    <string name="create">Erstellen</string>
+    <string name="no_projects">Noch keine Projekte. Gib einen Namen ein, um eines zu starten, oder füge eine Git-Adresse ein, um es zu klonen.</string>
+    <string name="project_stopped">War offen, als Android Infina schloss</string>
+    <string name="project_running">Läuft</string>
+    <string name="no_git">Kein Git</string>
+    <string name="changed">%1$s, %2$d geändert</string>
+    <string name="open_plain">Nur Terminal</string>
+    <string name="open_with">Mit %1$s</string>
+    <string name="stop">Stoppen</string>
+    <string name="needs_tmux">Projekte benötigen tmux (3 MB). Installiere es, um zu beginnen.</string>
+    <string name="servers">Server</string>
+    <string name="servers_hint">Füge einen im Terminal hinzu: infina ssh add NAME BENUTZER@HOST</string>
+    <string name="home">Startseite</string>
+    <string name="terminal_here">Terminal hier</string>
+    <string name="import_file">Importieren</string>
+    <string name="export">Exportieren</string>
+    <string name="open">Öffnen</string>
+    <string name="delete">Löschen</string>
+    <string name="hidden_show">Verborgene anzeigen</string>
+    <string name="hidden_hide">Verborgene ausblenden</string>
+    <string name="empty_folder">Dieser Ordner ist leer</string>
+    <string name="link">Link</string>
+    <string name="delete_title">%1$s löschen?</string>
+    <string name="delete_file">Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="delete_folder">Dies löscht den Ordner und alles darin. Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="done_import">%1$s importiert</string>
+    <string name="done_export">%1$s exportiert</string>
+    <string name="clean_up">Aufräumen</string>
+    <string name="clean_none">Nichts zu bereinigen</string>
+    <string name="clean_remove">Ausgewählte entfernen, %1$s</string>
+    <string name="clean_title">%1$d Elemente entfernen?</string>
+    <string name="kind_safe">Sicher: kommt von selbst zurück</string>
+    <string name="kind_ask">Du entscheidest</string>
+    <string name="kind_keep">Behalten</string>
+    <string name="terminal">Terminal</string>
+    <string name="search_hint">Apps und Projekte durchsuchen</string>
+    <string name="app_info">App-Info</string>
+    <string name="work">Arbeit</string>
+    <string name="home_on">Startbildschirm: an</string>
+    <string name="home_off">Startbildschirm: aus</string>
+    <string name="home_detail">Macht Infina zum Startbildschirm deines Telefons mit App-Suche und deinen Projekten. Android fragt zur Bestätigung. Schalte es hier aus, um zum alten Bildschirm zurückzukehren.</string>
+    <string name="agent">Agent</string>
+    <string name="agents">Agenten</string>
+    <string name="agents_none">Noch kein Agent installiert. Agenten benötigen tmux und Node.js, die automatisch hinzugefügt werden.</string>
+    <string name="continue_with">Weiter mit %1$s</string>
+    <string name="start">Start</string>
+    <string name="continue_last">Letzte Sitzung fortsetzen</string>
+    <string name="agent_default">Standard-Agent</string>
+    <string name="make_default">Als Standard festlegen</string>
+    <string name="agent_where">Wird im Projekt %1$s geöffnet. Eine laufende Sitzung wird fortgesetzt, nicht doppelt gestartet.</string>
+    <string name="usage_left">%1$d%% übrig, %2$s</string>
+    <string name="usage_resets">%1$s: wird %2$s zurückgesetzt</string>
+    <string name="usage_over">%1$s: wurde seit der letzten Anzeige zurückgesetzt</string>
+    <string name="usage_read">%1$s anzeigen</string>
+    <string name="usage_none">Plangrenzen erscheinen, nachdem dieser Agent einmal auf einem Abo geantwortet hat.</string>
+    <string name="look">Aussehen</string>
+    <string name="installed">Installiert</string>
+    <string name="text_size">Textgröße %1$d</string>
+    <string name="pet_hide">Papagei ausblenden</string>
+    <string name="pet_show">Papagei anzeigen</string>
+    <string name="pet_low">Nur noch %1$d MB auf dem Telefon! Versuche \'Aufräumen\'.</string>
+    <string name="pet_morning">Guten Morgen! %1$s ist bereit zum Bauen.</string>
+    <string name="pet_day">Kikeriki! Was bauen wir heute?</string>
+    <string name="pet_evening">Guten Abend! Noch ein Commit?</string>
+    <string name="pet_night">Zzz… oh! Es ist spät. Ausruhen ist auch gut.</string>
+    <string name="pet_crowded">%1$d von 32 Prozessen sind belegt. Android könnte einige beenden. Etwas schließen?</string>
+    <string name="pet_working">%1$s arbeitet in %2$s.</string>
+    <string name="pet_idle">%1$s ist offen und wartet auf dich.</string>
+    <string name="pet_stopped">Android hat %1$s geschlossen. Tippe unten, um fortzufahren.</string>
+    <string name="pet_quiet">Nichts läuft. Alles ruhig auf meiner Stange!</string>
+    <string name="terminal_widget_hint">Tippen, um eines zu öffnen. Es wird hier live angezeigt, und du kannst zwischen allen offenen wechseln.</string>
+    <string name="full_screen">Vollbild</string>
+    <string name="no_projects_open">Keine Projekte offen</string>
+    <string name="fact_battery">Akku</string>
+    <string name="fact_memory">Speicher</string>
+    <string name="fact_free">Frei</string>
+    <string name="fact_tasks">Aufgaben</string>
+    <string name="fact_theme">Thema</string>
+    <string name="agent_deck">Agent-Deck</string>
+    <string name="no_agents_working">Keine Agenten aktiv</string>
+    <string name="working_in">Arbeite in %1$s</string>
+    <string name="ready">Bereit</string>
+    <string name="manage_agents">Agenten verwalten</string>
+    <string name="done">Fertig</string>
+    <string name="pin_dock">An Dock anheften</string>
+    <string name="remove_dock">Vom Dock entfernen</string>
+    <string name="ask_hint">Öffne eine App oder frage %1$s…</string>
+    <string name="ask_agent">Frag deinen Agenten: „%1$s“</string>
+    <string name="change_agent">Tippen, um den Standard-Agenten zu ändern</string>
+    <string name="speak">Sprechen</string>
+    <string name="send">Senden</string>
+    <string name="apps">Apps</string>
+    <string name="web_apps">Web-Apps</string>
+    <string name="menu">Menü</string>
+    <string name="menu_hint">Alle Aktionen durchsuchen</string>
+    <string name="shortcuts">Tastenkürzel</string>
+    <string name="keys_hint">Tastenkürzel durchsuchen</string>
+    <string name="clipboard">Zwischenablage</string>
+    <string name="clip_empty">Hier erscheint der Text, den du während der Infina-Nutzung kopierst.</string>
+    <string name="clip_note">Tippen zum Einfügen. Wird nur bis zum Schließen der App gespeichert; als privat markierte Passwörter werden ignoriert.</string>
+    <string name="clear">Leeren</string>
+    <string name="reminders">Erinnerungen</string>
+    <string name="remind_hint">in 20 Min. zum Dehnen</string>
+    <string name="remind_add">Erinnern</string>
+    <string name="remind_note">Versuche z. B. „in 1h30m zum Pushen des Branches“ oder „um 18:30 Uhr zu Hause anzurufen“. Während das Telefon schläft, kann Android ein paar Minuten spät sein.</string>
+    <string name="remind_wrong">Ich konnte keine Zeitangabe erkennen. Versuche z. B. „in 20 Min. zum Dehnen“.</string>
+    <string name="pet_will_remind">Alles klar! Ich erinnere dich: %1$s</string>
+    <string name="pet_reminds">Kikeriki! Erinnerung: %1$s</string>
+    <string name="default_agent_start">Standard-Agent starten</string>
+    <string name="pull_down">Agent einblenden</string>
+    <string name="update_all">Alles aktualisieren</string>
+    <string name="theme_named">Thema: %1$s</string>
+    <string name="font_named">Schriftart: %1$s</string>
+    <string name="wallpaper_named">Hintergrund: %1$s</string>
+    <string name="wallpaper">Hintergrund</string>
+    <string name="font">Schriftart</string>
+    <string name="wall_launch">Beim Einbruch der Dämmerung starten</string>
+    <string name="wall_jungle">Mondheller Dschungel</string>
+    <string name="wall_theme">Aus dem Thema</string>
+    <string name="wall_system">Android-Hintergrund</string>
+    <string name="wall_plain">Einfarbig</string>
+    <string name="wall_own">Bild auswählen</string>
+    <string name="text_bigger">Größerer Text</string>
+    <string name="text_smaller">Kleinerer Text</string>
+    <string-array name="pet_tips">
+        <item>Nach links wischen, und du bist im Terminal.</item>
+        <item>Tippe a in einem Terminal, um deinen Agenten aufzurufen.</item>
+        <item>Tippe zweimal auf Strg, und es bleibt gedrückt.</item>
+        <item>Drücke lange auf eine App, um sie oben zu fixieren.</item>
+        <item>Probier infina theme next. Mir gefallen alle.</item>
+        <item>Polly will einen sauberen git status.</item>
+        <item>Halte mich, und ich wiederhole das Letzte, was ich gesagt habe. Papagei!</item>
+    </string-array>
+    <plurals name="projects_open">
+        <item quantity="one">%1$d Projekt offen</item>
+        <item quantity="other">%1$d Projekte offen</item>
+    </plurals>
+    <plurals name="agents_working">
+        <item quantity="one">%1$d Agent aktiv</item>
+        <item quantity="other">%1$d Agents aktiv</item>
+    </plurals>
+    <string-array name="keys">
+        <item>#Infina</item>
+        <item>Ctrl+Shift+P|Menü</item>
+        <item>Ctrl+`|Agent einblenden</item>
+        <item>Ctrl+Shift+A|Standard-Agent im letzten Projekt</item>
+        <item>Ctrl+Shift+T / W|Neu / Terminal schließen</item>
+        <item>Ctrl+Tab|Nächstes Terminal. Shift für das vorherige</item>
+        <item>Ctrl+Shift+C / V|Kopieren / Einfügen</item>
+        <item>Ctrl+Shift+H|Zwischenablageverlauf</item>
+        <item>Ctrl+Shift+Plus / Minus / 0|Textgröße</item>
+        <item>#Projekte (tmux)</item>
+        <item>Ctrl+Space, then o|Next pane. The pane key does the same</item>
+        <item>Alt+Enter|Unten teilen. Shift für seitlich teilen</item>
+        <item>Alt+Escape|Fenster schließen</item>
+        <item>Alt+1 to 9|Go to a window</item>
+        <item>Alt+Left / Right|Previous / next window</item>
+        <item>Ctrl+Space, then c|New window</item>
+        <item>Ctrl+Space, then ?|All tmux keys</item>
+        <item>#Kurzbefehle</item>
+        <item>a, cx, cy|Standard-Agent, Claude Code, Codex</item>
+        <item>ga, gd|Git-Worktree erstellen / entfernen</item>
+        <item>tdl claude|Editor, Agent und Shell zusammen</item>
+        <item>t|tmux verbinden</item>
+    </string-array>
+    <plurals name="sessions_running">
+        <item quantity="one">%1$d Terminal offen</item>
+        <item quantity="other">%1$d Terminals offen</item>
+    </plurals>
+</resources>

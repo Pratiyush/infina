@@ -3,6 +3,7 @@
 # Your own Codex settings are not changed.
 real=/usr/local/bin/codex
 [ -e $real ] || { echo "Codex is not installed. Run: infina install codex" >&2; exit 127; }
+n=$(cat ~/.config/infina/accounts/codex.active 2>/dev/null); [ -n "$n" ] && [ -z "$CODEX_HOME" ] && export CODEX_HOME="$HOME/.config/infina/accounts/codex/$n"
 mkdir -p /etc/codex/skills && ln -sfn /opt/infina/agents/plugin/skills/infina /etc/codex/skills/infina
 case "$1" in ""|*" "*|resume) exec $real -c 'notify=["/opt/infina/agents/codex-notify.sh"]' "$@" ;; esac
 exec $real "$@"

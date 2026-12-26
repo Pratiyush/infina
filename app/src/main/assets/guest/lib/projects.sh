@@ -2,6 +2,16 @@
 PROJECTS="$HOME/projects"
 TMUX_REAL=/usr/bin/tmux
 
+AGENTS="claude codex opencode agy"
+is_agent() { case " $AGENTS " in *" $1 "*) ;; *) return 1 ;; esac; }
+# Each agent keeps an account in one folder. The first uses the agent's own folder; others get theirs here.
+ACCOUNTS="$HOME/.config/infina/accounts"
+account_of() { cat "$ACCOUNTS/$1.active" 2>/dev/null; }
+agent_home() {
+  local n; n=$(account_of "$1")
+  if [ -n "$n" ] && [ -d "$ACCOUNTS/$1/$n" ]; then echo "$ACCOUNTS/$1/$n"; elif [ "$1" = claude ]; then echo "$HOME/.claude"; else echo "$HOME/.codex"; fi
+}
+
 die() { echo "infina: $*" >&2; exit 1; }
 need() { [ -x "/usr/bin/$1" ] || die "$1 is not installed. Run: infina install $1"; }
 session_of() { tr '.: ' '___' <<<"$1"; }
@@ -55,7 +65,8 @@ layout() {
 check_agents() {
   local a; [ $# -le 2 ] || die "two agents at most: Android limits Infina to 32 processes"
   for a in "$@"; do
-    case "$a" in claude|codex) [ -e "/usr/local/bin/$a" ] || die "$a is not installed. Run: infina install $a" ;; *) die "unknown agent '$a'. Use claude or codex" ;; esac
+    is_agent "$a" || die "unknown agent '$a'. Use one of: $AGENTS"
+    [ -e "/usr/local/bin/$a" ] || die "$a is not installed. Run: infina install $a"
   done
 }
 layout_here() {
@@ -67,19 +78,21 @@ layout_here() {
 # Remembers which agents a project used, so they can be offered again after Android closes the app.
 REMEMBER="$HOME/.local/state/infina/projects"
 remember() { mkdir -p "$REMEMBER"; local n="$1"; shift; echo "$*" > "$REMEMBER/$n"; }
-remembered() { local a; for a in $(cat "$REMEMBER/$1" 2>/dev/null); do case $a in claude|codex) [ -e "/usr/local/bin/$a" ] && echo "$a" ;; esac; done; }
+remembered() { local a; for a in $(cat "$REMEMBER/$1" 2>/dev/null); do is_agent "$a" && [ -e "/usr/local/bin/$a" ] && echo "$a"; done; }
 
 # Both agents keep conversations per folder. Checked first, because asking to continue when there is
 # nothing to continue is an error.
 has_conversation() {
   case "$1" in
-    claude) ls ~/.claude/projects/"$(sed 's/[^A-Za-z0-9]/-/g' <<<"$2")"/*.jsonl >/dev/null 2>&1 ;;
-    codex) find ~/.codex/sessions -name '*.jsonl' -mtime -60 2>/dev/null | sort -r | head -200 |
+    claude) ls "$(agent_home claude)"/projects/"$(sed 's/[^A-Za-z0-9]/-/g' <<<"$2")"/*.jsonl >/dev/null 2>&1 ;;
+    codex) find "$(agent_home codex)/sessions" -name '*.jsonl' -mtime -60 2>/dev/null | sort -r | head -200 |
       while read -r f; do head -c 4000 "$f" | grep -qF "\"cwd\":\"$2\"" && { echo y; break; }; done | grep -q y ;;
+    agy) ls ~/.gemini/antigravity-cli/conversations/* ~/.antigravity/* >/dev/null 2>&1 ;;
+    opencode) ls ~/.local/share/opencode/*.db ~/.local/share/opencode/storage/session/* >/dev/null 2>&1 ;;
   esac
 }
 agent_command() {
-  if [ -n "$3" ] && has_conversation "$1" "$2"; then case "$1" in claude) echo "claude --continue" ;; codex) echo "codex resume --last" ;; esac
+  if [ -n "$3" ] && has_conversation "$1" "$2"; then case "$1" in claude) echo "claude --continue" ;; codex) echo "codex resume --last" ;; opencode) echo "opencode --continue" ;; agy) echo "agy --continue" ;; esac
   else echo "$1"; fi
 }
 new_session() {
@@ -103,6 +116,7 @@ project_open() {
       layout "$dir" "=$s:" "${cmds[@]}"; remember "$name" "$@"
     fi
   elif [ $# -gt 0 ]; then echo "$name is already running, so its layout was left alone."; fi
+  . /opt/infina/lib/hooks.sh; run_hook project-open "$name"
   go_to "$s"
 }
 project_stop() { valid_name "$1" && running "$1" || die "$1 is not running"; $TMUX_REAL kill-session -t "=$(session_of "$1")"; }

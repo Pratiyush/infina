@@ -39,7 +39,7 @@ class ProjectTest {
         activity = ins.startActivitySync(Intent(ins.targetContext, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as MainActivity
         until("setup", 60) { activity.setup == Setup.Ready }
         main { app.sessions.tabs.toList().forEach(app.sessions::close); app.ui.panel = null; app.sessions.openProject("zz-test") }
-        until("project prompt") { "projects/zz-test#" in screen() }
+        until("project prompt") { "projects/zz-test" in screen() }
     }
 
     @After fun stop() {

@@ -19,6 +19,7 @@ class Theme(val id: String, val isLight: Boolean, private val colors: Map<String
     val surface = c("dark_background", mix(background, 0x000000, 0.2f))
     /** Buttons and keys. */
     val raised = c("lighter_background", mix(background, foreground, 0.1f))
+    val edge = mix(raised, foreground, 0.18f)
     val grounds = listOf(background, surface, raised)
 
     val text = readable(c("bright_foreground", foreground), 7.0)

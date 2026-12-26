@@ -1,6 +1,11 @@
 package dev.infina
 
 import android.app.Application
+import android.os.Handler
+import android.os.Looper
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import android.util.Log
 import dev.infina.runtime.LinuxRuntime
 import dev.infina.runtime.ProotDebianRuntime
@@ -21,21 +26,42 @@ class InfinaApp : Application() {
     }
     val alerts by lazy { Alerts(this) }
     val pet by lazy { Pet(this) }
-    val themes by lazy { Themes(this, File(filesDir, "home")) { sessions.recolour() } }
+    val voice by lazy { Voice(this) }
+    val themes by lazy { Themes(this, File(filesDir, "home")) { sessions.recolour(); if (started) runHidden("infina", "hook", "theme-set", Palette.theme.id) } }
+    val fonts by lazy { Fonts(this, File(filesDir, "home")) { runHidden("infina", "hook", "font-set", it) } }
+    val wallpaper by lazy { Wallpaper(this, File(filesDir, "home")) }
+    val reminders by lazy {
+        Reminders(this) { due -> for (r in due) { alerts.remind(r.text); pet.hear(getString(R.string.pet_reminds, r.text)) } }
+    }
+    val clips by lazy { ClipHistory(this) }
+    val webApps by lazy { WebApps(File(filesDir, "home/.config/infina/webapps.tsv")).also { it.reload() } }
+    /** Projects and what works in them, kept fresh while the home screen shows. */
+    var running by mutableStateOf<List<Pair<String, List<String>>>>(emptyList())
+
+    /** The key row on the home screen types into this. */
+    var homeInput: TerminalInput? by mutableStateOf(null)
+
+    /** Runs something in Linux without a terminal, if Linux is installed. [then] is called on the main thread. */
+    fun runHidden(vararg command: String, then: () -> Unit = {}) {
+        if (!runtime.isInstalled) return
+        thread(name = "hidden") { linux.run(*command); Handler(Looper.getMainLooper()).post(then) }
+    }
     val launcher by lazy { Launcher(this) }
     val sessions: SessionManager by lazy { 
-        SessionManager(this, runtime, alerts, { ui.lastOpen = it }, { tmux.isRunning }, { ui.lastProject = it }) { command ->
-            thread(name = "hidden") { linux.run(*command.toTypedArray()) }
-        }
+        SessionManager(this, runtime, alerts, { ui.lastOpen = it }, { tmux.isRunning }, { ui.lastProject = it }) { runHidden(*it.toTypedArray()) }
     }
     val tmux: TmuxHost by lazy { TmuxHost(runtime) { sessions.updateService() } }
     val files by lazy { HomeFiles(File(filesDir, "home")) }
     val ui by lazy { UiState(this) }
     val linux by lazy { LinuxSystem(filesDir, runtime) }
 
+    private var started = false
     override fun onCreate() {
         super.onCreate()
         themes.load()
+        started = true
+        clips // starts watching
+        reminders
         try {
             // Rewritten on every start, so app updates arrive and accidental edits are undone.
             copyAssets("guest", guest)
@@ -80,9 +106,17 @@ class InfinaApp : Application() {
         override fun themes() = this@InfinaApp.themes.list().map { it.id }
         override val theme get() = Palette.theme.id
         override fun setTheme(id: String) = this@InfinaApp.themes.set(id)
+        override fun fonts() = this@InfinaApp.fonts.list()
+        override val font get() = this@InfinaApp.fonts.name
+        override fun setFont(name: String) = this@InfinaApp.fonts.set(name)
+        override fun setWallpaper(name: String) = wallpaper.set(name)
+        override fun remind(at: Long, text: String) = this@InfinaApp.reminders.add(Reminder(at, text))
+        override fun reminders() = this@InfinaApp.reminders.list.sortedBy { it.at }.map { it.at to it.text }
+        override fun reloadWebApps() = webApps.reload()
         override fun petSay(text: String) = pet.hear(text)
         override fun petName(name: String) = pet.rename(name)
         override fun petShow(on: Boolean) = pet.enable(on)
+        override fun petTalk(on: Boolean) = pet.letTalk(on)
         override fun startTmux() = tmux.ensure()
     }
 }

@@ -68,7 +68,7 @@ class LinuxSystem(private val filesDir: File, private val runtime: LinuxRuntime)
 
     /** Whether tmux and at least one agent are installed. Reads the disk only, so it is quick. */
     fun agentReady() = File(filesDir, "debian/usr/bin/tmux").exists() &&
-        listOf("claude", "codex").any { Files.exists(File(filesDir, "debian/usr/local/bin/$it").toPath(), LinkOption.NOFOLLOW_LINKS) }
+        AGENT_IDS.any { Files.exists(File(filesDir, "debian/usr/local/bin/$it").toPath(), LinkOption.NOFOLLOW_LINKS) }
 
     fun existingProject(name: String) = if (File(filesDir, "home/projects/$name").isDirectory) name else "scratch"
 

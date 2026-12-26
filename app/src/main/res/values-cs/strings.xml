@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translated by tools/i18n/translate.py. Corrections from native speakers are welcome. -->
+<resources>
+    <string name="installing">Instalace Debianu…</string>
+    <string name="install_failed">Instalace se nepodařila</string>
+    <string name="retry">Zkusit znovu</string>
+    <string name="no_sessions">Žádné otevřené terminály</string>
+    <string name="new_terminal">Nový terminál</string>
+    <string name="close_terminal">Zavřít terminál %1$d</string>
+    <string name="terminal_tab">Terminál %1$d</string>
+    <string name="paste">Vložit</string>
+    <string name="channel_sessions">Otevřené terminály</string>
+    <string name="tools_and_system">Nástroje a systém</string>
+    <string name="tools">Nástroje</string>
+    <string name="system">Systém</string>
+    <string name="back">Zpět do terminálu</string>
+    <string name="loading">Načítání…</string>
+    <string name="linux_not_answering">Linux neodpovídá. Zkuste Opravit a poté Resetovat.</string>
+    <string name="install">Instalovat</string>
+    <string name="update">Aktualizovat</string>
+    <string name="remove">Odebrat</string>
+    <string name="cancel">Zrušit</string>
+    <string name="size_mb">%1$d MB</string>
+    <string name="install_title">Instalovat %1$s?</string>
+    <string name="install_detail">Přibližně %1$d MB, ze zdroje %2$s. V telefonu je volno %3$d MB. Všechny potřebné závislosti jsou nainstalovány.</string>
+    <string name="remove_title">Odebrat %1$s?</string>
+    <string name="remove_detail">Vaše projekty, nastavení a přihlašovací údaje zůstanou ve vaší domovské složce.</string>
+    <string name="status_debian">Debian</string>
+    <string name="status_storage">Využité úložiště</string>
+    <string name="status_free">Volno v telefonu</string>
+    <string name="status_processes">Procesy</string>
+    <string name="status_cpu">Procesor</string>
+    <string name="of_limit">%1$d z %2$d</string>
+    <string name="health_check">Kontrola stavu</string>
+    <string name="repair">Oprava</string>
+    <string name="reset">Resetovat Linux</string>
+    <string name="reset_title">Resetovat Linux?</string>
+    <string name="reset_detail">Tím se zavřou všechny terminály a smaže se Debian se všemi nainstalovanými nástroji, včetně Claude Code a Codex. Tuto akci nelze vrátit zpět.\n\nVaše domovská složka (/root) zůstane: projekty, SSH klíče, nastavení a přihlašovací údaje agentů.</string>
+    <string name="reset_confirm">Smazat Linux, zachovat soubory</string>
+    <string name="still_running">Některé programy se nezastavily, takže nic nebylo smazáno. Úplně zavřete Infinu a zkuste to znovu.</string>
+    <string name="boundary">Linux zde má přístup k vaší domovské složce a internetu. Nemůže číst vaše fotky, jiné aplikace ani nastavení telefonu. Programy uvnitř nejsou navzájem oddělené, takže agent může číst vše ve vaší domovské složce, včetně SSH klíčů.</string>
+    <string name="projects">Projekty</string>
+    <string name="files">Soubory</string>
+    <string name="next_pane">Další panel</string>
+    <string name="projects_running">Projekty běžící</string>
+    <string name="channel_alerts">Dokončené upozornění</string>
+    <string name="bell">%1$s chce vaši pozornost</string>
+    <string name="alerts_on">Dokončená upozornění: zapnuto</string>
+    <string name="alerts_off">Dokončená upozornění: vypnuto</string>
+    <string name="alerts_detail">Upozorní vás, když se dlouhý příkaz nebo agent dokončí, zatímco jste v jiné aplikaci.</string>
+    <string name="project_hint">Název nebo Git adresa</string>
+    <string name="create">Vytvořit</string>
+    <string name="no_projects">Zatím žádné projekty. Zadejte název pro spuštění nového nebo vložte Git adresu pro naklonování.</string>
+    <string name="project_stopped">Byl otevřený, když Android zavřel Infinu</string>
+    <string name="project_running">Běžící</string>
+    <string name="no_git">Žádný Git</string>
+    <string name="changed">%1$s, %2$d změněno</string>
+    <string name="open_plain">Pouze terminál</string>
+    <string name="open_with">S %1$s</string>
+    <string name="stop">Zastavit</string>
+    <string name="needs_tmux">Projekty potřebují tmux (3 MB). Nainstalujte jej pro zahájení.</string>
+    <string name="servers">Servery</string>
+    <string name="servers_hint">Přidejte jeden v terminálu: infina ssh add JMÉNO UŽIVATEL@HOST</string>
+    <string name="home">Domů</string>
+    <string name="terminal_here">Terminál zde</string>
+    <string name="import_file">Import</string>
+    <string name="export">Export</string>
+    <string name="open">Otevřít</string>
+    <string name="delete">Smazat</string>
+    <string name="hidden_show">Zobrazit skryté</string>
+    <string name="hidden_hide">Skrýt skryté</string>
+    <string name="empty_folder">Tato složka je prázdná</string>
+    <string name="link">odkaz</string>
+    <string name="delete_title">Smazat %1$s?</string>
+    <string name="delete_file">Tuto akci nelze vrátit.</string>
+    <string name="delete_folder">Tím se smaže složka i vše v ní. Tuto akci nelze vrátit.</string>
+    <string name="done_import">Importováno %1$s</string>
+    <string name="done_export">Exportováno %1$s</string>
+    <string name="clean_up">Vyčistit</string>
+    <string name="clean_none">Nic k vyčištění</string>
+    <string name="clean_remove">Odebrat vybrané, %1$s</string>
+    <string name="clean_title">Odebrat %1$d položek?</string>
+    <string name="kind_safe">Bezpečné: obnoví se samo</string>
+    <string name="kind_ask">Rozhodnete se</string>
+    <string name="kind_keep">Uloženo</string>
+    <string name="terminal">Terminál</string>
+    <string name="search_hint">Hledat aplikace a projekty</string>
+    <string name="app_info">Informace o aplikaci</string>
+    <string name="work">práce</string>
+    <string name="home_on">Domovská obrazovka: zapnuto</string>
+    <string name="home_off">Domovská obrazovka: vypnuto</string>
+    <string name="home_detail">Nastaví Infinu jako domovskou obrazovku telefonu s vyhledáváním aplikací a vašimi projekty. Android se vás zeptá na potvrzení. Zde ji můžete vypnout a vrátit se k té předchozí.</string>
+    <string name="agent">Agent</string>
+    <string name="agents">Agenti</string>
+    <string name="agents_none">Zatím není nainstalován žádný agent. Pro agenty jsou potřeba tmux a Node.js, které jsou přidány automaticky.</string>
+    <string name="continue_with">Pokračovat s %1$s</string>
+    <string name="start">Spustit</string>
+    <string name="continue_last">Pokračovat naposledy</string>
+    <string name="agent_default">Výchozí agent</string>
+    <string name="make_default">Nastavit jako výchozí</string>
+    <string name="agent_where">Otevře se v projektu %1$s. Pokud již běží, agent se pouze obnoví, nikoliv spustí znovu.</string>
+    <string name="usage_left">Zbývá %1$d%%, %2$s</string>
+    <string name="usage_resets">%1$s: obnoví se %2$s</string>
+    <string name="usage_over">%1$s: již se obnovilo od posledního načtení</string>
+    <string name="usage_read">Načíst %1$s</string>
+    <string name="usage_none">Plány limitů se zobrazí, až tento agent jednou odpoví na předplatném.</string>
+    <string name="look">Vzhled</string>
+    <string name="installed">Nainstalováno</string>
+    <string name="text_size">Velikost textu %1$d</string>
+    <string name="pet_hide">Skrýt papouška</string>
+    <string name="pet_show">Zobrazit papouška</string>
+    <string name="pet_low">Zbývá jen %1$d MB místa na telefonu! Zkuste vyčistit.</string>
+    <string name="pet_morning">Dobré ráno! %1$s je připraveno na stavění.</string>
+    <string name="pet_day">Krkavčí! Co dnes tvoříme?</string>
+    <string name="pet_evening">Dobrý večer! Ještě jeden commit?</string>
+    <string name="pet_night">Zzz… ach! Je pozdě. Odpočinek je také dobrý.</string>
+    <string name="pet_crowded">Používá se %1$d z 32 procesů. Android může některé ukončit. Zavřít něco?</string>
+    <string name="pet_working">%1$s pracuje v %2$s.</string>
+    <string name="pet_idle">%1$s je otevřené a čeká na vás.</string>
+    <string name="pet_stopped">Android ukončil %1$s. Klepnutím níže pokračujte.</string>
+    <string name="pet_quiet">Nic neběží. Klid na mé větví!</string>
+    <string name="terminal_widget_hint">Klepněte pro otevření. Zobrazuje se zde živě a můžete přejíždět mezi všemi otevřenými.</string>
+    <string name="full_screen">Celá obrazovka</string>
+    <string name="no_projects_open">Žádné projekty otevřené</string>
+    <string name="fact_battery">baterie</string>
+    <string name="fact_memory">paměť</string>
+    <string name="fact_free">volné</string>
+    <string name="fact_tasks">úlohy</string>
+    <string name="fact_theme">téma</string>
+    <string name="agent_deck">Agent deck</string>
+    <string name="no_agents_working">Žádní agenti nepracují</string>
+    <string name="working_in">Pracuji v %1$s</string>
+    <string name="ready">Připraveno</string>
+    <string name="manage_agents">Spravovat agenty</string>
+    <string name="done">Hotovo</string>
+    <string name="pin_dock">Přichytit k docku</string>
+    <string name="remove_dock">Odebrat z docku</string>
+    <string name="ask_hint">Otevřít aplikaci nebo se zeptat %1$s…</string>
+    <string name="ask_agent">Zeptejte se svého agenta: „%1$s“</string>
+    <string name="change_agent">Klepněte pro změnu výchozího agenta</string>
+    <string name="speak">Mluvit</string>
+    <string name="send">Odeslat</string>
+    <string name="apps">Aplikace</string>
+    <string name="web_apps">Webové aplikace</string>
+    <string name="menu">Menu</string>
+    <string name="menu_hint">Vyhledat všechny akce</string>
+    <string name="shortcuts">Zkratky</string>
+    <string name="keys_hint">Vyhledat zkratky</string>
+    <string name="clipboard">Schránka</string>
+    <string name="clip_empty">Text, který zkopírujete, když je Infina otevřená, se zobrazí zde.</string>
+    <string name="clip_note">Klepnutím vložíte. Udržuje se pouze do uzavření aplikace a hesla označená jako soukromá jsou vynechána.</string>
+    <string name="clear">Vymazat</string>
+    <string name="reminders">Upozornění</string>
+    <string name="remind_hint">za 20 min na protažení</string>
+    <string name="remind_add">Připomenout mi</string>
+    <string name="remind_note">Zkuste „za 1h30m na push větvě“ nebo „na zavolání domů v 18:30“. Když telefon spí, Android může být o několik minut později.</string>
+    <string name="remind_wrong">Nenašel jsem čas v této větě. Zkuste „za 20 min na protažení“.</string>
+    <string name="pet_will_remind">Rozumím! Připomenu vám: %1$s</string>
+    <string name="pet_reminds">Kvák! Upozornění: %1$s</string>
+    <string name="default_agent_start">Spustit výchozího agenta</string>
+    <string name="pull_down">Agent z dolní lišty</string>
+    <string name="update_all">Aktualizovat vše</string>
+    <string name="theme_named">Téma: %1$s</string>
+    <string name="font_named">Písmo: %1$s</string>
+    <string name="wallpaper_named">Tapeta: %1$s</string>
+    <string name="wallpaper">Tapeta</string>
+    <string name="font">Písmo</string>
+    <string name="wall_launch">Spustit při soumraku</string>
+    <string name="wall_jungle">Měsíčná džungle</string>
+    <string name="wall_theme">Z tématu</string>
+    <string name="wall_system">Android tapeta</string>
+    <string name="wall_plain">Jednobarevná</string>
+    <string name="wall_own">Vybrat obrázek</string>
+    <string name="text_bigger">Větší text</string>
+    <string name="text_smaller">Menší text</string>
+    <string-array name="pet_tips">
+        <item>Přejeďte doleva a jste v terminálu.</item>
+        <item>Napište a v terminálu pro zavolání vašeho agenta.</item>
+        <item>Dvakrát klepněte na Ctrl a zůstane stisknutý.</item>
+        <item>Dlouze podržte aplikaci pro přichycení nahoru.</item>
+        <item>Zkuste infina theme next. Líbí se mi všechny.</item>
+        <item>Polly chce čistý git status.</item>
+        <item>Podržte mě a zopakuji poslední větu. Papoušek!</item>
+    </string-array>
+    <plurals name="projects_open">
+        <item quantity="one">%1$d projekt otevřen</item>
+        <item quantity="other">%1$d projektů otevřených</item>
+    </plurals>
+    <plurals name="agents_working">
+        <item quantity="one">%1$d agent pracuje</item>
+        <item quantity="other">%1$d agentů pracuje</item>
+    </plurals>
+    <string-array name="keys">
+        <item>#Infina</item>
+        <item>Ctrl+Shift+P|Menu</item>
+        <item>Ctrl+`|Stáhnout agenta</item>
+        <item>Ctrl+Shift+A|Výchozí agent v posledním projektu</item>
+        <item>Ctrl+Shift+T / W|Nový / zavřít terminál</item>
+        <item>Ctrl+Tab|Další terminál. Přidejte Shift pro předchozí</item>
+        <item>Ctrl+Shift+C / V|Kopírovat / vložit</item>
+        <item>Ctrl+Shift+H|Historie schránky</item>
+        <item>Ctrl+Shift+Plus / Minus / 0|Velikost textu</item>
+        <item>#Projekty (tmux)</item>
+        <item>Ctrl+Space, then o|Next pane. The pane key does the same</item>
+        <item>Alt+Enter|Rozdělit dolů. Přidejte Shift pro rozdělení vedle</item>
+        <item>Alt+Escape|Zavřít panel</item>
+        <item>Alt+1 to 9|Go to a window</item>
+        <item>Alt+Left / Right|Předchozí / další okno</item>
+        <item>Ctrl+Space, then c|New window</item>
+        <item>Ctrl+Space, then ?|All tmux keys</item>
+        <item>#Rychlé příkazy</item>
+        <item>a, cx, cy|Výchozí agent, Claude Code, Codex</item>
+        <item>ga, gd|Vytvořit / odstranit Git worktree</item>
+        <item>tdl claude|Editor, agent a shell dohromady</item>
+        <item>t|Připojit tmux</item>
+    </string-array>
+    <plurals name="sessions_running">
+        <item quantity="one">%1$d terminál otevřen</item>
+        <item quantity="other">%1$d terminálů otevřených</item>
+    </plurals>
+</resources>

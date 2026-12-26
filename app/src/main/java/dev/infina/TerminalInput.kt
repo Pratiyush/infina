@@ -13,6 +13,8 @@ import com.termux.view.TerminalViewClient
 /** Turns touch, key-row and keyboard input into terminal input. */
 class TerminalInput(private val ui: UiState, private val sessions: SessionManager) : TerminalViewClient {
     var view: TerminalView? = null
+    /** The terminal this input belongs to. */
+    var tab: Tab? = null
     var ctrl by mutableStateOf(Sticky.Off)
     var alt by mutableStateOf(Sticky.Off)
 
@@ -25,8 +27,8 @@ class TerminalInput(private val ui: UiState, private val sessions: SessionManage
     }
 
     fun type(text: String) { view?.inputCodePoint(TerminalView.KEY_EVENT_SOURCE_SOFT_KEYBOARD, text.codePointAt(0), false, false) }
-    fun write(s: String) { sessions.current?.session?.write(s) }
-    fun paste() { sessions.current?.let { sessions.paste(it.session) } }
+    fun write(s: String) { (tab ?: sessions.current)?.session?.write(s) }
+    fun paste() { (tab ?: sessions.current)?.let { sessions.paste(it.session) } }
 
     fun toggleKeyboard() {
         val v = view ?: return
