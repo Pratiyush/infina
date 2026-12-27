@@ -50,7 +50,14 @@ public class CallAudio {
         AudioManager m = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
         boolean probe = args.length > 0 && args[0].equals("probe");
         log("mode " + m.getMode() + ", usable " + AudioManager.class.getMethod("isPstnCallAudioInterceptable").invoke(m));
-        if (!probe && m.getMode() != AudioManager.MODE_IN_CALL) { log("FAIL no call is active"); System.exit(3); }
+        if (!probe) {
+            // Started while the phone is still dialing. The mode can change in the first second, so wait until it holds.
+            int mode = 0, held = 0;
+            for (int i = 0; i < 60 && held < 8; i++) { Thread.sleep(100); int now = m.getMode(); held = now == mode && now >= 2 ? held + 1 : 0; mode = now; }
+            // A Wi-Fi call goes through another sound path, where speaking has not been shown to work.
+            if (mode == AudioManager.MODE_IN_COMMUNICATION) { log("FAIL WIFI-CALL"); System.exit(5); }
+            if (mode != AudioManager.MODE_IN_CALL) { log("FAIL no call, mode " + mode); System.exit(3); }
+        }
         AudioRecord in = null; AudioTrack out = null;
         try { in = hear(c); log("hear: state " + in.getState()); } catch (Throwable e) { log("hear FAIL " + root(e)); }
         try { out = speak(c); log("speak: state " + out.getState()); } catch (Throwable e) { log("speak FAIL " + root(e)); }

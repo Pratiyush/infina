@@ -51,27 +51,34 @@ class Phone:
         return max((int(x) for x in s), default=0)  # 0 idle, 1 active, 3 dialing, 4 ringing there
 
     def connect(self):
+        """Dials, and makes sure the sound works while it is still ringing. If not, hangs up before anyone answers."""
         if self.state(): raise SystemExit("The phone is already in a call")
-        self.sh("am", "start", "-a", "android.intent.action.CALL", "-d", "tel:" + self.number)
-        start, began = time.time(), False
-        while time.time() - start < 45:
-            st = self.state()
-            if st == 1: break
-            if st: began = True
-            elif began or time.time() - start > 15: return "nobody answered, or the call was declined"
-            time.sleep(0.4)
-        else: return "nobody answered in 45 seconds"
+        self.sh("am", "start", "-a", "android.intent.action.CALL", "-d", self.number if self.number == "voicemail:" else "tel:" + self.number)
+        start = time.time()
+        while not self.state():
+            if time.time() - start > 12: return "the phone did not start the call"
+            time.sleep(0.15)
         self.p = subprocess.Popen(["adb", "shell", "-T", "CLASSPATH=/data/local/tmp/infina-call.jar app_process / CallAudio run"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        ready = threading.Event()
+        ready, wifi = threading.Event(), threading.Event()
         def logs():
             for l in self.p.stderr:
                 print("  phone:", l.decode(errors="replace").strip())
                 if b"READY" in l: ready.set()
+                if b"WIFI-CALL" in l: wifi.set()
         def sound():
             while (b := self.p.stdout.read(FRAME)): self.heard.put(b)
             self.ended.set()
         threading.Thread(target=logs, daemon=True).start(); threading.Thread(target=sound, daemon=True).start()
-        return None if ready.wait(8) else "the phone did not open the call audio"
+        while not ready.is_set():
+            if wifi.is_set(): return "stopped before anyone could answer: this was a Wi-Fi call. Turn off Wi-Fi calling and try again"
+            if self.p.poll() is not None or time.time() - start > 20: return "stopped before anyone could answer: the phone did not open the call sound"
+            time.sleep(0.1)
+        while (st := self.state()) != 1:
+            if st == 0: return "nobody answered, or the call was declined"
+            if time.time() - start > 50: return "nobody answered in 50 seconds"
+            time.sleep(0.3)
+        while not self.heard.empty(): self.heard.get_nowait()
+        return None
 
     def say(self, pcm):
         for i in range(0, len(pcm), FRAME * 10):
@@ -120,9 +127,25 @@ def listen(line, longest, patience):
     return b"".join(out) if spoken >= 10 else b""
 
 
+def check_voicemail(o):
+    """No person involved: hears the greeting of the user's own mailbox and leaves one line there."""
+    import mlx_whisper
+    line = Phone("voicemail:")
+    try:
+        problem = line.connect()
+        if problem: print("RESULT:", problem); return
+        pcm = listen(line, 9, 1.2); loud = max((level(pcm[i:i + FRAME]) for i in range(0, len(pcm), FRAME)), default=0)
+        said = mlx_whisper.transcribe(np.frombuffer(pcm, np.int16).astype(np.float32) / 32768, path_or_hf_repo=MODEL, condition_on_previous_text=False)["text"].strip() if pcm else ""
+        print(f"hearing: {'works' if said else 'nothing heard'} (loudest {loud:.0f})", said[:120])
+        line.say(read_wav(o.lines / o.lang / "hello.wav")); time.sleep(1)
+        print("RESULT: one line was spoken. Listen to your voicemail: if the voice is there, speaking works")
+    finally: line.hang_up()
+
+
 def main():
     a = argparse.ArgumentParser(); a.add_argument("--lang", required=True); a.add_argument("--lines", type=pathlib.Path, required=True); a.add_argument("--out", type=pathlib.Path, required=True)
-    a.add_argument("--number"); a.add_argument("--confirmed", action="store_true"); a.add_argument("--simulate", nargs="+"); o = a.parse_args()
+    a.add_argument("--number"); a.add_argument("--confirmed", action="store_true"); a.add_argument("--simulate", nargs="+"); a.add_argument("--check-voicemail", action="store_true", help="call your own voicemail to test the sound both ways"); o = a.parse_args()
+    if o.check_voicemail: return check_voicemail(o)
     if not o.simulate and not (o.number and o.confirmed): sys.exit("A real call needs --number, and --confirmed after the user has approved the number and the words")
     if o.number and not re.fullmatch(r"\+[1-9]\d{6,14}", o.number.replace(" ", "")): sys.exit("Write the number with its country code, such as +49...")
     lines = {n: read_wav(o.lines / o.lang / f"{n}.wav") for n in ("hello", "again", "ask", "no", "bye")}
