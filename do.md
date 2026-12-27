@@ -18,7 +18,7 @@ Everything asked for or suggested, in one place. New ideas go at the bottom of "
 - [ ] Call helper skill: finds the number and opening hours, writes what to say in German, English or Hindi, puts the number in the dialler
 - [ ] An even more natural voice, as an optional download, for German, English and Hindi
 - [ ] Answer incoming messages from the bar or the parrot, after the user approves the text (needs notification access)
-- [ ] Calls on your own SIM card, beta and GitHub version only. The owner's phone passed the first check (`tools/call-check`). Says it is an AI, asks before recording, reports the answer. The user approves the number and the words before every call
+- [ ] Calls on your own SIM card, beta and GitHub version only. The owner's phone passed the first check (`tools/call/check.sh`). Says it is an AI, asks before recording, reports the answer. The user approves the number and the words before every call
 - [ ] The same through an internet phone service, for phones where that does not work. Costs money per minute
 - [ ] Agents that tap inside other apps. GitHub version only, with approval before anything is sent
 

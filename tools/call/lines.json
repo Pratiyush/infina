@@ -1,0 +1,20 @@
+{
+ "en": {"voice": "kokoro:a:af_heart",
+  "hello": "Hello! This is an A I agent, calling on behalf of {who}. I have one short question. Is it okay if I record your answer?",
+  "again": "Sorry, I did not understand. Is it okay if I record your answer? Please say yes, or no.",
+  "ask": "Thank you! {who} would like to know: where are you right now?",
+  "no": "No problem. I am not recording anything. Goodbye!",
+  "bye": "Thank you. I will tell {who}. Goodbye!"},
+ "de": {"voice": "chatterbox:de",
+  "hello": "Hallo! Hier spricht ein künstlicher Assistent, eine Ka I, im Auftrag von {who}. Ich habe nur eine kurze Frage. Darf ich deine Antwort aufnehmen?",
+  "again": "Entschuldigung, das habe ich nicht verstanden. Darf ich deine Antwort aufnehmen? Bitte sag ja oder nein.",
+  "ask": "Vielen Dank! {who} möchte wissen: Wo bist du gerade?",
+  "no": "Kein Problem. Ich nehme nichts auf. Tschüss!",
+  "bye": "Danke schön. Ich sage {who} Bescheid. Tschüss!"},
+ "hi": {"voice": "kokoro:h:hf_alpha",
+  "hello": "नमस्ते! मैं एक ए आई एजेंट हूँ, और {who} की तरफ़ से कॉल कर रही हूँ। मेरा बस एक छोटा सा सवाल है। क्या मैं आपका जवाब रिकॉर्ड कर सकती हूँ?",
+  "again": "माफ़ कीजिए, मैं समझ नहीं पाई। क्या मैं आपका जवाब रिकॉर्ड कर सकती हूँ? कृपया हाँ या नहीं बोलिए।",
+  "ask": "धन्यवाद! {who} जानना चाहते हैं: आप अभी कहाँ हैं?",
+  "no": "कोई बात नहीं। मैं कुछ भी रिकॉर्ड नहीं कर रही हूँ। नमस्ते!",
+  "bye": "शुक्रिया। मैं {who} को बता दूँगी। नमस्ते!"}
+}
