@@ -9,7 +9,7 @@ import java.io.*;
  * Carries the sound of the current SIM call over standard input and output, for `caller.py` on the computer.
  * Runs with debugging access (adb shell), because Android gives call audio to nobody else. It dials nothing
  * and stores nothing. Sound is 16 kHz, one channel, 16 bit. Log lines go to standard error.
- * Usage: CallAudio probe | run
+ * Usage: CallAudio probe | run | sent. With `sent`, standard output carries what this phone sends into the call, to check speaking.
  */
 public class CallAudio {
     static final int RATE = 16000, FRAME = RATE / 50 * 2;
@@ -32,6 +32,10 @@ public class CallAudio {
         b.getClass().getMethod("setAudioAttributes", AudioAttributes.class).invoke(b, a.build());
         call(b, "setCallRedirectionMode", 1); // CALL_REDIRECT_PSTN
         return b.build();
+    }
+    static AudioRecord sent(Context c) throws Exception {
+        return new AudioRecord.Builder().setContext(c).setAudioSource(MediaRecorder.AudioSource.VOICE_UPLINK)
+            .setAudioFormat(new AudioFormat.Builder().setSampleRate(RATE).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_IN_MONO).build()).setBufferSizeInBytes(FRAME * 20).build();
     }
     static AudioTrack speak(Context c) throws Exception {
         AudioAttributes.Builder a = new AudioAttributes.Builder().setContentType(AudioAttributes.CONTENT_TYPE_SPEECH);
@@ -59,7 +63,8 @@ public class CallAudio {
             if (mode != AudioManager.MODE_IN_CALL) { log("FAIL no call, mode " + mode); System.exit(3); }
         }
         AudioRecord in = null; AudioTrack out = null;
-        try { in = hear(c); log("hear: state " + in.getState()); } catch (Throwable e) { log("hear FAIL " + root(e)); }
+        boolean sent = args.length > 0 && args[0].equals("sent");
+        try { in = sent ? sent(c) : hear(c); log("hear: state " + in.getState()); } catch (Throwable e) { log("hear FAIL " + root(e)); }
         try { out = speak(c); log("speak: state " + out.getState()); } catch (Throwable e) { log("speak FAIL " + root(e)); }
         if (probe) { if (in != null) in.release(); if (out != null) out.release(); System.exit(in != null && out != null ? 0 : 4); }
         if (in == null || out == null) System.exit(4);

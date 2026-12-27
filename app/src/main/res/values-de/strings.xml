@@ -61,6 +61,13 @@
     <string name="reach_failed">Das hat auf diesem Telefon nicht funktioniert.</string>
     <string name="reach_not_sent">Die Nachricht an %1$s konnte nicht gesendet werden.</string>
     <string name="reach_permission">Android hat das nicht erlaubt. Öffne Infina in den Telefoneinstellungen, tippe auf die drei Punkte, dann auf „Eingeschränkte Einstellungen zulassen“ und versuche es erneut.</string>
+    <string name="start_where">Wo soll %1$s arbeiten?</string>
+    <string name="start_agent">Ihr Agent</string>
+    <string name="start_folder">Ordnername</string>
+    <string name="start_empty">Geben Sie einen Namen mit Buchstaben oder Zahlen ein.</string>
+    <string name="start_new">Erstellt einen neuen Ordner: %1$s</string>
+    <string name="start_existing">Öffnet den bereits vorhandenen Ordner: %1$s</string>
+    <string name="start_or">Oder wählen Sie einen vorhandenen:</string>
     <string name="contacts_on">Kontakte für Agenten: an</string>
     <string name="contacts_off">Kontakte für Agenten: aus</string>
     <string name="contacts_note">Lässt Agenten einen Namen nach dem anderen nachschauen. Das Ergebnis geht an das Unternehmen hinter dem Agenten.</string>

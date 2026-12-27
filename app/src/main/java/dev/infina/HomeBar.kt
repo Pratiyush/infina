@@ -168,8 +168,12 @@ internal class Results(
             actions.isNotEmpty() -> actions[0].run()
         }
     }
-    /** Carries on with the default agent where the user last worked, or starts a new conversation there. */
-    fun ask(new: Boolean = false) { val text = query.trim(); activity.inTerminal { it.app.sessions.openAgent(it.app.linux.existingProject(it.app.ui.lastProject), if (new) "--prompt" else "--send", text) } }
+    /** Carries on with the default agent where the user last worked, or starts a new conversation in a folder the user chooses. */
+    fun ask(new: Boolean = false) {
+        val text = query.trim()
+        if (new) { activity.closeDrawer(); activity.app.ui.starting = AgentStart(null, text) }
+        else activity.inTerminal { it.app.sessions.openAgent(it.app.linux.existingProject(it.app.ui.lastProject), "--send", text) }
+    }
     fun open(a: AppEntry) { activity.closeDrawer(); activity.app.launcher.start(a) }
 }
 

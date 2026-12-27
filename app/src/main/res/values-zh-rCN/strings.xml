@@ -61,6 +61,13 @@
     <string name="reach_failed">此功能在此手机上不可用。</string>
     <string name="reach_not_sent">无法向 %1$s 发送消息。</string>
     <string name="reach_permission">Android 未允许此操作。请在手机设置中打开 Infina，点击三点菜单，选择“允许受限设置”，然后重试。</string>
+    <string name="start_where">%1$s 从哪里开始工作？</string>
+    <string name="start_agent">你的代理</string>
+    <string name="start_folder">文件夹名称</string>
+    <string name="start_empty">输入包含字母或数字的名称。</string>
+    <string name="start_new">创建新文件夹：%1$s</string>
+    <string name="start_existing">打开你已有的文件夹：%1$s</string>
+    <string name="start_or">或选择一个已有的：</string>
     <string name="contacts_on">智能体联系人：已开启</string>
     <string name="contacts_off">智能体联系人：已关闭</string>
     <string name="contacts_note">允许智能体逐个查询联系人。查询结果将同步至智能体所属公司。</string>

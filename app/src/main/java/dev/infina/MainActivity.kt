@@ -45,6 +45,7 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(Palette.theme.isLight) { styleBars() }
             InfinaScreen(this, app)
             AskDialog(app)
+            StartDialog(app) { s, folder -> app.ui.panel = null; app.sessions.openAgent(folder, *agentOptions(s)) }
         }
     }
 
@@ -150,7 +151,9 @@ class MainActivity : ComponentActivity() {
     fun startAgent() {
         if (!app.linux.agentReady()) { app.ui.panel = Panel.Agents; return }
         app.ui.panel = null
-        app.sessions.openAgent(app.linux.existingProject(app.ui.lastProject))
+        // One that is already open is shown. A new one needs a folder first.
+        val open = app.running.firstOrNull { (_, programs) -> programs.any { it in AGENT_IDS } }?.first
+        if (open != null) app.sessions.openAgent(open) else app.ui.starting = AgentStart(null)
     }
 
     /** The agent that slides down over whatever is open. */

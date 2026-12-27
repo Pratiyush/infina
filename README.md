@@ -50,7 +50,7 @@ python3 rootfs/build-image.py layer.tgz app/src/main/assets/debian.tgz
 
 ## Help
 
-Fix a translation, add a parrot line, share a theme. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+Fix a translation, add a parrot line, share a theme. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Working with a coding agent? It should read [AGENTS.md](AGENTS.md). [All features](docs/features.md) · [To do](do.md)
 
 ## Licence
 

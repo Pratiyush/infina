@@ -145,6 +145,7 @@ private fun KeyRow(client: TerminalInput, height: Dp, inProject: Boolean) {
         Key("↓", "Down", m, repeat = true, onPress = arrow(KeyEvent.KEYCODE_DPAD_DOWN))
         Key("↑", "Up", m, repeat = true, onPress = arrow(KeyEvent.KEYCODE_DPAD_UP))
         Key("→", "Right", m, repeat = true, onPress = arrow(KeyEvent.KEYCODE_DPAD_RIGHT))
+        Key("⏎", "Enter", m) { client.send(KeyEvent.KEYCODE_ENTER) }
         for (c in listOf("/", "-", "|", "~")) Key(c, c, m) { client.type(c) }
         Key("paste", stringResource(R.string.paste), m) { client.paste() }
     } else Column(Modifier.fillMaxWidth().background(Palette.bar).padding(2.dp)) {
@@ -154,10 +155,11 @@ private fun KeyRow(client: TerminalInput, height: Dp, inProject: Boolean) {
             if (inProject) Key("pane", stringResource(R.string.next_pane), m) { client.write("\u0000o") } else Key("~", "~", m) { client.type("~") }
             Key("/", "/", m) { client.type("/") }
             Key("|", "|", m) { client.type("|") }
-            Key("-", "-", m) { client.type("-") }
             Key("home", "Home", m) { client.send(KeyEvent.KEYCODE_MOVE_HOME) }
-            Key("↑", "Up", m, repeat = true, onPress = arrow(KeyEvent.KEYCODE_DPAD_UP))
             Key("end", "End", m) { client.send(KeyEvent.KEYCODE_MOVE_END) }
+            Key("↑", "Up", m, repeat = true, onPress = arrow(KeyEvent.KEYCODE_DPAD_UP))
+            // Right beside the arrows: agents ask to choose with the arrows and confirm.
+            Key("⏎", "Enter", m) { client.send(KeyEvent.KEYCODE_ENTER) }
         }
         Row(Modifier.fillMaxWidth().height(46.dp)) {
             val m = Modifier.weight(1f)

@@ -55,7 +55,7 @@ internal fun AgentsView(activity: MainActivity, app: InfinaApp) {
                 } else {
                     UsageLines(d.usage.filter { it.agent == a.id })
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        MainButton(stringResource(R.string.start)) { start(a.id, emptyArray()) }
+                        MainButton(stringResource(R.string.start)) { app.running.firstOrNull { a.id in it.second }?.let { app.ui.panel = null; app.sessions.openAgent(it.first, "--agent", a.id) } ?: run { app.ui.starting = AgentStart(a.id) } }
                         TextButton(stringResource(R.string.continue_last)) { start(a.id, arrayOf("--continue")) }
                         if (!a.isDefault) TextButton(stringResource(R.string.make_default), Palette.dim) { pick = a.id }
                     }

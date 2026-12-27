@@ -904,6 +904,34 @@
 "e4bb9f1ece",
 "Start"
 ],
+"start_agent": [
+"bb00a1931d",
+"Ihr Agent"
+],
+"start_empty": [
+"60929f9545",
+"Geben Sie einen Namen mit Buchstaben oder Zahlen ein."
+],
+"start_existing": [
+"1ebbc5e39f",
+"Öffnet den bereits vorhandenen Ordner: %1$s"
+],
+"start_folder": [
+"14d34edf50",
+"Ordnername"
+],
+"start_new": [
+"6e8647f197",
+"Erstellt einen neuen Ordner: %1$s"
+],
+"start_or": [
+"3b0533bb5f",
+"Oder wählen Sie einen vorhandenen:"
+],
+"start_where": [
+"4115879775",
+"Wo soll %1$s arbeiten?"
+],
 "status_cpu": [
 "54aac653f0",
 "Prozessor"
@@ -1973,6 +2001,34 @@
 "start": [
 "e4bb9f1ece",
 "Iniciar"
+],
+"start_agent": [
+"bb00a1931d",
+"su agente"
+],
+"start_empty": [
+"60929f9545",
+"Escriba un nombre con letras o números."
+],
+"start_existing": [
+"1ebbc5e39f",
+"Abre la carpeta que ya tiene: %1$s"
+],
+"start_folder": [
+"14d34edf50",
+"Nombre de la carpeta"
+],
+"start_new": [
+"6e8647f197",
+"Crea una nueva carpeta: %1$s"
+],
+"start_or": [
+"3b0533bb5f",
+"O elija una que tenga:"
+],
+"start_where": [
+"4115879775",
+"¿Dónde quiere trabajar %1$s?"
 ],
 "status_cpu": [
 "54aac653f0",
@@ -3044,6 +3100,34 @@
 "e4bb9f1ece",
 "Démarrer"
 ],
+"start_agent": [
+"bb00a1931d",
+"votre agent"
+],
+"start_empty": [
+"60929f9545",
+"Tapez un nom avec des lettres ou des chiffres."
+],
+"start_existing": [
+"1ebbc5e39f",
+"Ouvre le dossier que vous avez déjà : %1$s"
+],
+"start_folder": [
+"14d34edf50",
+"Nom du dossier"
+],
+"start_new": [
+"6e8647f197",
+"Crée un nouveau dossier : %1$s"
+],
+"start_or": [
+"3b0533bb5f",
+"Ou choisissez-en un existant :"
+],
+"start_where": [
+"4115879775",
+"Où voulez-vous que %1$s travaille ?"
+],
 "status_cpu": [
 "54aac653f0",
 "Processeur"
@@ -4037,6 +4121,34 @@
 "start": [
 "e4bb9f1ece",
 "शुरू करें"
+],
+"start_agent": [
+"bb00a1931d",
+"आपका एजेंट"
+],
+"start_empty": [
+"60929f9545",
+"अक्षरों या अंकों से नाम लिखें।"
+],
+"start_existing": [
+"1ebbc5e39f",
+"मौजूदा फ़ोल्डर खुलेगा: %1$s"
+],
+"start_folder": [
+"14d34edf50",
+"फ़ोल्डर का नाम"
+],
+"start_new": [
+"6e8647f197",
+"नया फ़ोल्डर बनेगा: %1$s"
+],
+"start_or": [
+"3b0533bb5f",
+"या मौजूदा में से चुनें:"
+],
+"start_where": [
+"4115879775",
+"%1$s कहाँ काम करे?"
 ],
 "status_cpu": [
 "54aac653f0",
@@ -5099,6 +5211,34 @@
 "start": [
 "e4bb9f1ece",
 "Iniciar"
+],
+"start_agent": [
+"bb00a1931d",
+"seu agente"
+],
+"start_empty": [
+"60929f9545",
+"Digite um nome com letras ou números."
+],
+"start_existing": [
+"1ebbc5e39f",
+"Abre a pasta que você já tem: %1$s"
+],
+"start_folder": [
+"14d34edf50",
+"Nome da pasta"
+],
+"start_new": [
+"6e8647f197",
+"Cria uma nova pasta: %1$s"
+],
+"start_or": [
+"3b0533bb5f",
+"Ou escolha uma que você tem:"
+],
+"start_where": [
+"4115879775",
+"Onde %1$s deve trabalhar?"
 ],
 "status_cpu": [
 "54aac653f0",
@@ -6189,6 +6329,34 @@
 "start": [
 "e4bb9f1ece",
 "开始"
+],
+"start_agent": [
+"bb00a1931d",
+"你的代理"
+],
+"start_empty": [
+"60929f9545",
+"输入包含字母或数字的名称。"
+],
+"start_existing": [
+"1ebbc5e39f",
+"打开你已有的文件夹：%1$s"
+],
+"start_folder": [
+"14d34edf50",
+"文件夹名称"
+],
+"start_new": [
+"6e8647f197",
+"创建新文件夹：%1$s"
+],
+"start_or": [
+"3b0533bb5f",
+"或选择一个已有的："
+],
+"start_where": [
+"4115879775",
+"%1$s 从哪里开始工作？"
 ],
 "status_cpu": [
 "54aac653f0",

@@ -15,6 +15,8 @@ class UiState(context: Context) {
     /** What the home screen asked for. Done once the terminal screen is showing and Linux is ready. */
     var pending: ((MainActivity) -> Unit)? = null
     var panel by mutableStateOf<Panel?>(null)
+    /** An agent waiting for the user to choose its folder. */
+    var starting by mutableStateOf<AgentStart?>(null)
     /** Where one tap starts an agent: the last project opened, or a scratch folder. */
     var lastProject: String
         get() = prefs.getString("project", null) ?: "scratch"

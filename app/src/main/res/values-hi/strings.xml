@@ -60,6 +60,13 @@
     <string name="reach_failed">इस फ़ोन पर यह नहीं हो पाया।</string>
     <string name="reach_not_sent">%1$s को संदेश नहीं भेजा जा सका।</string>
     <string name="reach_permission">Android ने अनुमति नहीं दी। फ़ोन सेटिंग में Infina खोलें, तीन बिंदु दबाएँ, Allow restricted settings चुनें और फिर कोशिश करें।</string>
+    <string name="start_where">%1$s कहाँ काम करे?</string>
+    <string name="start_agent">आपका एजेंट</string>
+    <string name="start_folder">फ़ोल्डर का नाम</string>
+    <string name="start_empty">अक्षरों या अंकों से नाम लिखें।</string>
+    <string name="start_new">नया फ़ोल्डर बनेगा: %1$s</string>
+    <string name="start_existing">मौजूदा फ़ोल्डर खुलेगा: %1$s</string>
+    <string name="start_or">या मौजूदा में से चुनें:</string>
     <string name="contacts_on">एजेंट के लिए संपर्क: चालू</string>
     <string name="contacts_off">एजेंट के लिए संपर्क: बंद</string>
     <string name="contacts_note">एजेंट एक बार में एक नाम खोज सकते हैं। जो मिलता है वह एजेंट बनाने वाली कंपनी तक जाता है।</string>

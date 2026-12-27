@@ -41,7 +41,8 @@ def level(frame):
 
 class Phone:
     """The live call, through adb."""
-    def __init__(self, number):
+    def __init__(self, number, mode="run"):
+        self.mode = mode
         self.number, self.p, self.heard, self.ended = number, None, queue.Queue(), threading.Event()
 
     def sh(self, *a): return subprocess.run(["adb", "shell", *a], capture_output=True, text=True, timeout=20).stdout
@@ -58,7 +59,7 @@ class Phone:
         while not self.state():
             if time.time() - start > 12: return "the phone did not start the call"
             time.sleep(0.15)
-        self.p = subprocess.Popen(["adb", "shell", "-T", "CLASSPATH=/data/local/tmp/infina-call.jar app_process / CallAudio run"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        self.p = subprocess.Popen(["adb", "shell", "-T", "CLASSPATH=/data/local/tmp/infina-call.jar app_process / CallAudio " + self.mode], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         ready, wifi = threading.Event(), threading.Event()
         def logs():
             for l in self.p.stderr:
@@ -127,6 +128,30 @@ def listen(line, longest, patience):
     return b"".join(out) if spoken >= 10 else b""
 
 
+def check_speaking(o):
+    """Calls the user's own mailbox and records, in memory, what the phone sends into the call while the AI speaks."""
+    import mlx_whisper
+    line = Phone("voicemail:", "sent")
+    try:
+        problem = line.connect()
+        if problem: print("RESULT:", problem); return
+        time.sleep(2)
+        while not line.heard.empty(): line.heard.get_nowait()
+        pcm = read_wav(o.lines / o.lang / "hello.wav"); got = []
+        stop = threading.Event()
+        def collect():
+            while not stop.is_set():
+                f = line.frame()
+                if f: got.append(f)
+        t = threading.Thread(target=collect, daemon=True); t.start()
+        for i in range(0, len(pcm), FRAME * 10): line.p.stdin.write(pcm[i:i + FRAME * 10].ljust(FRAME * 10, b"\0")); line.p.stdin.flush(); time.sleep(0.19)
+        time.sleep(1.2); stop.set(); t.join(1)
+        x = np.frombuffer(b"".join(got), np.int16).astype(np.float32) / 32768
+        said = mlx_whisper.transcribe(x, path_or_hf_repo=MODEL, condition_on_previous_text=False, language=o.lang)["text"].strip() if len(x) else ""
+        print(f"sent into the call: {len(x) / RATE:.1f} s, loudest {max((level(f) for f in got), default=0):.0f}"); print("RESULT: understood from it:", said or "nothing")
+    finally: line.hang_up()
+
+
 def check_voicemail(o):
     """No person involved: hears the greeting of the user's own mailbox and leaves one line there."""
     import mlx_whisper
@@ -144,8 +169,9 @@ def check_voicemail(o):
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument("--lang", required=True); a.add_argument("--lines", type=pathlib.Path, required=True); a.add_argument("--out", type=pathlib.Path, required=True)
-    a.add_argument("--number"); a.add_argument("--confirmed", action="store_true"); a.add_argument("--simulate", nargs="+"); a.add_argument("--check-voicemail", action="store_true", help="call your own voicemail to test the sound both ways"); o = a.parse_args()
+    a.add_argument("--number"); a.add_argument("--confirmed", action="store_true"); a.add_argument("--simulate", nargs="+"); a.add_argument("--check-speaking", action="store_true"); a.add_argument("--check-voicemail", action="store_true", help="call your own voicemail to test the sound both ways"); o = a.parse_args()
     if o.check_voicemail: return check_voicemail(o)
+    if o.check_speaking: return check_speaking(o)
     if not o.simulate and not (o.number and o.confirmed): sys.exit("A real call needs --number, and --confirmed after the user has approved the number and the words")
     if o.number and not re.fullmatch(r"\+[1-9]\d{6,14}", o.number.replace(" ", "")): sys.exit("Write the number with its country code, such as +49...")
     lines = {n: read_wav(o.lines / o.lang / f"{n}.wav") for n in ("hello", "again", "ask", "no", "bye")}

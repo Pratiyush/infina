@@ -72,6 +72,7 @@ class HomeActivity : ComponentActivity() {
             }
             CompositionLocalProvider(LocalMotion provides (visits >= 0 && ValueAnimator.areAnimatorsEnabled())) { HomeScreen(this) }
             AskDialog(app)
+            StartDialog(app) { s, folder -> inTerminal { it.app.sessions.openAgent(folder, *agentOptions(s)) } }
         }
     }
 

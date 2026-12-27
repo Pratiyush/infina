@@ -61,6 +61,13 @@
     <string name="reach_failed">Cela ne fonctionne pas sur ce téléphone.</string>
     <string name="reach_not_sent">Le message à %1$s n\'a pas pu être envoyé.</string>
     <string name="reach_permission">Android a refusé l\'accès. Ouvrez les paramètres du téléphone, lancez Infina, appuyez sur les trois points, puis Autoriser les paramètres restreints, et réessayez.</string>
+    <string name="start_where">Où voulez-vous que %1$s travaille ?</string>
+    <string name="start_agent">votre agent</string>
+    <string name="start_folder">Nom du dossier</string>
+    <string name="start_empty">Tapez un nom avec des lettres ou des chiffres.</string>
+    <string name="start_new">Crée un nouveau dossier : %1$s</string>
+    <string name="start_existing">Ouvre le dossier que vous avez déjà : %1$s</string>
+    <string name="start_or">Ou choisissez-en un existant :</string>
     <string name="contacts_on">Contacts des agents : activés</string>
     <string name="contacts_off">Contacts des agents : désactivés</string>
     <string name="contacts_note">Permet aux agents de rechercher un nom à la fois. Ce qu\'ils trouvent est envoyé à l\'entreprise derrière l\'agent.</string>

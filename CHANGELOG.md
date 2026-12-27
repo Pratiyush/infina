@@ -2,6 +2,12 @@
 
 What each version brought, newest first. Versions before 0.8.0 were private builds.
 
+## 0.9.2 - 2026-12-27 · Where to work
+
+**New**
+- Starting an agent asks which folder it should work in. Infina suggests a good name from your task, you can change it, or choose a folder you have.
+- An Enter key right beside the arrow keys.
+
 ## 0.9.1 - 2026-12-27 · Reach people
 
 **New**

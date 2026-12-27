@@ -61,6 +61,13 @@
     <string name="reach_failed">Eso no funcionó en este teléfono.</string>
     <string name="reach_not_sent">No se pudo enviar el mensaje a %1$s.</string>
     <string name="reach_permission">Android no lo permitió. Abre Infina en la configuración del teléfono, toca los tres puntos, luego Permite configuraciones restringidas y vuelve a intentarlo.</string>
+    <string name="start_where">¿Dónde quiere trabajar %1$s?</string>
+    <string name="start_agent">su agente</string>
+    <string name="start_folder">Nombre de la carpeta</string>
+    <string name="start_empty">Escriba un nombre con letras o números.</string>
+    <string name="start_new">Crea una nueva carpeta: %1$s</string>
+    <string name="start_existing">Abre la carpeta que ya tiene: %1$s</string>
+    <string name="start_or">O elija una que tenga:</string>
     <string name="contacts_on">Contactos para agentes: activados</string>
     <string name="contacts_off">Contactos para agentes: desactivados</string>
     <string name="contacts_note">Permite a los agentes buscar un nombre a la vez. Lo que encuentren se envía a la empresa detrás del agente.</string>

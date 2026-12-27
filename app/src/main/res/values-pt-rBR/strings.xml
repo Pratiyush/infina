@@ -61,6 +61,13 @@
     <string name="reach_failed">Isso não funcionou neste celular.</string>
     <string name="reach_not_sent">A mensagem para %1$s não pôde ser enviada.</string>
     <string name="reach_permission">O Android não permitiu. Abra as configurações do celular, toque em Infina, nos três pontinhos, depois em Permitir configurações restritas e tente novamente.</string>
+    <string name="start_where">Onde %1$s deve trabalhar?</string>
+    <string name="start_agent">seu agente</string>
+    <string name="start_folder">Nome da pasta</string>
+    <string name="start_empty">Digite um nome com letras ou números.</string>
+    <string name="start_new">Cria uma nova pasta: %1$s</string>
+    <string name="start_existing">Abre a pasta que você já tem: %1$s</string>
+    <string name="start_or">Ou escolha uma que você tem:</string>
     <string name="contacts_on">Contatos para agentes: ativado</string>
     <string name="contacts_off">Contatos para agentes: desativado</string>
     <string name="contacts_note">Permite que os agentes busquem um nome por vez. O que eles encontrarem vai para a empresa por trás do agente.</string>

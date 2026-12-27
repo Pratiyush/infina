@@ -269,7 +269,7 @@ internal fun DeckPage(activity: HomeActivity) {
                         }
                         if (where != null) TextButton(stringResource(if (sure == a.id) R.string.stop_sure else R.string.stop), Palette.danger) { stop(a.id, arrayOf("infina", "agent", "stop", a.id, where)) }
                         TextButton(stringResource(if (where != null) R.string.open else R.string.start)) {
-                            activity.inTerminal { it.app.sessions.openAgent(where ?: it.app.linux.existingProject(it.app.ui.lastProject), "--agent", a.id) }
+                            if (where != null) activity.inTerminal { it.app.sessions.openAgent(where, "--agent", a.id) } else app.ui.starting = AgentStart(a.id)
                         }
                     }
                 }
