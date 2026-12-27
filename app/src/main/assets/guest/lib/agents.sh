@@ -51,6 +51,8 @@ message_box() {
     claude) grep -qE '^❯ *($|Try ")' <<<"$screen" ;;
     codex) grep -qE '^› *($|Ask |Find and fix|Explain this|Summarize|Write tests|Implement|Improve|Run /|Use /)' <<<"$screen" ;;
     opencode) grep -q 'ctrl+p commands' <<<"$screen" && grep -qE '^ *┃ +[A-Z][A-Za-z]+ +·' <<<"$screen" && ! grep -qiE 'permission|allow once' <<<"$screen" ;;
+    # Its empty box sits between two lines, with this hint right below. All of it must be there.
+    agy) tr '\n' '~' <<<"$screen" | grep -qE '─{8,} *~> *~ *─{8,} *~ *\? for shortcuts' ;;
     *) return 1 ;;
   esac
 }

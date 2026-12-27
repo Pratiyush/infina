@@ -4,6 +4,7 @@ Everything asked for or suggested, in one place. New ideas go at the bottom of "
 
 ## Next
 
+- [ ] Antigravity: list every earlier conversation with its title, not only the latest
 - [ ] Ask "Continue where you left off?" when Infina comes back after Android closed it
 - [ ] Skills screen: see, turn on or off, remove
 - [ ] `infina skill add ADDRESS`: install from a link, showing what is inside and warning first

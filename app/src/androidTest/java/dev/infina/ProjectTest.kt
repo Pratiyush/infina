@@ -106,7 +106,11 @@ class ProjectTest {
         assertEquals("no", ready("codex", "Would you like to run this?\\n› 1. Yes, proceed\\n  2. No"))
         assertEquals("yes", ready("opencode", "  ┃\\n  ┃  Build · m mock\\n  tab agents  ctrl+p commands"))
         assertEquals("no", ready("opencode", "  ┃  Permission required\\n  ┃  Build · m mock\\n  ctrl+p commands"))
-        assertEquals("an agent we do not know", "no", ready("agy", "❯ "))
+        val line = "─".repeat(20)
+        assertEquals("yes", ready("agy", "Done\\n$line\\n> \\n$line\\n? for shortcuts      Gemini"))
+        assertEquals("no", ready("agy", "Allow this command?\\n> 1. Yes\\n  2. No\\n$line\\n? for shortcuts"))
+        assertEquals("half a message is there", "no", ready("agy", "$line\\n> rm\\n$line\\n? for shortcuts"))
+        assertEquals("an agent we do not know", "no", ready("other", "❯ "))
     }
 
     @Test fun stoppedProjectsAreOfferedAgain() {

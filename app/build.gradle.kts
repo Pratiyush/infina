@@ -10,7 +10,7 @@ android {
         applicationId = "dev.infina.app"
         minSdk = 30
         targetSdk = 36
-        versionCode = 13
+        versionCode = 14
         versionName = "0.9.0"
         ndk { abiFilters += "arm64-v8a" }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
