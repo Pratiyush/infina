@@ -29,6 +29,9 @@ sealed interface PhoneAction {
     /** Infina may not read contacts, so the user picks the person. */
     class Contact(val name: String) : PhoneAction
     object Clock : PhoneAction
+    /** Opens it written out. The user presses send. */
+    class Email(val to: String, val subject: String, val text: String) : PhoneAction
+    class Sms(val number: String, val text: String) : PhoneAction
 }
 
 private const val SPAN = """(\d{1,4}\s*(?:hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)(?:\s*(?:and\s*)?\d{1,2}\s*(?:minutes?|mins?|m|seconds?|secs?|s))?)"""
@@ -37,6 +40,9 @@ private val ADDRESS = Regex("""(?:https?://)?(?:localhost|(?:[a-z0-9-]+\.)+[a-z]
 val SETTINGS_PAGES = mapOf(
     "wifi" to Settings.ACTION_WIFI_SETTINGS, "bluetooth" to Settings.ACTION_BLUETOOTH_SETTINGS, "battery" to Intent.ACTION_POWER_USAGE_SUMMARY,
     "display" to Settings.ACTION_DISPLAY_SETTINGS, "sound" to Settings.ACTION_SOUND_SETTINGS, "storage" to Settings.ACTION_INTERNAL_STORAGE_SETTINGS, "phone" to Settings.ACTION_SETTINGS,
+    "network" to Settings.ACTION_WIRELESS_SETTINGS, "airplane" to Settings.ACTION_AIRPLANE_MODE_SETTINGS, "notifications" to "android.settings.NOTIFICATION_SETTINGS", "apps" to Settings.ACTION_APPLICATION_SETTINGS,
+    "location" to Settings.ACTION_LOCATION_SOURCE_SETTINGS, "security" to Settings.ACTION_SECURITY_SETTINGS, "accessibility" to Settings.ACTION_ACCESSIBILITY_SETTINGS,
+    "language" to Settings.ACTION_LOCALE_SETTINGS, "date" to Settings.ACTION_DATE_SETTINGS, "keyboard" to Settings.ACTION_INPUT_METHOD_SETTINGS,
 )
 
 /** A web address, or null. Only http and https, so nothing else on the phone can be started with it. */
@@ -102,6 +108,9 @@ fun <T> named(items: List<T>, name: String, label: (T) -> String): T? {
         ?: if (n.length >= 3) items.filter { label(it).lowercase().startsWith(n) || label(it).lowercase().replace(" ", "") == n.replace(" ", "") }.minByOrNull { label(it).length } else null
 }
 
+private val NUMBER = Regex("""[+\d][\d\s()/-]{2,20}""")
+private val EMAIL = Regex("""[^\s@,;?&<>]+@[^\s@,;?&<>]+\.[^\s@,;?&<>]+""")
+
 /** The same, from `infina phone`. Null when it is not understood. */
 fun parsePhoneCommand(args: List<String>): PhoneAction? {
     val rest = args.drop(1); val all = rest.joinToString(" ").trim()
@@ -113,7 +122,9 @@ fun parsePhoneCommand(args: List<String>): PhoneAction? {
         "open" -> webAddress(all)?.let { PhoneAction.Web(it) } ?: PhoneAction.App(all)
         "search" -> PhoneAction.Search(all)
         "map" -> PhoneAction.Map(all)
-        "dial" -> if (Regex("""[+\d][\d\s()/-]{2,20}""").matches(all)) PhoneAction.Dial(all) else null
+        "dial" -> if (NUMBER.matches(all)) PhoneAction.Dial(all) else null
+        "email" -> if (first.isEmpty() || EMAIL.matches(first)) PhoneAction.Email(first, rest.getOrElse(1) { "" }.take(300), rest.drop(2).joinToString(" ")) else null
+        "sms" -> if (NUMBER.matches(first)) PhoneAction.Sms(first, rest.drop(1).joinToString(" ")) else null
         "event" -> PhoneAction.Event(all.take(200))
         "share" -> PhoneAction.Share(all)
         "settings" -> if (first in SETTINGS_PAGES) PhoneAction.Page(first) else null
@@ -134,6 +145,8 @@ fun PhoneAction.run(app: InfinaApp, context: Context): String? {
         is PhoneAction.Dial -> Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", number, null)) to s(R.string.did_dial, number)
         is PhoneAction.Event -> Intent(Intent.ACTION_INSERT, CalendarContract.Events.CONTENT_URI).putExtra(CalendarContract.Events.TITLE, title) to s(R.string.did_event)
         is PhoneAction.Share -> Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null) to s(R.string.did_share)
+        is PhoneAction.Email -> Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + Uri.encode(to, "@"))).putExtra(Intent.EXTRA_SUBJECT, subject).putExtra(Intent.EXTRA_TEXT, text) to s(R.string.did_message)
+        is PhoneAction.Sms -> Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", number, null)).putExtra("sms_body", text) to s(R.string.did_message)
         is PhoneAction.Page -> Intent(SETTINGS_PAGES.getValue(name)) to s(R.string.did_open, name)
         is PhoneAction.Contact -> Intent(Intent.ACTION_VIEW, android.provider.ContactsContract.Contacts.CONTENT_URI) to s(R.string.did_contact, name)
         is PhoneAction.Clock -> Intent(AlarmClock.ACTION_SHOW_ALARMS) to s(R.string.did_clock)

@@ -18,3 +18,5 @@ tools/              Tests on a device, translations, parrot sprites
 - **Projects** live in a tmux server with its own PRoot, so they outlive their tab.
 - **Agents** are the makers' unmodified programs in a terminal. Plan usage comes from what they report, never from sign-in tokens.
 - **Phone requests** use fixed rules in `Phone.kt`. Each phrase is a line in `PhoneTest.kt`: add the phrase there first when one goes wrong. An unsure request goes to the agent.
+- **Skills** live once in `~/.agents/skills` (`~/.skills` for short), where Codex and OpenCode look by themselves. `skills_link` in `lib/skills.sh` links each one for Claude Code and Antigravity, whenever an agent starts or is installed.
+- **Messages from the home screen** are typed into a running agent only when its empty message box is on screen (`message_box` in `lib/agents.sh`).

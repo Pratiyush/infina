@@ -19,8 +19,8 @@ valid_name() { case "$1" in ''|.*|-*|*[!A-Za-z0-9._-]*) return 1 ;; esac; }
 running() { $TMUX_REAL has-session -t "=$(session_of "$1")" 2>/dev/null; }
 
 projects_list() {
-  mkdir -p "$PROJECTS"; local tsv= d n branch changes on a can
-  [ "$1" = --tsv ] && tsv=1
+  mkdir -p "$PROJECTS"; local tsv= d n branch changes on can past=
+  [ "$1" = --tsv ] && tsv=1 && past=$(conversations)
   for d in "$PROJECTS"/*/; do
     [ -d "$d" ] || continue; n=$(basename "$d"); branch= changes=0 on=0
     if [ -e "$d/.git" ] && [ -x /usr/bin/git ]; then
@@ -29,7 +29,7 @@ projects_list() {
     fi
     [ -x $TMUX_REAL ] && running "$n" && on=1
     if [ -n "$tsv" ]; then
-      can=; [ $on = 1 ] || for a in $(remembered "$n"); do has_conversation "$a" "$PROJECTS/$n" && can="$can${can:+,}$a"; done
+      can=; [ $on = 1 ] || can=$(awk -F'\t' -v p="$n" '$1==p && !seen[$2]++{printf "%s%s", c, $2; c=","}' <<<"$past")
       printf '%s\t%s\t%s\t%s\t%s\n' "$n" "$branch" "$changes" "$on" "$can"
     else printf '%s %-24s %s%s\n' "$([ $on = 1 ] && echo "${G}●${N}" || echo "${D}○${N}")" "$n" "${branch:-no git}" "$([ "$changes" -gt 0 ] && echo ", $changes changed")"; fi
   done
@@ -80,21 +80,18 @@ REMEMBER="$HOME/.local/state/infina/projects"
 remember() { mkdir -p "$REMEMBER"; local n="$1"; shift; echo "$*" > "$REMEMBER/$n"; }
 remembered() { local a; for a in $(cat "$REMEMBER/$1" 2>/dev/null); do is_agent "$a" && [ -e "/usr/local/bin/$a" ] && echo "$a"; done; }
 
-# Both agents keep conversations per folder. Checked first, because asking to continue when there is
-# nothing to continue is an error.
-has_conversation() {
-  case "$1" in
-    claude) ls "$(agent_home claude)"/projects/"$(sed 's/[^A-Za-z0-9]/-/g' <<<"$2")"/*.jsonl >/dev/null 2>&1 ;;
-    codex) find "$(agent_home codex)/sessions" -name '*.jsonl' -mtime -60 2>/dev/null | sort -r | head -200 |
-      while read -r f; do head -c 4000 "$f" | grep -qF "\"cwd\":\"$2\"" && { echo y; break; }; done | grep -q y ;;
-    agy) ls ~/.gemini/antigravity-cli/conversations/* ~/.antigravity/* >/dev/null 2>&1 ;;
-    opencode) ls ~/.local/share/opencode/*.db ~/.local/share/opencode/storage/session/* >/dev/null 2>&1 ;;
-  esac
-}
+# Earlier conversations, newest first: project, agent, id, time, first message. For one project or all.
+conversations() { [ -x /usr/local/bin/node ] && node --no-warnings /opt/infina/agents/conversations.js "$PROJECTS" "$@" 2>/dev/null; }
+valid_id() { [[ "$1" =~ ^[A-Za-z0-9_-]{6,80}$ ]]; }
+# The command that starts an agent, or that carries on conversation $2 with an optional message $3.
 agent_command() {
-  if [ -n "$3" ] && has_conversation "$1" "$2"; then case "$1" in claude) echo "claude --continue" ;; codex) echo "codex resume --last" ;; opencode) echo "opencode --continue" ;; agy) echo "agy --continue" ;; esac
-  else echo "$1"; fi
+  local q=; [ -z "$3" ] || q=" $(printf %q "$3")"
+  if [ -n "$2" ]; then case "$1" in
+      claude) echo "claude --resume $2$q" ;; codex) echo "codex resume $2$q" ;;
+      opencode) echo "opencode --session $2${q:+ --prompt$q}" ;; agy) echo "agy --conversation $2${q:+ -i$q}" ;; esac
+  else case "$1" in opencode) echo "opencode${q:+ --prompt$q}" ;; agy) echo "agy${q:+ -i$q}" ;; *) echo "$1$q" ;; esac; fi
 }
+latest_id() { conversations "$2" | awk -F'\t' -v a="$1" '$2==a{print $3; exit}'; }
 new_session() {
   tmux new-session -d -s "$(session_of "$1")" -c "$PROJECTS/$1" -x "$(tput cols 2>/dev/null || echo 80)" -y "$(tput lines 2>/dev/null || echo 24)" || die "tmux did not start"
 }
@@ -112,7 +109,7 @@ project_open() {
   if ! running "$name"; then
     new_session "$name"
     if [ $# -gt 0 ]; then
-      for a in "$@"; do cmds+=("$(agent_command "$a" "$dir" "$cont")"); done
+      for a in "$@"; do cmds+=("$(agent_command "$a" "$([ -z "$cont" ] || latest_id "$a" "$name")")"); done
       layout "$dir" "=$s:" "${cmds[@]}"; remember "$name" "$@"
     fi
   elif [ $# -gt 0 ]; then echo "$name is already running, so its layout was left alone."; fi

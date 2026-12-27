@@ -96,6 +96,19 @@ class ProjectTest {
         assertFalse("off", main { app.alerts.post("y") })
     }
 
+    /** A message must never be typed where it could answer a question, such as "Do you want to proceed?". */
+    @Test fun messagesNeverAnswerQuestions() {
+        fun ready(agent: String, screen: String) = app.linux.run("/bin/bash", "-c", ". /opt/infina/lib/agents.sh; printf '%b' \"\$1\" | message_box \"\$2\" && echo yes || echo no", "x", screen, agent).orEmpty().trim()
+        assertEquals("yes", ready("claude", "● Done\\n────\\n❯ \\n────\\n  auto mode on"))
+        assertEquals("no", ready("claude", " Do you want to proceed?\\n ❯ 1. Yes\\n   2. No\\n esc to cancel"))
+        assertEquals("half a message is there", "no", ready("claude", "────\\n❯ rm the\\n────"))
+        assertEquals("yes", ready("codex", "• Done\\n› Ask Codex to do anything\\n  m default"))
+        assertEquals("no", ready("codex", "Would you like to run this?\\n› 1. Yes, proceed\\n  2. No"))
+        assertEquals("yes", ready("opencode", "  ┃\\n  ┃  Build · m mock\\n  tab agents  ctrl+p commands"))
+        assertEquals("no", ready("opencode", "  ┃  Permission required\\n  ┃  Build · m mock\\n  ctrl+p commands"))
+        assertEquals("an agent we do not know", "no", ready("agy", "❯ "))
+    }
+
     @Test fun stoppedProjectsAreOfferedAgain() {
         assertEquals(setOf("zz-test"), main { app.ui.lastOpen })
         for (p in listOf(Panel.Projects, Panel.Agents, Panel.Files, Panel.System, Panel.Clean)) { main { app.ui.panel = p }; Thread.sleep(5000); shot("m3-$p") }

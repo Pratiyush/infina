@@ -1,9 +1,10 @@
 #!/bin/bash
-# Adds phone alerts for this session, and the Infina skill in the machine-wide skills folder.
+# Adds phone alerts for this session. Codex reads the shared skills in ~/.agents/skills by itself.
 # Your own Codex settings are not changed.
 real=/usr/local/bin/codex
 [ -e $real ] || { echo "Codex is not installed. Run: infina install codex" >&2; exit 127; }
 n=$(cat ~/.config/infina/accounts/codex.active 2>/dev/null); [ -n "$n" ] && [ -z "$CODEX_HOME" ] && export CODEX_HOME="$HOME/.config/infina/accounts/codex/$n"
-mkdir -p /etc/codex/skills && ln -sfn /opt/infina/agents/plugin/skills/infina /etc/codex/skills/infina
+rm -f /etc/codex/skills/infina # where 0.8 kept its one skill
+. /opt/infina/lib/skills.sh; skills_link
 case "$1" in ""|*" "*|resume) exec $real -c 'notify=["/opt/infina/agents/codex-notify.sh"]' "$@" ;; esac
 exec $real "$@"

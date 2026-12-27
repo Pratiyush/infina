@@ -2,6 +2,22 @@
 
 What each version brought, newest first. Versions before 0.8.0 were private builds.
 
+## 0.9.0 - 2026-12-27 · Pick up where you left off
+
+**New**
+- Earlier conversations open like a folder on the agent page. Tap one, and you are back in exactly that conversation.
+- Messages from the home screen, typed or spoken, go to your default agent and carry on the current conversation. "In a new conversation" starts fresh.
+- One skills folder, `~/.skills`, for all agents. A skill you add there works in Claude Code, Codex, OpenCode and Antigravity.
+- Five starter skills: phone, message, settings, infina, and one that makes new skills.
+- Agents can write an email or text message for you. You press send.
+- `infina agent conversations` and `infina skill`.
+
+**Safe by design**
+- A message from the home screen is never typed into an agent that is asking a question, so it cannot approve anything by accident. It is copied for you instead.
+
+**Fixed**
+- "Continue" could be offered for Antigravity and OpenCode in projects where they were never used.
+
 ## 0.8.1 - 2026-12-27 · Readable at the top
 
 **Fixed**

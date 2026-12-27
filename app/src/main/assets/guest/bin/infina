@@ -17,6 +17,9 @@ Infina: control this phone's Linux environment
   infina open NAME --continue [AGENT..]    Open it and carry on the last conversation
   infina agent [claude|codex] [--project NAME] [--continue]    Go to an agent, or start it
   infina agent prompt "TASK"       Start the default agent on a task
+  infina agent conversations [PROJECT]    Earlier conversations. Open one: infina agent AGENT --project NAME --resume ID
+  infina agent --send "TEXT"       Carry on with the default agent
+  infina skill [list|link]        Skills every agent can use, kept in ~/.skills
   infina agent account list|add|use|remove claude|codex NAME    Work and personal sign-ins
   infina agent stop AGENT PROJECT    End one agent. It can be resumed
   infina agent list | usage       Agents, and how much of each plan is left
@@ -39,6 +42,7 @@ Infina: control this phone's Linux environment
   infina update                   Linux, agents and themes together
   infina phone timer 10m [LABEL] | alarm 07:30 [LABEL] | open ADDRESS or APP | search TEXT
                map PLACE | dial NUMBER | event TITLE | share TEXT | settings wifi
+               email ADDRESS SUBJECT TEXT | sms NUMBER TEXT
   infina remind 20m|18:30 TEXT | list
   infina webapp add NAME ADDRESS | list | remove NAME
   infina pet say TEXT|name NAME|show|hide|talk|mute    The parrot on the home screen
@@ -68,6 +72,7 @@ case "$cmd" in
   running) . "$ROOT/lib/projects.sh"; running_list "$@" ;;
   open) . "$ROOT/lib/projects.sh"; project_open "$@" ;;
   agent) . "$ROOT/lib/agents.sh"; agent_cmd "$@" ;;
+  skill|skills) . "$ROOT/lib/projects.sh"; . "$ROOT/lib/skills.sh"; skill_cmd "$@" ;;
   default) [ "$1" = agent ] || { echo "usage: infina default agent [claude|codex]" >&2; exit 2; }
     shift; . "$ROOT/lib/agents.sh"; default_agent "$@" ;;
   stop) . "$ROOT/lib/projects.sh"; project_stop "$@" ;;

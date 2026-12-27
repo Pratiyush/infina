@@ -26,6 +26,13 @@ class Project(val name: String, val branch: String, val changes: Int, val runnin
 fun parseProjects(tsv: String) = tsv.lineSequence().map { it.split('\t') }.filter { it.size == 5 }
     .map { Project(it[0], it[1], it[2].trim().toIntOrNull() ?: 0, it[3] == "1", it[4].split(',').filter(String::isNotEmpty)) }.toList()
 
+/** An earlier conversation with an agent. [time] is in Unix seconds, [title] the first message or empty. */
+class Conversation(val project: String, val agent: String, val id: String, val time: Long, val title: String)
+
+/** Reads `infina agent conversations --tsv`, newest first. */
+fun parseConversations(tsv: String) = tsv.lineSequence().map { it.split('\t') }.filter { it.size == 5 && it[3].toLongOrNull() != null }
+    .map { Conversation(it[0], it[1], it[2], it[3].toLong(), if (it[4] == "-") "" else it[4]) }.toList()
+
 class Agent(val id: String, val installed: Boolean, val isDefault: Boolean)
 
 /** Reads `infina agent list --tsv`. */

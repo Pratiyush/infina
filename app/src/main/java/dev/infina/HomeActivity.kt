@@ -49,6 +49,8 @@ class HomeActivity : ComponentActivity() {
     val app get() = application as InfinaApp
     var query by mutableStateOf("")
     var drawer by mutableStateOf(false)
+    /** The text in the bar was just spoken, and is waiting to be acted on. */
+    var spoken by mutableStateOf(false)
     /** Raised each time the user returns home, to refresh what may have changed. */
     var visits by mutableIntStateOf(0)
         private set
@@ -97,9 +99,7 @@ class HomeActivity : ComponentActivity() {
         r.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.let { said ->
             query = said
             drawer = true
-            // Spoken requests run at once, without a second tap.
-            val done = if (parseReminder(said, System.currentTimeMillis()) == null) parsePhone(said)?.run(app, this) else null
-            if (done != null) { app.pet.hear(done); closeDrawer() }
+            spoken = true
         }
     }
     /** Android's own dictation, which asks for the microphone itself. */

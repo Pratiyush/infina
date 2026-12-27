@@ -85,6 +85,7 @@ tools_install() {
     if tool_install && installed; then dpkg_versions; echo "${G}$name $(tool_version) is ready.${N}"
     else echo "${R}$name did not install.${N} Run 'infina doctor' to look for the cause." >&2; failed=1; break; fi
   done
+  . /opt/infina/lib/skills.sh; skills_link # a new agent gets the shared skills at once
   return $failed
 }
 

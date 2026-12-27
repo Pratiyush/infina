@@ -177,6 +177,11 @@
     <string name="did_dial">%1$s डायलर में है। कॉल के लिए दबाएँ।</string>
     <string name="did_contact">%1$s को यहाँ चुनें। Infina आपके संपर्क नहीं पढ़ सकता।</string>
     <string name="did_clock">यहाँ घड़ी में लगाएँ।</string>
+    <string name="did_message">लिख दिया। देखकर भेजें दबाएँ।</string>
+    <string name="ask_new">नई बातचीत में</string>
+    <string name="no_title">पिछली बातचीत</string>
+    <string name="conversations_show">बातचीत दिखाएँ</string>
+    <string name="conversations_hide">बातचीत छिपाएँ</string>
     <string name="did_event">कैलेंडर में बाकी भर दें।</string>
     <string name="did_share">चुनें कि कहाँ भेजना है।</string>
     <string name="do_phone">अभी करें: “%1$s”</string>
@@ -208,6 +213,10 @@
         <item>मिट्ठू को साफ़ git status चाहिए।</item>
         <item>मुझे दबाए रखो, मैं पिछली बात दोहराऊँगा। तोता हूँ!</item>
     </string-array>
+    <plurals name="conversations">
+        <item quantity="one">%1$d conversation</item>
+        <item quantity="other">%1$d conversations</item>
+    </plurals>
     <plurals name="projects_open">
         <item quantity="one">%1$d प्रोजेक्ट खुला</item>
         <item quantity="other">%1$d प्रोजेक्ट खुले</item>

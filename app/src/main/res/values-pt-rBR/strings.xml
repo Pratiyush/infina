@@ -178,6 +178,11 @@
     <string name="did_dial">%1$s está no discador. Toque para ligar.</string>
     <string name="did_contact">Escolha %1$s aqui. O Infina não pode ler seus contatos.</string>
     <string name="did_clock">Configure aqui no seu relógio.</string>
+    <string name="did_message">Escrito. Confira e pressione enviar.</string>
+    <string name="ask_new">Em uma nova conversa</string>
+    <string name="no_title">Última conversa</string>
+    <string name="conversations_show">Mostrar conversas</string>
+    <string name="conversations_hide">Ocultar conversas</string>
     <string name="did_event">Finalize a entrada no seu calendário.</string>
     <string name="did_share">Escolha onde compartilhar.</string>
     <string name="do_phone">Faça agora: “%1$s”</string>
@@ -209,6 +214,10 @@
         <item>Polly quer um git status limpo.</item>
         <item>Segure-me e repito o que disse. Piu!</item>
     </string-array>
+    <plurals name="conversations">
+        <item quantity="one">%1$d conversa</item>
+        <item quantity="other">%1$d conversas</item>
+    </plurals>
     <plurals name="projects_open">
         <item quantity="one">%1$d projeto aberto</item>
         <item quantity="other">%1$d projetos abertos</item>

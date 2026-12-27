@@ -72,7 +72,7 @@ fun control(args: List<String>, target: ControlTarget): Reply {
         "wallpaper" -> if (target.setWallpaper(rest.firstOrNull().orEmpty())) ok() else bad("usage: infina wallpaper ${Wallpaper.CHOICES.joinToString("|")}")
         "phone" -> {
             val action = parsePhoneCommand(rest)
-            if (action == null) bad("usage: infina phone timer 10m|alarm 07:30|open ADDRESS or APP|search TEXT|map PLACE|dial NUMBER|event TITLE|share TEXT|settings ${SETTINGS_PAGES.keys.joinToString("|")}")
+            if (action == null) bad("usage: infina phone timer 10m|alarm 07:30|open ADDRESS or APP|search TEXT|map PLACE|dial NUMBER|event TITLE|share TEXT|email ADDRESS SUBJECT TEXT|sms NUMBER TEXT|settings ${SETTINGS_PAGES.keys.joinToString("|")}")
             else if (!target.onScreen) Reply(1, "Infina is not on screen, and Android only lets apps on screen open things. Use infina notify to tell the user.\n")
             else target.phone(action)?.let { ok(it) } ?: Reply(1, "The phone has nothing that can do that\n")
         }

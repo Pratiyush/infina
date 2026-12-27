@@ -14,7 +14,7 @@ class PhoneTest {
             is PhoneAction.Timer -> "timer ${a.seconds} ${a.label}".trim(); is PhoneAction.Alarm -> "alarm %d:%02d %s".format(a.hour, a.minute, a.label).trim()
             is PhoneAction.Web -> "web ${a.url}"; is PhoneAction.App -> "app ${a.name}"; is PhoneAction.Search -> "search ${a.text}"; is PhoneAction.Map -> "map ${a.place}"
             is PhoneAction.Dial -> "dial ${a.number}"; is PhoneAction.Page -> "page ${a.name}"; is PhoneAction.Contact -> "contact ${a.name}"; is PhoneAction.Clock -> "clock"
-            is PhoneAction.Event -> "event"; is PhoneAction.Share -> "share"
+            is PhoneAction.Event -> "event"; is PhoneAction.Share -> "share"; is PhoneAction.Email -> "email"; is PhoneAction.Sms -> "sms"
         }
     }
 
@@ -148,6 +148,9 @@ class PhoneTest {
     @Test fun commands() {
         fun c(vararg a: String) = parsePhoneCommand(a.toList())
         assertEquals(600, (c("timer", "10m", "tea") as PhoneAction.Timer).seconds); assertEquals(7, (c("alarm", "07:30") as PhoneAction.Alarm).hour)
+        (c("email", "sam@example.org", "Hi there", "See", "you") as PhoneAction.Email).let { assertEquals("sam@example.org|Hi there|See you", "${it.to}|${it.subject}|${it.text}") }
+        assertNull("no hidden receivers", c("email", "sam@example.org?bcc=x@y.zz", "s", "t")); assertNull(c("email", "a@b.cc,d@e.ff", "s", "t")); assertNull(c("sms", "mom", "hi"))
+        assertEquals("hi you", (c("sms", "+49 151 1", "hi", "you") as PhoneAction.Sms).text)
         assertTrue(c("open", "google.com") is PhoneAction.Web); assertTrue(c("open", "Google", "Maps") is PhoneAction.App)
         for (bad in listOf(arrayOf("dial", "abc"), arrayOf("timer", "soon"), arrayOf("settings", "root"), arrayOf("fly", "x"), arrayOf("open"))) assertNull(bad.joinToString(), c(*bad))
     }

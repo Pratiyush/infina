@@ -178,6 +178,11 @@
     <string name="did_dial">%1$s 已在拨号器中，点击拨打。</string>
     <string name="did_contact">在此选择 %1$s。Infina 无法读取您的通讯录。</string>
     <string name="did_clock">在时钟应用中设置。</string>
+    <string name="did_message">已写入。请检查并发送。</string>
+    <string name="ask_new">开启新对话</string>
+    <string name="no_title">最新对话</string>
+    <string name="conversations_show">显示对话</string>
+    <string name="conversations_hide">隐藏对话</string>
     <string name="did_event">在日历中完成此条目。</string>
     <string name="did_share">选择分享位置。</string>
     <string name="do_phone">立即执行：“%1$s”</string>
@@ -209,6 +214,10 @@
         <item>Polly 希望 git status 是干净的。</item>
         <item>长按我，我会重复刚才说的话。叽叽！</item>
     </string-array>
+    <plurals name="conversations">
+        <item quantity="one">%1$d 个对话</item>
+        <item quantity="other">%1$d 个对话</item>
+    </plurals>
     <plurals name="projects_open">
         <item quantity="one">已打开 %1$d 个项目</item>
         <item quantity="other">已打开 %1$d 个项目</item>

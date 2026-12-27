@@ -1,13 +1,14 @@
 #!/bin/bash
-# Adds, for this session only: phone alerts, the Infina skill, and a status line with plan limits.
+# Links the shared skills, and adds for this session only: phone alerts and a status line with plan limits.
 # Your own Claude Code settings are not changed, and your own status line is kept if you have one.
 real=/usr/local/bin/claude A=/opt/infina/agents
 [ -e $real ] || { echo "Claude Code is not installed. Run: infina install claude" >&2; exit 127; }
 n=$(cat ~/.config/infina/accounts/claude.active 2>/dev/null); [ -n "$n" ] && [ -z "$CLAUDE_CONFIG_DIR" ] && export CLAUDE_CONFIG_DIR="$HOME/.config/infina/accounts/claude/$n"
+. /opt/infina/lib/skills.sh; skills_link
 case " $* " in *" --settings"*) exec $real "$@" ;; esac
 case "$1" in ""|*" "*|-c|--continue|-r|--resume|--model|--permission-mode)
   s=$A/claude-status.json
   grep -qs '"statusLine"' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json" .claude/settings.json .claude/settings.local.json && s=$A/claude.json
-  exec $real --settings $s --plugin-dir $A/plugin "$@" ;;
+  exec $real --settings $s "$@" ;;
 esac
 exec $real "$@"

@@ -33,24 +33,59 @@ usage() {
   done <<<"$rows"
 }
 
+# Types a message into an agent that is already open, but only where its empty message box shows. Anything else
+# on screen could be a question, and typing into that might answer it.
+deliver() {
+  local pane="$1" text="$2" i
+  for i in 1 2 3; do
+    if $TMUX_REAL capture-pane -p -t "$pane" | sed 's/\xc2\xa0/ /g' | tail -n 14 | message_box "$3"; then
+      printf %s "$text" | $TMUX_REAL load-buffer -b infina-message - && $TMUX_REAL paste-buffer -d -p -b infina-message -t "$pane"
+      sleep 0.4; $TMUX_REAL send-keys -t "$pane" Enter; return
+    fi; sleep 0.5
+  done; return 1
+}
+# Whether the screen on standard input ends in the agent's own message box, with nothing typed in it.
+message_box() {
+  local screen; screen=$(cat)
+  case "$1" in
+    claude) grep -qE '^❯ *($|Try ")' <<<"$screen" ;;
+    codex) grep -qE '^› *($|Ask |Find and fix|Explain this|Summarize|Write tests|Implement|Improve|Run /|Use /)' <<<"$screen" ;;
+    opencode) grep -q 'ctrl+p commands' <<<"$screen" && grep -qE '^ *┃ +[A-Z][A-Za-z]+ +·' <<<"$screen" && ! grep -qiE 'permission|allow once' <<<"$screen" ;;
+    *) return 1 ;;
+  esac
+}
+
 # Opens an agent in a project: goes to it if it is already there, else starts it in its own window.
+# --prompt starts a new conversation. --send carries on the current one. --resume opens one by its id.
 agent_start() {
-  local a= p= cont= prompt= s dir pane cmd
+  local a= p= cont= prompt= send= id= s dir pane cmd
   while [ $# -gt 0 ]; do case "$1" in
     --continue) cont=1 ;; --project) p="$2"; shift ;; --agent) a="$2"; shift ;; --prompt) prompt="$2"; shift ;;
-    -*) die "usage: infina agent [claude|codex] [--project NAME] [--continue]" ;; *) a="$1" ;; esac; shift; done
+    --send) send="$2"; shift ;; --resume) id="$2"; valid_id "$id" || die "not a conversation: $id"; shift ;;
+    -*) die "usage: infina agent [claude|codex] [--project NAME] [--continue | --resume ID] [--send TEXT]" ;; *) a="$1" ;; esac; shift; done
   [ -n "$a" ] || a=$(agent_default) || die "no agent is installed. Run: infina install claude"
-  check_agents "$a"; need tmux
+  check_agents "$a"; need tmux; . /opt/infina/lib/skills.sh; skills_link
   if [ -z "$p" ]; then case "$PWD/" in "$PROJECTS"/?*) p=${PWD#"$PROJECTS"/}; p=${p%%/*} ;; *) p=scratch ;; esac; fi
   valid_name "$p" || die "'$p' is not a project name"
   [ -d "$PROJECTS/$p" ] || { [ "$p" = scratch ] || die "no project called '$p'"; mkdir -p "$PROJECTS/scratch"; }
-  s=$(session_of "$p"); dir="$PROJECTS/$p"; cmd=$(agent_command "$a" "$dir" "$cont")
-  [ -z "$prompt" ] || case "$a" in opencode) cmd="opencode --prompt $(printf %q "$prompt")" ;; agy) cmd="agy -i $(printf %q "$prompt")" ;; *) cmd="$a $(printf %q "$prompt")" ;; esac
-  if running "$p"; then
-    pane=$($TMUX_REAL list-panes -s -t "=$s" -F '#{pane_current_command} #{pane_id}' | awk -v a="$a" '$1==a{print $2; exit}')
-    if [ -n "$pane" ] && [ -z "$prompt" ]; then $TMUX_REAL select-window -t "$pane"; $TMUX_REAL select-pane -Z -t "$pane"
-    else pane=$($TMUX_REAL new-window -t "=$s:" -n "$a" -c "$dir" -P -F '#{pane_id}'); $TMUX_REAL send-keys -t "$pane" "$cmd" Enter; fi
-  else new_session "$p"; $TMUX_REAL rename-window -t "=$s:" "$a"; $TMUX_REAL send-keys -t "=$s:" "$cmd" Enter; fi
+  s=$(session_of "$p"); dir="$PROJECTS/$p"
+  running "$p" && pane=$($TMUX_REAL list-panes -s -t "=$s" -F '#{pane_current_command} #{pane_id}' | awk -v a="$a" '$1==a{print $2; exit}')
+  # One conversation must not be open twice. The newest one is taken to be the one on screen.
+  [ -n "$id" ] && [ -n "$pane" ] && [ "$id" != "$($TMUX_REAL show -pqv -t "$pane" @conversation)" ] && [ "$id" != "$(latest_id "$a" "$p")" ] && pane=
+  if [ -n "$pane" ] && [ -z "$prompt" ]; then
+    $TMUX_REAL select-window -t "$pane"; $TMUX_REAL select-pane -Z -t "$pane"
+    if [ -n "$send" ] && ! deliver "$pane" "$send" "$a"; then
+      printf %s "$send" | /opt/infina/bin/infina copy >/dev/null
+      $TMUX_REAL display-message -d 8000 -t "$pane" "$a is not ready for a message. Yours is copied: paste it when it is."
+    fi
+  else
+    [ -z "$cont$send" ] || [ -n "$id" ] || id=$(latest_id "$a" "$p")
+    cmd=$(agent_command "$a" "$id" "$prompt$send")
+    if running "$p"; then pane=$($TMUX_REAL new-window -t "=$s:" -n "$a" -c "$dir" -P -F '#{pane_id}')
+    else new_session "$p"; $TMUX_REAL rename-window -t "=$s:" "$a"; pane=$($TMUX_REAL display-message -p -t "=$s:" '#{pane_id}'); fi
+    [ -z "$id" ] || $TMUX_REAL set -p -t "$pane" @conversation "$id"
+    $TMUX_REAL send-keys -t "$pane" "$cmd" Enter
+  fi
   remember "$p" "$a"; go_to "$s"
 }
 
@@ -91,6 +126,8 @@ agent_cmd() {
     default) shift; default_agent "$@" ;;
     prompt) shift; [ -n "$*" ] || die 'usage: infina agent prompt "TASK"'; agent_start --prompt "$*" ;;
     stop) shift; agent_stop "$@" ;;
+    conversations) shift; if [ "$1" = --tsv ]; then conversations; else
+        conversations "$@" | while IFS=$'\t' read -r p a id when title; do printf '%s  %-14s %-9s %s\n  %s\n' "$(date -d "@$when" '+%d %b %H:%M')" "$p" "$a" "$id" "$title"; done; fi ;;
     account) shift; account "$@" ;;
     usage) shift; usage "$@" ;;
     *) agent_start "$@" ;;

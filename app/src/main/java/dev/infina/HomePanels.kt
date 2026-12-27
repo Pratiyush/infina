@@ -1,5 +1,6 @@
 package dev.infina
 
+import android.text.format.DateUtils
 import android.app.ActivityManager
 import android.content.Context
 import android.os.BatteryManager
@@ -12,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -177,7 +179,8 @@ internal fun DeckPage(activity: HomeActivity) {
     var agents by remember { mutableStateOf<List<Agent>?>(null) }
     var tools by remember { mutableStateOf<Map<String, Tool>>(emptyMap()) }
     val running = app.running
-    var earlier by remember { mutableStateOf<List<Pair<String, String>>>(emptyList()) }
+    var earlier by remember { mutableStateOf<List<Conversation>>(emptyList()) }
+    var unfolded by rememberSaveable { mutableStateOf<String?>(null) }
     var turn by remember { mutableIntStateOf(0) }
     var sure by remember { mutableStateOf<String?>(null) }
     /** Stopping asks for a second tap. Then everything here is read again. */
@@ -191,13 +194,16 @@ internal fun DeckPage(activity: HomeActivity) {
     LaunchedEffect(activity.visits, app.sessions.tabs.size, turn) {
         while (true) {
             if (app.runtime.isInstalled) withContext(Dispatchers.IO) {
-                earlier = parseProjects(app.linux.run("infina", "projects", "--tsv").orEmpty()).flatMap { p -> p.resumable.map { p.name to it } }
                 val a = parseAgents(app.linux.run("infina", "agent", "list", "--tsv").orEmpty())
                 if (tools.isEmpty()) tools = parseTools(app.linux.run("infina", "tools", "--tsv").orEmpty()).associateBy { it.id }
                 agents = a
             } else agents = emptyList()
             delay(15_000)
         }
+    }
+    // Read once per visit: it looks into many files.
+    LaunchedEffect(activity.visits, turn) {
+        if (app.runtime.isInstalled) earlier = withContext(Dispatchers.IO) { parseConversations(app.linux.run("infina", "agent", "conversations", "--tsv").orEmpty()) }
     }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
         val list = agents
@@ -206,6 +212,48 @@ internal fun DeckPage(activity: HomeActivity) {
             Column(Modifier.padding(16.dp), Arrangement.spacedBy(4.dp)) {
                 Label(stringResource(R.string.agent_deck), Palette.text, 24, bold = true)
                 Label(if (list == null) stringResource(R.string.loading) else if (working == 0) stringResource(R.string.no_agents_working) else pluralStringResource(R.plurals.agents_working, working, working), if (working > 0) Palette.good else Palette.dim, 13)
+            }
+        }
+        if (running.isNotEmpty()) Frame(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), Arrangement.spacedBy(10.dp)) {
+                Label(stringResource(R.string.project_running), Palette.dim, 13)
+                for ((project, programs) in running) Row(
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(ButtonShape).clickable(role = Role.Button) { activity.inTerminal { it.app.sessions.openProject(project) } },
+                    Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
+                ) {
+                    Glyph(Icon.Folder, Palette.good)
+                    Column(Modifier.weight(1f)) { Label(project, Palette.text, 15); Label(programs.joinToString(" + ").ifEmpty { stringResource(R.string.ready) }, Palette.dim, 12) }
+                    TextButton(stringResource(if (sure == project) R.string.stop_sure else R.string.stop), Palette.danger) { stop(project, arrayOf("infina", "stop", project)) }
+                }
+            }
+        }
+        if (earlier.isNotEmpty()) Frame(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), Arrangement.spacedBy(10.dp)) {
+                Label(stringResource(R.string.earlier), Palette.dim, 13)
+                for ((project, all) in earlier.groupBy { it.project }) {
+                    val open = unfolded == project
+                    val action = stringResource(if (open) R.string.conversations_hide else R.string.conversations_show)
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(ButtonShape).clickable(onClickLabel = action, role = Role.Button) { unfolded = if (open) null else project },
+                        Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
+                    ) {
+                        Glyph(Icon.Folder, if (open) Palette.accent else Palette.dim)
+                        Column(Modifier.weight(1f)) {
+                            Label(project, Palette.text, 15)
+                            Label(pluralStringResource(R.plurals.conversations, all.size, all.size) + " · " + ago(all[0].time), Palette.dim, 12)
+                        }
+                        Label(if (open) "▴" else "▾", Palette.accent, 16, Modifier.padding(horizontal = 12.dp))
+                    }
+                    if (open) for (c in all.take(12)) Column(
+                        Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(ButtonShape)
+                            .clickable(onClickLabel = stringResource(R.string.resume), role = Role.Button) { activity.inTerminal { it.app.sessions.openAgent(c.project, "--agent", c.agent, "--resume", c.id) } }
+                            .padding(start = 36.dp, top = 6.dp, bottom = 6.dp, end = 8.dp),
+                        Arrangement.spacedBy(2.dp),
+                    ) {
+                        Note(c.title.ifEmpty { stringResource(R.string.no_title) }, Palette.text, 14, lines = 2)
+                        Label((tools[c.agent]?.name ?: c.agent) + " · " + ago(c.time), Palette.dim, 12)
+                    }
+                }
             }
         }
         Frame(Modifier.fillMaxWidth()) {
@@ -228,28 +276,7 @@ internal fun DeckPage(activity: HomeActivity) {
                 TextButton(stringResource(R.string.manage_agents)) { activity.inTerminal { it.app.ui.panel = Panel.Agents } }
             }
         }
-        if (running.isNotEmpty()) Frame(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp), Arrangement.spacedBy(10.dp)) {
-                Label(stringResource(R.string.project_running), Palette.dim, 13)
-                for ((project, programs) in running) Row(
-                    Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(ButtonShape).clickable(role = Role.Button) { activity.inTerminal { it.app.sessions.openProject(project) } },
-                    Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
-                ) {
-                    Glyph(Icon.Folder, Palette.good)
-                    Column(Modifier.weight(1f)) { Label(project, Palette.text, 15); Label(programs.joinToString(" + ").ifEmpty { stringResource(R.string.ready) }, Palette.dim, 12) }
-                    TextButton(stringResource(if (sure == project) R.string.stop_sure else R.string.stop), Palette.danger) { stop(project, arrayOf("infina", "stop", project)) }
-                }
-            }
-        }
-        if (earlier.isNotEmpty()) Frame(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp), Arrangement.spacedBy(10.dp)) {
-                Label(stringResource(R.string.earlier), Palette.dim, 13)
-                for ((project, agent) in earlier) Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-                    Glyph(Icon.Agents, Palette.dim)
-                    Column(Modifier.weight(1f)) { Label(tools[agent]?.name ?: agent, Palette.text, 15); Label(project, Palette.dim, 12) }
-                    TextButton(stringResource(R.string.resume)) { activity.inTerminal { it.app.sessions.openAgent(project, "--agent", agent, "--continue") } }
-                }
-            }
-        }
     }
 }
+
+private fun ago(seconds: Long) = DateUtils.getRelativeTimeSpanString(seconds * 1000, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE).toString()

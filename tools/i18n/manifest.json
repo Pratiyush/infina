@@ -60,6 +60,10 @@
 "4486a8cea3",
 "Öffne eine App oder frage %1$s…"
 ],
+"ask_new": [
+"61d6492cec",
+"In einem neuen Gespräch"
+],
 "back": [
 "4fa0834d68",
 "Zurück zum Terminal"
@@ -136,6 +140,22 @@
 "e4430dd7c4",
 "Weiter mit %1$s"
 ],
+"conversations#one": [
+"6ee13c9716",
+"%1$d Gespräch"
+],
+"conversations#other": [
+"5f414572fe",
+"%1$d Gespräche"
+],
+"conversations_hide": [
+"6124c83b03",
+"Gespräche ausblenden"
+],
+"conversations_show": [
+"a50e7d6fd1",
+"Gespräche anzeigen"
+],
 "create": [
 "4759498ac2",
 "Erstellen"
@@ -179,6 +199,10 @@
 "did_event": [
 "5068b24d28",
 "Trage den Eintrag in deinen Kalender ein."
+],
+"did_message": [
+"b11824de2c",
+"Geschrieben. Prüfen und Senden drücken."
 ],
 "did_open": [
 "1fb17b9bb5",
@@ -471,6 +495,10 @@
 "no_sessions": [
 "e0e0429f28",
 "Keine offenen Terminals"
+],
+"no_title": [
+"dcc259c5ad",
+"Letztes Gespräch"
 ],
 "of_limit": [
 "71e2d6ca5f",
@@ -970,6 +998,10 @@
 "4486a8cea3",
 "Abre una app o pregúntale a %1$s…"
 ],
+"ask_new": [
+"61d6492cec",
+"En una nueva conversación"
+],
 "back": [
 "4fa0834d68",
 "Volver a la terminal"
@@ -1046,6 +1078,22 @@
 "e4430dd7c4",
 "Continuar con %1$s"
 ],
+"conversations#one": [
+"6ee13c9716",
+"%1$d conversación"
+],
+"conversations#other": [
+"5f414572fe",
+"%1$d conversaciones"
+],
+"conversations_hide": [
+"6124c83b03",
+"Ocultar conversaciones"
+],
+"conversations_show": [
+"a50e7d6fd1",
+"Mostrar conversaciones"
+],
 "create": [
 "4759498ac2",
 "Crear"
@@ -1089,6 +1137,10 @@
 "did_event": [
 "5068b24d28",
 "Finaliza la entrada en tu calendario."
+],
+"did_message": [
+"b11824de2c",
+"Escrito. Revísalo y pulsa enviar."
 ],
 "did_open": [
 "1fb17b9bb5",
@@ -1381,6 +1433,10 @@
 "no_sessions": [
 "e0e0429f28",
 "No hay terminales abiertas"
+],
+"no_title": [
+"dcc259c5ad",
+"Última conversación"
 ],
 "of_limit": [
 "71e2d6ca5f",
@@ -1880,6 +1936,10 @@
 "4486a8cea3",
 "Ouvrir une app ou demander à %1$s…"
 ],
+"ask_new": [
+"61d6492cec",
+"Dans une nouvelle conversation"
+],
 "back": [
 "4fa0834d68",
 "Retour au terminal"
@@ -1956,6 +2016,22 @@
 "e4430dd7c4",
 "Continuer avec %1$s"
 ],
+"conversations#one": [
+"6ee13c9716",
+"%1$d conversation"
+],
+"conversations#other": [
+"5f414572fe",
+"%1$d conversations"
+],
+"conversations_hide": [
+"6124c83b03",
+"Masquer les conversations"
+],
+"conversations_show": [
+"a50e7d6fd1",
+"Afficher les conversations"
+],
 "create": [
 "4759498ac2",
 "Créer"
@@ -1999,6 +2075,10 @@
 "did_event": [
 "5068b24d28",
 "Terminez l'entrée dans votre calendrier."
+],
+"did_message": [
+"b11824de2c",
+"Écrit. Vérifiez et appuyez sur envoyer."
 ],
 "did_open": [
 "1fb17b9bb5",
@@ -2291,6 +2371,10 @@
 "no_sessions": [
 "e0e0429f28",
 "Aucun terminal ouvert"
+],
+"no_title": [
+"dcc259c5ad",
+"Dernière conversation"
 ],
 "of_limit": [
 "71e2d6ca5f",
@@ -2790,6 +2874,10 @@
 "4486a8cea3",
 "ऐप खोलें या %1$s से पूछें…"
 ],
+"ask_new": [
+"61d6492cec",
+"नई बातचीत में"
+],
 "back": [
 "4fa0834d68",
 "टर्मिनल पर वापस"
@@ -2866,6 +2954,14 @@
 "e4430dd7c4",
 "%1$s के साथ आगे बढ़ें"
 ],
+"conversations_hide": [
+"6124c83b03",
+"बातचीत छिपाएँ"
+],
+"conversations_show": [
+"a50e7d6fd1",
+"बातचीत दिखाएँ"
+],
 "create": [
 "4759498ac2",
 "बनाएँ"
@@ -2909,6 +3005,10 @@
 "did_event": [
 "5068b24d28",
 "कैलेंडर में बाकी भर दें।"
+],
+"did_message": [
+"b11824de2c",
+"लिख दिया। देखकर भेजें दबाएँ।"
 ],
 "did_open": [
 "1fb17b9bb5",
@@ -3133,6 +3233,10 @@
 "no_sessions": [
 "e0e0429f28",
 "कोई टर्मिनल खुला नहीं"
+],
+"no_title": [
+"dcc259c5ad",
+"पिछली बातचीत"
 ],
 "of_limit": [
 "71e2d6ca5f",
@@ -3628,6 +3732,10 @@
 "4486a8cea3",
 "Abra um app ou pergunte ao %1$s…"
 ],
+"ask_new": [
+"61d6492cec",
+"Em uma nova conversa"
+],
 "back": [
 "4fa0834d68",
 "Voltar ao terminal"
@@ -3704,6 +3812,22 @@
 "e4430dd7c4",
 "Continuar com %1$s"
 ],
+"conversations#one": [
+"6ee13c9716",
+"%1$d conversa"
+],
+"conversations#other": [
+"5f414572fe",
+"%1$d conversas"
+],
+"conversations_hide": [
+"6124c83b03",
+"Ocultar conversas"
+],
+"conversations_show": [
+"a50e7d6fd1",
+"Mostrar conversas"
+],
 "create": [
 "4759498ac2",
 "Criar"
@@ -3747,6 +3871,10 @@
 "did_event": [
 "5068b24d28",
 "Finalize a entrada no seu calendário."
+],
+"did_message": [
+"b11824de2c",
+"Escrito. Confira e pressione enviar."
 ],
 "did_open": [
 "1fb17b9bb5",
@@ -4035,6 +4163,10 @@
 "no_sessions": [
 "e0e0429f28",
 "Nenhum terminal aberto"
+],
+"no_title": [
+"dcc259c5ad",
+"Última conversa"
 ],
 "of_limit": [
 "71e2d6ca5f",
@@ -4534,6 +4666,10 @@
 "4486a8cea3",
 "打开应用或询问 %1$s…"
 ],
+"ask_new": [
+"61d6492cec",
+"开启新对话"
+],
 "back": [
 "4fa0834d68",
 "返回终端"
@@ -4610,6 +4746,22 @@
 "e4430dd7c4",
 "使用 %1$s 继续"
 ],
+"conversations#one": [
+"6ee13c9716",
+"%1$d 个对话"
+],
+"conversations#other": [
+"5f414572fe",
+"%1$d 个对话"
+],
+"conversations_hide": [
+"6124c83b03",
+"隐藏对话"
+],
+"conversations_show": [
+"a50e7d6fd1",
+"显示对话"
+],
 "create": [
 "4759498ac2",
 "创建"
@@ -4653,6 +4805,10 @@
 "did_event": [
 "5068b24d28",
 "在日历中完成此条目。"
+],
+"did_message": [
+"b11824de2c",
+"已写入。请检查并发送。"
 ],
 "did_open": [
 "1fb17b9bb5",
@@ -4965,6 +5121,10 @@
 "no_sessions": [
 "e0e0429f28",
 "没有打开的终端"
+],
+"no_title": [
+"dcc259c5ad",
+"最新对话"
 ],
 "of_limit": [
 "71e2d6ca5f",

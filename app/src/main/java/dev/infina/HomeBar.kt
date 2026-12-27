@@ -103,13 +103,19 @@ internal fun Dock(activity: HomeActivity, apps: List<AppEntry>) {
 internal fun AskBar(activity: HomeActivity, apps: List<AppEntry>) {
     val app = activity.app
     var agents by remember { mutableStateOf<List<Agent>>(emptyList()) }
+    var loaded by remember { mutableStateOf(false) }
     var turn by remember { mutableIntStateOf(0) }
     LaunchedEffect(activity.visits, turn) {
         if (app.runtime.isInstalled) agents = withContext(Dispatchers.IO) { parseAgents(app.linux.run("infina", "agent", "list", "--tsv").orEmpty()) }.filter { it.installed }
+        loaded = true
     }
     val agent = agents.firstOrNull { it.isDefault }?.id
     val hint = if (agent == null) stringResource(R.string.search_hint) else stringResource(R.string.ask_hint, agent)
     val items = rememberResults(activity, apps, agent)
+    // What was spoken goes the same way as what is typed, without a second tap.
+    LaunchedEffect(activity.spoken, loaded) {
+        if (activity.spoken && activity.query.isNotBlank() && loaded) { activity.spoken = false; items.go() }
+    }
     Frame(Modifier.fillMaxWidth(), strong = activity.drawer) {
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = 14.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
             if (agent != null) {
@@ -160,7 +166,8 @@ internal class Results(
             actions.isNotEmpty() -> actions[0].run()
         }
     }
-    fun ask() { val text = query.trim(); activity.inTerminal { it.app.sessions.openAgent(it.app.linux.existingProject(it.app.ui.lastProject), "--prompt", text) } }
+    /** Carries on with the default agent where the user last worked, or starts a new conversation there. */
+    fun ask(new: Boolean = false) { val text = query.trim(); activity.inTerminal { it.app.sessions.openAgent(it.app.linux.existingProject(it.app.ui.lastProject), if (new) "--prompt" else "--send", text) } }
     fun open(a: AppEntry) { activity.closeDrawer(); activity.app.launcher.start(a) }
 }
 
@@ -188,6 +195,7 @@ internal fun Drawer(activity: HomeActivity, apps: List<AppEntry>) {
             if (activity.query.isNotBlank()) wide("ask") {
                 Line(Icon.Agents, stringResource(R.string.ask_agent, activity.query.trim()), Palette.accent) { r.ask() }
             }
+            if (activity.query.isNotBlank()) wide("new") { Line(Icon.Plus, stringResource(R.string.ask_new), Palette.dim) { r.ask(new = true) } }
             for (m in r.actions) wide("m-${m.title}") { Line(m.icon, m.title, Palette.text) { activity.closeDrawer(); m.run() } }
             if (activity.query.isBlank()) {
                 title("infina", R.string.app_name)
