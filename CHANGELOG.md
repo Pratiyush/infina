@@ -2,6 +2,12 @@
 
 What each version brought, newest first. Versions before 0.8.0 were private builds.
 
+## 0.8.1 - 2026-12-27 · Readable at the top
+
+**Fixed**
+- The phone's clock and battery icons were hard to see on the home screen when a light theme met a dark wallpaper. They now follow the wallpaper.
+- With Android's own wallpaper, old pictures could linger between the panels.
+
 ## 0.8.0 - 2026-12-27 · First public beta
 
 **New**

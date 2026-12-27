@@ -25,10 +25,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
 import java.io.File
@@ -57,8 +61,7 @@ class HomeActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         shownLocales = resources.configuration.locales
         setContent {
-            LaunchedEffect(Palette.theme.isLight, app.wallpaper.choice) {
-                styleBars()
+            LaunchedEffect(Palette.theme.background, app.wallpaper.choice) {
                 // Android draws its own wallpaper behind a window that asks for it and is see-through.
                 val system = app.wallpaper.choice == "system"
                 window.setBackgroundDrawable(ColorDrawable(if (system) android.graphics.Color.TRANSPARENT else 0xFF000000.toInt() or Palette.theme.background))
@@ -145,7 +148,7 @@ private fun HomeScreen(activity: HomeActivity) {
     BackHandler { if (activity.drawer) activity.closeDrawer() else { focus.clearFocus(); scope.launch { pager.animateScrollToPage(1) } } }
 
     Box(Modifier.fillMaxSize()) {
-        Backdrop(app)
+        Backdrop(activity)
         Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 8.dp).padding(bottom = 6.dp), Arrangement.spacedBy(8.dp)) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 val strip = if (app.pet.enabled && !typing) 66.dp else 0.dp
@@ -173,11 +176,27 @@ private fun HomeScreen(activity: HomeActivity) {
 }
 
 @Composable
-private fun Backdrop(app: InfinaApp) {
-    val picture by produceState<ImageBitmap?>(null, app.wallpaper.choice, app.wallpaper.version, Palette.theme.id) {
-        value = withContext(Dispatchers.IO) { app.wallpaper.load(Palette.theme.id)?.asImageBitmap() }
+private fun Backdrop(activity: HomeActivity) {
+    val app = activity.app
+    val screen = LocalConfiguration.current
+    var picture by remember { mutableStateOf<ImageBitmap?>(null) }
+    LaunchedEffect(app.wallpaper.choice, app.wallpaper.version, Palette.theme.id, screen.orientation) {
+        val (loaded, behind) = withContext(Dispatchers.IO) {
+            val b = app.wallpaper.load(Palette.theme.id)
+            b to app.wallpaper.behindBars(b, screen.screenWidthDp, screen.screenHeightDp)
+        }
+        picture = loaded?.asImageBitmap()
+        activity.styleBars(behind?.first ?: Palette.theme.isLight, behind?.second ?: Palette.theme.isLight)
     }
     if (app.wallpaper.choice != "system") Box(Modifier.fillMaxSize().background(Palette.background))
+    // Apps may not look at Android's wallpaper, so the theme's colour goes softly behind the clock and the buttons.
+    // It also has to be erased first, or old frames stay where nothing is drawn.
+    else Column(Modifier.fillMaxSize().drawBehind { drawRect(Color.Transparent, blendMode = BlendMode.Clear) }) {
+        val tint = Palette.background.copy(alpha = 0.8f)
+        Box(Modifier.fillMaxWidth().background(Brush.verticalGradient(0f to tint, 0.7f to tint, 1f to Color.Transparent)).statusBarsPadding().height(14.dp))
+        Spacer(Modifier.weight(1f))
+        Box(Modifier.fillMaxWidth().background(Brush.verticalGradient(0f to Color.Transparent, 0.3f to tint, 1f to tint)).navigationBarsPadding().height(14.dp))
+    }
     picture?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
 }
 

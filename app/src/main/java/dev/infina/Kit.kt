@@ -114,9 +114,9 @@ internal fun GlyphButton(icon: Icon, description: String, color: Color = Palette
     ) { Glyph(icon, color) }
 }
 
-/** Dark clock and icons on a light theme, light ones on a dark theme. */
-internal fun ComponentActivity.styleBars() {
+/** Dark clock and icons where it is light behind them, light ones where it is dark. */
+internal fun ComponentActivity.styleBars(lightTop: Boolean = Palette.theme.isLight, lightBottom: Boolean = lightTop) {
     val clear = android.graphics.Color.TRANSPARENT
-    val style = if (Palette.theme.isLight) SystemBarStyle.light(clear, clear) else SystemBarStyle.dark(clear)
-    enableEdgeToEdge(style, style)
+    fun style(light: Boolean) = if (light) SystemBarStyle.light(clear, clear) else SystemBarStyle.dark(clear)
+    enableEdgeToEdge(style(lightTop), style(lightBottom))
 }
