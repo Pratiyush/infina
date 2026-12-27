@@ -7,6 +7,7 @@ import android.graphics.drawable.ColorDrawable
 import android.content.res.Configuration
 import android.os.Bundle
 import android.os.LocaleList
+import android.provider.ContactsContract.CommonDataKinds.Phone
 import android.speech.RecognizerIntent
 import android.view.KeyEvent
 import android.view.WindowManager
@@ -103,6 +104,35 @@ class HomeActivity : ComponentActivity() {
             spoken = true
         }
     }
+    private var waiting: Reach? = null
+    private val askPermissions = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { got ->
+        val r = waiting; waiting = null
+        if (r != null) if (app.reacher.missing(r).isEmpty()) reach(r) else app.pet.hear(getString(R.string.reach_permission))
+    }
+    /** Android's own contact picker. It hands over the one number that was tapped and nothing else. */
+    private val pickPerson = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        val r = waiting; waiting = null
+        val number = result.data?.data?.let { uri -> runCatching { contentResolver.query(uri, arrayOf(Phone.NUMBER), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null } }.getOrNull() }
+        if (r != null && number != null) { app.reacher.people.remember(r.who, number); reach(r) }
+    }
+    /** Calls or asks someone the user named. Learns who that is and gets Android's permission the first time. */
+    fun reach(r: Reach) {
+        closeDrawer()
+        val number = app.reacher.people.number(r.who)
+        val missing = app.reacher.missing(r)
+        val recent = if (r.question?.isEmpty() == true) app.reacher.recent(r.who) else null
+        when {
+            recent != null -> app.pet.hear(getString(R.string.reach_says, recent.who, recent.reply))
+            number == null -> {
+                waiting = r
+                android.widget.Toast.makeText(this, getString(R.string.reach_who, r.who), android.widget.Toast.LENGTH_LONG).show()
+                try { pickPerson.launch(Intent(Intent.ACTION_PICK, Phone.CONTENT_URI)) } catch (e: ActivityNotFoundException) { waiting = null; app.pet.hear(getString(R.string.reach_failed)) }
+            }
+            missing.isNotEmpty() -> { waiting = r; askPermissions.launch(missing.toTypedArray()) }
+            else -> kotlin.concurrent.thread(name = "reach") { app.reacher.confirmAndDo(r, number)?.let { said -> runOnUiThread { app.pet.hear(said) } } }
+        }
+    }
+
     /** Android's own dictation, which asks for the microphone itself. */
     fun listen(): Boolean = try {
         speech.launch(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)); true

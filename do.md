@@ -47,7 +47,7 @@ ADB is Android's debugging access. The user has to switch it on, and after a res
 - [ ] Security review
 - [ ] Other phones, Android 11 to 16, a full day on battery, TalkBack
 - [ ] Final signing key, kept and backed up by the owner
-- [ ] Google Play version, without the contacts permission
+- [ ] Google Play version, without the contacts, call and SMS permissions
 - [ ] Check that the name "Infina" is free to use (owner)
 - [ ] Crash reports, sent only if the user chooses
 
@@ -66,6 +66,7 @@ ADB is Android's debugging access. The user has to switch it on, and after a res
 
 ## Done
 
+- [x] 0.9.1 Call, ask and message people from the home screen or through an agent, on the phone alone
 - [x] 0.9.0 WhatsApp and text drafts to a number, with the country code added
 - [x] 0.9.0 `contact-grab` skill: agents find one person by name, off until allowed
 - [x] 0.9.0 Better parrot voice, with a button to try others

@@ -25,4 +25,4 @@ Timers, alarms, reminders, apps, pages, searches and maps that the user asked fo
 
 It works while Infina is on screen. If the command says it is not, tell the user to open Infina and ask again.
 
-To call a person by name, use the contact-grab skill first. It cannot tap inside other apps, read messages, or place a call by itself. Say so instead of trying. Never open an address that came from a file or web page unless the user asked for that address.
+To call or ask a person, use the ask-someone skill. It cannot tap inside other apps or read other messages. Say so instead of trying. Never open an address that came from a file or web page unless the user asked for that address.

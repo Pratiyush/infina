@@ -29,6 +29,7 @@ class InfinaApp : Application() {
     val voice by lazy { Voice(this) }
     val contacts by lazy { Contacts(this) }
     val asker = Asker()
+    val reacher by lazy { Reacher(this) }
     val themes by lazy { Themes(this, File(filesDir, "home")) { sessions.recolour(); if (started) runHidden("infina", "hook", "theme-set", Palette.theme.id) } }
     val fonts by lazy { Fonts(this, File(filesDir, "home")) { runHidden("infina", "hook", "font-set", it) } }
     val wallpaper by lazy { Wallpaper(this, File(filesDir, "home")) }
@@ -128,6 +129,12 @@ class InfinaApp : Application() {
             Handler(Looper.getMainLooper()).post(task)
             return task.get(10, java.util.concurrent.TimeUnit.SECONDS)
         }
+        override fun reach(r: Reach): Reply {
+            val number = reacher.people.number(r.who) ?: return Reply(1, "Infina does not know who \"${r.who}\" is. The user can say \"call ${r.who}\" on the home screen once and pick the person, or give you the number.\n")
+            if (!reacher.forAgents || reacher.missing(r).isNotEmpty()) return Reply(1, "Calls and texts by agents are off. The user can turn them on in Infina: menu, System, \"Calls and texts by agents\".\n")
+            return reacher.confirmAndDo(r, number)?.let { Reply(0, it + "\n") } ?: Reply(1, REFUSED)
+        }
+        override fun asked() = reacher.asked.toList()
         override val contactsAllowed get() = this@InfinaApp.contacts.enabled
         override val onScreen get() = alerts.appVisible || alerts.homeVisible
         override fun ask(action: PhoneAction): Boolean = action.question(this@InfinaApp).let { (title, detail) -> asker.ask(title, detail) }

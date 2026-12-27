@@ -43,6 +43,9 @@ Infina: control this phone's Linux environment
   infina phone timer 10m [LABEL] | alarm 07:30 [LABEL] | open ADDRESS or APP | search TEXT
                map PLACE | dial NUMBER | event TITLE | share TEXT | settings wifi
                email ADDRESS SUBJECT TEXT | sms NUMBER TEXT | whatsapp NUMBER TEXT
+  infina phone call WHO|NUMBER     Call on loudspeaker, after the user's yes
+  infina message WHO|NUMBER "TEXT"  Send a text message, after the user's yes
+  infina ask WHO|NUMBER "QUESTION"  Ask by text message, after the user's yes. Answers: infina ask replies
   infina contacts find NAME       Look someone up, if the user allowed it
   infina remind 20m|18:30 TEXT | list
   infina webapp add NAME ADDRESS | list | remove NAME
@@ -58,7 +61,7 @@ U
 cmd="${1:-help}"; [ $# -gt 0 ] && shift
 case "$cmd" in
   help|-h|--help) usage ;;
-  status|tab|font|show|notify|pet|remind|wallpaper|phone|contacts) app "$cmd" "$@" ;;
+  status|tab|font|show|notify|pet|remind|wallpaper|phone|contacts|ask|message) app "$cmd" "$@" ;;
   copy) head -c 1000000 | app_stdin copy ;;
   tools) . "$ROOT/lib/tools.sh"; tools_list "$@" ;;
   install) . "$ROOT/lib/tools.sh"; tools_install "$@" ;;

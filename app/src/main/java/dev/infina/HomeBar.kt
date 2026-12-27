@@ -154,6 +154,8 @@ internal class Results(
         val app = activity.app
         val reminder = parseReminder(query, System.currentTimeMillis())
         // Requests such as "set a timer for 10 minutes" need no agent. An app that is not found goes on below.
+        val reach = if (reminder == null) parseReach(query, app.reacher.people.all().keys) else null
+        if (reach != null) return activity.reach(reach)
         val done = if (reminder == null) parsePhone(query)?.run(app, activity) else null
         when {
             reminder != null -> { app.reminders.add(reminder); app.pet.hear(activity.getString(R.string.pet_will_remind, reminder.text)); activity.closeDrawer() }
@@ -191,7 +193,7 @@ internal fun Drawer(activity: HomeActivity, apps: List<AppEntry>) {
     val grouped = remember(r) { r.apps.partition { !it.isWork } }
     Frame(Modifier.fillMaxSize()) {
         LazyVerticalGrid(GridCells.Adaptive(82.dp), Modifier.fillMaxSize(), contentPadding = PaddingValues(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (parsePhone(activity.query) != null) wide("phone") { Line(Icon.Send, stringResource(R.string.do_phone, activity.query.trim()), Palette.good) { r.go() } }
+            if (parsePhone(activity.query) != null || parseReach(activity.query, app.reacher.people.all().keys) != null) wide("phone") { Line(Icon.Send, stringResource(R.string.do_phone, activity.query.trim()), Palette.good) { r.go() } }
             if (activity.query.isNotBlank()) wide("ask") {
                 Line(Icon.Agents, stringResource(R.string.ask_agent, activity.query.trim()), Palette.accent) { r.ask() }
             }

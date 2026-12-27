@@ -2,6 +2,19 @@
 
 What each version brought, newest first. Versions before 0.8.0 were private builds.
 
+## 0.9.1 - 2026-12-27 · Reach people
+
+**New**
+- "Call my wife": after your yes, Infina calls directly on loudspeaker.
+- "Where is my wife?" or "ask my wife where she is": after your yes, Infina asks by text message, and the parrot tells you the answer.
+- "Message my wife I am late": sent after your yes, with nothing to open.
+- The first time, you pick the person once from Android's own contact list. After that, Infina remembers.
+- Your agent can do the same and picks the fitting way, with the new `ask-someone` skill.
+
+**Good to know**
+- Of your incoming messages, Infina only looks at answers from people it has just asked. All others are dropped at once.
+- An app cannot speak in a phone call on Android, so questions go by text.
+
 ## 0.9.0 - 2026-12-27 · Pick up where you left off
 
 **New**

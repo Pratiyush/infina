@@ -107,6 +107,11 @@ class MainActivity : ComponentActivity() {
     }
     override fun onStop() { app.alerts.appVisible = false; super.onStop() }
 
+    private val askReach = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { got -> app.reacher.allowAgents(got.values.any { it }) }
+    fun toggleReach() {
+        val missing = (app.reacher.missing(Reach("", null)) + app.reacher.missing(Reach("", ""))).toTypedArray()
+        if (app.reacher.agentsReady) app.reacher.allowAgents(false) else if (missing.isEmpty()) app.reacher.allowAgents(true) else askReach.launch(missing)
+    }
     private val askContacts = registerForActivityResult(ActivityResultContracts.RequestPermission()) { app.contacts.enable(it) }
     fun toggleContacts() { if (app.contacts.enabled) app.contacts.enable(false) else if (app.contacts.allowed()) app.contacts.enable(true) else askContacts.launch(Manifest.permission.READ_CONTACTS) }
     private val askNotifications = registerForActivityResult(ActivityResultContracts.RequestPermission()) { app.alerts.enable(it) }

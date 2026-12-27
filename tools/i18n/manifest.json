@@ -732,6 +732,70 @@
 "0973624663",
 "Agent einblenden"
 ],
+"reach_ask": [
+"e1e74d3811",
+"Diese Frage als SMS senden?"
+],
+"reach_asked": [
+"3b721c5b19",
+"Ich habe %1$s gefragt. Ich sage dir die Antwort."
+],
+"reach_call": [
+"347c5eea88",
+"Jetzt anrufen, auf Lautsprecher?"
+],
+"reach_calling": [
+"8c4e01886c",
+"Rufe %1$s an."
+],
+"reach_failed": [
+"ccb63ddc31",
+"Das hat auf diesem Telefon nicht funktioniert."
+],
+"reach_message": [
+"40eb49427e",
+"Diese Textnachricht senden?"
+],
+"reach_messaged": [
+"e77d8ee10b",
+"Gesendet an %1$s. Ich sage dir, wenn es eine Antwort gibt."
+],
+"reach_not_sent": [
+"d197a24482",
+"Die Nachricht an %1$s konnte nicht gesendet werden."
+],
+"reach_note": [
+"69b9ccaa94",
+"Agenten können einen Anruf oder eine Frage vorbereiten. Es geht nichts raus, bevor du Ja drückst."
+],
+"reach_off": [
+"db939ce756",
+"Anrufe und Nachrichten von Agenten: aus"
+],
+"reach_on": [
+"e12b73d26e",
+"Anrufe und Nachrichten von Agenten: an"
+],
+"reach_permission": [
+"42bc7c5310",
+"Android hat das nicht erlaubt. Öffne Infina in den Telefoneinstellungen, tippe auf die drei Punkte, dann auf „Eingeschränkte Einstellungen zulassen“ und versuche es erneut."
+],
+"reach_says": [
+"943108bbfc",
+"%1$s sagt: %2$s"
+],
+"reach_text": [
+"4e70d1fc90",
+"%1$s (Mein Assistent fragt für mich. Antworte einfach hier.)"
+],
+"reach_where": [
+"b7746b1c48",
+"Wo bist du gerade?"
+],
+"reach_who": [
+"85b02edf50",
+"Wer ist %1$s? Wähle die Person einmal aus, und ich merke mir das."
+],
 "ready": [
 "5fa7aac537",
 "Bereit"
@@ -1737,6 +1801,70 @@
 "pull_down": [
 "0973624663",
 "Agente desplegable"
+],
+"reach_ask": [
+"e1e74d3811",
+"¿Enviar esta pregunta como mensaje de texto?"
+],
+"reach_asked": [
+"3b721c5b19",
+"Le pregunté a %1$s. Te daré la respuesta."
+],
+"reach_call": [
+"347c5eea88",
+"¿Llamar ahora en altavoz?"
+],
+"reach_calling": [
+"8c4e01886c",
+"Llamando a %1$s."
+],
+"reach_failed": [
+"ccb63ddc31",
+"Eso no funcionó en este teléfono."
+],
+"reach_message": [
+"40eb49427e",
+"¿Enviar este mensaje?"
+],
+"reach_messaged": [
+"e77d8ee10b",
+"Enviado a %1$s. Te avisaré si hay respuesta."
+],
+"reach_not_sent": [
+"d197a24482",
+"No se pudo enviar el mensaje a %1$s."
+],
+"reach_note": [
+"69b9ccaa94",
+"Los agentes pueden preparar una llamada o pregunta por texto. Nada se envía hasta que toques Sí."
+],
+"reach_off": [
+"db939ce756",
+"Llamadas y mensajes de agentes: desactivados"
+],
+"reach_on": [
+"e12b73d26e",
+"Llamadas y mensajes de agentes: activados"
+],
+"reach_permission": [
+"42bc7c5310",
+"Android no lo permitió. Abre Infina en la configuración del teléfono, toca los tres puntos, luego Permite configuraciones restringidas y vuelve a intentarlo."
+],
+"reach_says": [
+"943108bbfc",
+"%1$s dice: %2$s"
+],
+"reach_text": [
+"4e70d1fc90",
+"%1$s (Mi asistente pregunta por mí. Solo responde aquí.)"
+],
+"reach_where": [
+"b7746b1c48",
+"¿Dónde estás ahora?"
+],
+"reach_who": [
+"85b02edf50",
+"¿Quién es %1$s? Elige a la persona una vez y lo recordaré."
 ],
 "ready": [
 "5fa7aac537",
@@ -2744,6 +2872,70 @@
 "0973624663",
 "Agent déroulant"
 ],
+"reach_ask": [
+"e1e74d3811",
+"Envoyer cette question par SMS ?"
+],
+"reach_asked": [
+"3b721c5b19",
+"J'ai demandé à %1$s. Je vous donnerai la réponse."
+],
+"reach_call": [
+"347c5eea88",
+"Appeler maintenant en haut-parleur ?"
+],
+"reach_calling": [
+"8c4e01886c",
+"Appel en cours vers %1$s."
+],
+"reach_failed": [
+"ccb63ddc31",
+"Cela ne fonctionne pas sur ce téléphone."
+],
+"reach_message": [
+"40eb49427e",
+"Envoyer ce message ?"
+],
+"reach_messaged": [
+"e77d8ee10b",
+"Envoyé à %1$s. Je vous tiendrai informé s'il y a une réponse."
+],
+"reach_not_sent": [
+"d197a24482",
+"Le message à %1$s n'a pas pu être envoyé."
+],
+"reach_note": [
+"69b9ccaa94",
+"Les agents peuvent préparer un appel ou une question par message. Rien n'est envoyé tant que vous ne validez pas."
+],
+"reach_off": [
+"db939ce756",
+"Appels et SMS des agents : désactivés"
+],
+"reach_on": [
+"e12b73d26e",
+"Appels et SMS des agents : activés"
+],
+"reach_permission": [
+"42bc7c5310",
+"Android a refusé l'accès. Ouvrez les paramètres du téléphone, lancez Infina, appuyez sur les trois points, puis Autoriser les paramètres restreints, et réessayez."
+],
+"reach_says": [
+"943108bbfc",
+"%1$s dit : %2$s"
+],
+"reach_text": [
+"4e70d1fc90",
+"%1$s (Mon assistant me pose la question. Répondez simplement ici.)"
+],
+"reach_where": [
+"b7746b1c48",
+"Où êtes-vous actuellement ?"
+],
+"reach_who": [
+"85b02edf50",
+"Qui est %1$s ? Sélectionnez la personne une fois, je m'en souviendrai."
+],
 "ready": [
 "5fa7aac537",
 "Prêt"
@@ -3673,6 +3865,70 @@
 "pull_down": [
 "0973624663",
 "ऊपर से आने वाला एजेंट"
+],
+"reach_ask": [
+"e1e74d3811",
+"यह सवाल संदेश से भेजें?"
+],
+"reach_asked": [
+"3b721c5b19",
+"%1$s से पूछ लिया। जवाब आते ही बताऊँगा।"
+],
+"reach_call": [
+"347c5eea88",
+"अभी स्पीकर पर कॉल करें?"
+],
+"reach_calling": [
+"8c4e01886c",
+"%1$s को कॉल कर रहा हूँ।"
+],
+"reach_failed": [
+"ccb63ddc31",
+"इस फ़ोन पर यह नहीं हो पाया।"
+],
+"reach_message": [
+"40eb49427e",
+"यह संदेश भेजें?"
+],
+"reach_messaged": [
+"e77d8ee10b",
+"%1$s को भेज दिया। जवाब आएगा तो बताऊँगा।"
+],
+"reach_not_sent": [
+"d197a24482",
+"%1$s को संदेश नहीं भेजा जा सका।"
+],
+"reach_note": [
+"69b9ccaa94",
+"एजेंट कॉल या संदेश तैयार कर सकते हैं। आपके हाँ दबाने से पहले कुछ नहीं जाता।"
+],
+"reach_off": [
+"db939ce756",
+"एजेंट से कॉल और संदेश: बंद"
+],
+"reach_on": [
+"e12b73d26e",
+"एजेंट से कॉल और संदेश: चालू"
+],
+"reach_permission": [
+"42bc7c5310",
+"Android ने अनुमति नहीं दी। फ़ोन सेटिंग में Infina खोलें, तीन बिंदु दबाएँ, Allow restricted settings चुनें और फिर कोशिश करें।"
+],
+"reach_says": [
+"943108bbfc",
+"%1$s का जवाब: %2$s"
+],
+"reach_text": [
+"4e70d1fc90",
+"%1$s (मेरा असिस्टेंट मेरी तरफ़ से पूछ रहा है। बस यहीं जवाब दें।)"
+],
+"reach_where": [
+"b7746b1c48",
+"आप अभी कहाँ हैं?"
+],
+"reach_who": [
+"85b02edf50",
+"%1$s कौन है? एक बार चुन लें, मैं याद रखूँगा।"
 ],
 "ready": [
 "5fa7aac537",
@@ -4671,6 +4927,70 @@
 "pull_down": [
 "0973624663",
 "Puxar agente"
+],
+"reach_ask": [
+"e1e74d3811",
+"Enviar esta pergunta como mensagem de texto?"
+],
+"reach_asked": [
+"3b721c5b19",
+"Perguntei a %1$s. Vou te passar a resposta."
+],
+"reach_call": [
+"347c5eea88",
+"Ligar agora em viva-voz?"
+],
+"reach_calling": [
+"8c4e01886c",
+"Ligando para %1$s."
+],
+"reach_failed": [
+"ccb63ddc31",
+"Isso não funcionou neste celular."
+],
+"reach_message": [
+"40eb49427e",
+"Enviar esta mensagem de texto?"
+],
+"reach_messaged": [
+"e77d8ee10b",
+"Enviado para %1$s. Avisarei se houver resposta."
+],
+"reach_not_sent": [
+"d197a24482",
+"A mensagem para %1$s não pôde ser enviada."
+],
+"reach_note": [
+"69b9ccaa94",
+"Os agentes podem preparar uma chamada ou pergunta por texto. Nada é enviado antes de você confirmar."
+],
+"reach_off": [
+"db939ce756",
+"Chamadas e mensagens dos agentes: desativadas"
+],
+"reach_on": [
+"e12b73d26e",
+"Chamadas e mensagens dos agentes: ativas"
+],
+"reach_permission": [
+"42bc7c5310",
+"O Android não permitiu. Abra as configurações do celular, toque em Infina, nos três pontinhos, depois em Permitir configurações restritas e tente novamente."
+],
+"reach_says": [
+"943108bbfc",
+"%1$s diz: %2$s"
+],
+"reach_text": [
+"4e70d1fc90",
+"%1$s (Meu assistente está perguntando por mim. Basta responder aqui.)"
+],
+"reach_where": [
+"b7746b1c48",
+"Onde você está agora?"
+],
+"reach_who": [
+"85b02edf50",
+"Quem é %1$s? Escolha a pessoa uma vez e eu lembrarei."
 ],
 "ready": [
 "5fa7aac537",
@@ -5697,6 +6017,70 @@
 "pull_down": [
 "0973624663",
 "下拉助手"
+],
+"reach_ask": [
+"e1e74d3811",
+"将此问题作为短信发送？"
+],
+"reach_asked": [
+"3b721c5b19",
+"我已向 %1$s 提问，稍后告知您答案。"
+],
+"reach_call": [
+"347c5eea88",
+"现在拨打免提电话？"
+],
+"reach_calling": [
+"8c4e01886c",
+"正在呼叫 %1$s。"
+],
+"reach_failed": [
+"ccb63ddc31",
+"此功能在此手机上不可用。"
+],
+"reach_message": [
+"40eb49427e",
+"发送此短信？"
+],
+"reach_messaged": [
+"e77d8ee10b",
+"已发送至 %1$s。如有回复，我会通知你。"
+],
+"reach_not_sent": [
+"d197a24482",
+"无法向 %1$s 发送消息。"
+],
+"reach_note": [
+"69b9ccaa94",
+"助手可通过短信准备来电或提问。在您点击“确认”前，不会发送任何内容。"
+],
+"reach_off": [
+"db939ce756",
+"来电和短信：已关闭"
+],
+"reach_on": [
+"e12b73d26e",
+"来电和短信：已开启"
+],
+"reach_permission": [
+"42bc7c5310",
+"Android 未允许此操作。请在手机设置中打开 Infina，点击三点菜单，选择“允许受限设置”，然后重试。"
+],
+"reach_says": [
+"943108bbfc",
+"%1$s 说：%2$s"
+],
+"reach_text": [
+"4e70d1fc90",
+"%1$s（我的助手正替我询问，直接在此回复即可。）"
+],
+"reach_where": [
+"b7746b1c48",
+"您现在在哪里？"
+],
+"reach_who": [
+"85b02edf50",
+"%1$s 是谁？请选择一次联系人，我会记住。"
 ],
 "ready": [
 "5fa7aac537",

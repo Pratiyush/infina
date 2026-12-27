@@ -31,6 +31,9 @@ interface ControlTarget {
     fun askContact(name: String): Boolean
     /** What was done, or null when the phone cannot. */
     fun phone(action: PhoneAction): String?
+    /** Calls or texts someone after the user's yes. Blocking, off the main thread. */
+    fun reach(r: Reach): Reply
+    fun asked(): List<Asked>
     val contactsAllowed: Boolean
     /** People with that name, or null when the user has not allowed looking them up. */
     fun contacts(name: String): List<ContactEntry>?
@@ -76,7 +79,23 @@ fun control(args: List<String>, target: ControlTarget): Reply {
         "tmux-host" -> if (target.startTmux()) ok() else Reply(1, "tmux did not start\n")
         "notify" -> rest.joinToString(" ").takeIf { it.isNotBlank() }?.let { target.notify(it); ok() } ?: bad("usage: infina notify TEXT")
         "wallpaper" -> if (target.setWallpaper(rest.firstOrNull().orEmpty())) ok() else bad("usage: infina wallpaper ${Wallpaper.CHOICES.joinToString("|")}")
-        "phone" -> {
+        "ask" -> {
+            val who = rest.firstOrNull().orEmpty(); val text = rest.drop(1).joinToString(" ").trim()
+            if (who == "replies") ok(target.asked().takeLast(10).joinToString("\n") { a -> "%tF %<tR\t%s\t%s\t%s".format(a.at, a.who, a.text, a.reply ?: "(no answer yet)") }.ifEmpty { "Nobody was asked yet" })
+            else if (who.isEmpty() || text.isEmpty() || text.length > 300) bad("usage: infina ask WHO|NUMBER \"QUESTION\" (up to 300 letters), infina ask replies")
+            else if (!target.onScreen) Reply(1, "Infina is not on screen, so the user cannot be asked. Use infina notify to tell them.\n")
+            else target.reach(Reach(who, text))
+        }
+        "message" -> {
+            val who = rest.firstOrNull().orEmpty(); val text = rest.drop(1).joinToString(" ").trim()
+            if (who.isEmpty() || text.isEmpty() || text.length > 300) bad("usage: infina message WHO|NUMBER \"TEXT\" (up to 300 letters)")
+            else if (!target.onScreen) Reply(1, "Infina is not on screen, so the user cannot be asked. Use infina notify to tell them.\n")
+            else target.reach(Reach(who, text, plain = true))
+        }
+        "phone" -> if (rest.firstOrNull() == "call") {
+            val who = rest.drop(1).joinToString(" ").trim()
+            if (who.isEmpty()) bad("usage: infina phone call WHO|NUMBER") else if (!target.onScreen) Reply(1, "Infina is not on screen, so the user cannot be asked.\n") else target.reach(Reach(who, null))
+        } else {
             val action = parsePhoneCommand(rest)
             if (action == null) bad("usage: infina phone timer 10m|alarm 07:30|open ADDRESS or APP|search TEXT|map PLACE|dial NUMBER|event TITLE|share TEXT|email ADDRESS SUBJECT TEXT|sms NUMBER TEXT|whatsapp NUMBER TEXT|settings ${SETTINGS_PAGES.keys.joinToString("|")}")
             else if (!target.onScreen) Reply(1, "Infina is not on screen, and Android only lets apps on screen open things. Use infina notify to tell the user.\n")
@@ -126,4 +145,4 @@ fun control(args: List<String>, target: ControlTarget): Reply {
     }
 }
 
-private const val REFUSED = "The user said no, or did not answer. Do not try again or find another way. Ask what they would like instead.\n"
+internal const val REFUSED = "The user said no, or did not answer. Do not try again or find another way. Ask what they would like instead.\n"

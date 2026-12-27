@@ -49,13 +49,15 @@ class Alerts(private val context: Context) {
         return true
     }
 
+    /** Someone's answer to a question. Hidden on the lock screen, as it can say where they are. */
+    fun answer(text: String) { if (!appVisible && !homeVisible) remind(text) }
     /** Reminders always show: the user asked for them. Without permission, the parrot still tells. */
     fun remind(text: String) {
         if (!allowed()) return
         manager.createNotificationChannel(NotificationChannel("reminders", context.getString(R.string.reminders), NotificationManager.IMPORTANCE_HIGH))
         val open = PendingIntent.getActivity(context, 2, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         manager.notify(text.hashCode(), Notification.Builder(context, "reminders").setSmallIcon(R.drawable.ic_prompt).setContentTitle(text)
-            .setContentIntent(open).setAutoCancel(true).setCategory(Notification.CATEGORY_REMINDER).build())
+            .setContentIntent(open).setAutoCancel(true).setCategory(Notification.CATEGORY_REMINDER).setVisibility(Notification.VISIBILITY_PRIVATE).build())
     }
 
     fun clear() = manager.cancel(ID)

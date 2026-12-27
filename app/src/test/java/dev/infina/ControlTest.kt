@@ -32,6 +32,9 @@ class ControlTest {
         var yes = true; var asked2 = 0
         override fun ask(action: PhoneAction): Boolean { asked2++; return yes }
         override fun askContact(name: String): Boolean { asked2++; return yes }
+        var reached: Reach? = null
+        override fun reach(r: Reach): Reply { reached = r; return Reply(0, "ok\n") }
+        override fun asked() = listOf(Asked("wife", "+491510000000", "Where are you?", 0, "At home", 5))
         override var contactsAllowed = false
         override fun contacts(name: String): List<ContactEntry>? = listOf(ContactEntry("Anna", "phone", "0151 2345678"))
         var did: PhoneAction? = null; override var onScreen = true
