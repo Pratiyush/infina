@@ -13,6 +13,15 @@ Everything asked for or suggested, in one place. New ideas go at the bottom of "
 - [ ] More starter skills: notes, calendar, Git helper
 - [ ] Phone requests in other languages without an agent
 
+## Ideas: calls and messages (exploring, nothing decided)
+
+- [ ] Call helper skill: finds the number and opening hours, writes what to say in German, English or Hindi, puts the number in the dialler
+- [ ] WhatsApp drafts: opens the chat with the text written, the user presses send
+- [ ] Better voices for the parrot and for reading aloud, in German, English and Hindi
+- [ ] Answer incoming messages from the bar or the parrot, after the user approves the text (needs notification access)
+- [ ] Automatic calls through an internet phone service: says it is an AI, asks before recording, reports back with a translation. Needs an account and costs money per minute
+- [ ] Agents that tap inside other apps. GitHub version only, with approval before anything is sent
+
 ## Before a wide launch
 
 - [ ] One real task with a signed-in agent (owner)
