@@ -9,6 +9,8 @@ You do not need to be an Android developer. These are good first contributions, 
 | Give the parrot a new line | `pet_tips` or `pet_woken` in `values/values.xml` | 5 minutes |
 | Share a theme | Your own repository named `infina-NAME-theme` or `omarchy-NAME-theme`, with a `colors.toml` | 30 minutes |
 | Add a tool people can install | One small file in `app/src/main/assets/guest/tools/` | 30 minutes |
+| Write a skill for all agents | A folder in `app/src/main/assets/guest/agents/skills/`. See [docs/skills.md](docs/skills.md) | 1 hour |
+| Teach Infina a phrase | A line in `PhoneTest.kt` or `ReachTest.kt`, then the rule in `Phone.kt` or `Reach.kt` | 1 hour |
 | Draw the parrot a costume | Sprites like `res/drawable-nodpi/parrot.png` | An evening |
 
 ## Adding a language
@@ -21,6 +23,10 @@ You do not need to be an Android developer. These are good first contributions, 
 Shipped now: English, Hindi, German, Spanish, French, Brazilian Portuguese and Simplified Chinese. All except English and Hindi were translated by a local AI model, so corrections from native speakers are especially welcome.
 
 Wanted next: Arabic, Bengali, Indonesian, Japanese, Korean, Marathi, Polish, Russian, Tamil, Telugu, Turkish, Ukrainian, Urdu, Vietnamese.
+
+## Building
+
+See [AGENTS.md](AGENTS.md) for the build steps, where things are, and the rules. It is written for coding agents and works for people too. Open work is in [do.md](do.md).
 
 ## Checks
 

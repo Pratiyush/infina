@@ -12,6 +12,9 @@ Infina is an Android home screen for developers with real Linux inside: Debian u
 | [docs/features.md](docs/features.md) | Everything that works today and how it was checked |
 | [docs/architecture.md](docs/architecture.md) | How the parts fit together |
 | [CHANGELOG.md](CHANGELOG.md) | What each version brought |
+| [docs/guide.md](docs/guide.md), [docs/commands.md](docs/commands.md), [docs/skills.md](docs/skills.md) | For users: how to use it, all commands, skills |
+| [SECURITY.md](SECURITY.md), [PRIVACY.md](PRIVACY.md) | What protects the user, and what does not |
+| [HANDOVER.md](HANDOVER.md) | The prompt that starts a new agent on this project |
 | `private/STATUS.md` | Where work stopped last. Only on the owner's devices, never in Git |
 
 ## Rules
@@ -23,7 +26,8 @@ Infina is an Android home screen for developers with real Linux inside: Debian u
 5. Follow Omarchy's names and ideas where they fit a phone. Do not use its name or logo as branding.
 6. Short, simple words in the app. No jargon in anything a user reads.
 7. New rules for spoken requests start as a line in `PhoneTest.kt` or `ReachTest.kt`. When unsure, a request goes to the agent.
-8. No ads, no tracking, no server. A new permission needs a reason in `PRIVACY.md` and must be asked for only when used.
+8. `docs/commands.md` mirrors `infina help`. Change both together.
+9. No ads, no tracking, no server. A new permission needs a reason in `PRIVACY.md` and must be asked for only when used.
 
 ## Where things are
 

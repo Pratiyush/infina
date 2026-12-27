@@ -4,14 +4,14 @@
 
 **A developer home screen for Android, with real Linux inside.** Debian, live terminals, projects and coding agents on a normal phone. No root, no server, no ads.
 
-[Website](https://pratiyush.github.io/infina/) · [Download the beta](https://github.com/Pratiyush/infina/releases) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Privacy](PRIVACY.md)
+[Website](https://pratiyush.github.io/infina/) · [Download the beta](https://github.com/Pratiyush/infina/releases) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Guide](docs/guide.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md)
 
 <img src="docs/img/home.png" width="240" alt="Home screen with a live terminal"> <img src="docs/img/agents.png" width="240" alt="Agent deck"> <img src="docs/img/tools.png" width="240" alt="Tools with sizes">
 
 ## What it does
 
 - **Linux:** Debian 13 with `apt`, Bash, Zsh, tmux, Git, Python, Node, Neovim and more.
-- **Agents:** Claude Code, Codex, OpenCode and Antigravity in their own real interface. Start, stop, resume.
+- **Agents:** Claude Code, Codex, OpenCode and Antigravity in their own real interface. Start them in a folder you choose, stop them, and resume any earlier conversation.
 - **Home screen:** your apps, projects and running terminals in one place. Optional.
 - **Say it:** "set a timer for ten minutes", "open google.com". Harder requests go to your agent.
 - **Reach people:** "call my wife", "where is my wife?", "message my wife I am late". You tap yes before anything goes out. Agents can prepare the same.
@@ -55,7 +55,9 @@ python3 rootfs/build-image.py layer.tgz app/src/main/assets/debian.tgz
 
 ## Help
 
-Fix a translation, add a parrot line, share a theme. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Working with a coding agent? It should read [AGENTS.md](AGENTS.md). [All features](docs/features.md) · [To do](do.md)
+Fix a translation, add a parrot line, share a theme. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Working with a coding agent? Give it the prompt in [HANDOVER.md](HANDOVER.md).
+
+**All documents:** [guide](docs/guide.md) · [commands](docs/commands.md) · [skills](docs/skills.md) · [features](docs/features.md) · [architecture](docs/architecture.md) · [to do](do.md) · [roadmap](ROADMAP.md) · [changelog](CHANGELOG.md)
 
 ## Licence
 

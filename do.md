@@ -8,6 +8,8 @@ Everything asked for or suggested, in one place, in order. Agents: add new wishe
 - [ ] **Phone control (ADB) switch** in System, off by default. Lets Infina switch Wi-Fi, Bluetooth and brightness, place WhatsApp messages after a yes, and more, without a computer. Proven on an emulator: Infina paired with its own phone and switched Bluetooth and Wi-Fi. Details below
 - [ ] **Try a real task with a signed-in agent** on the phone, using the skills (owner)
 
+- [ ] **Keep programs inside Infina from calling or texting on their own.** They run with the app's rights, so the question on screen protects against agents that follow the rules, not against harmful programs
+
 ## Next
 
 - [ ] Talk mode: a spoken conversation with the default agent. Tap, talk, the agent answers aloud, then it listens again. English, Hindi, German, all on the phone
@@ -80,7 +82,7 @@ ADB is Android's debugging access. The user pairs once; after a restart it must 
 
 ## Done
 
-- [x] 0.9.2 Agents ask which folder to work in, with a suggested name · Enter key beside the arrows · AGENTS.md, feature list and this list
+- [x] 0.9.2 Agents ask which folder to work in, with a suggested name · Enter key beside the arrows · AGENTS.md, feature list and this list · guide, commands, skills, security page and handover prompt
 - [x] 0.9.1 Call, ask and message people by name, on the phone alone
 - [x] 0.9.0 Resume the exact conversation · home messages continue with the default agent · one skills folder for all agents · contact lookup · WhatsApp, text and email drafts · a yes on screen before anything reaches a person · better parrot voice
 - [x] 0.8.1 Readable clock and battery icons on any wallpaper
