@@ -4,6 +4,9 @@ Everything asked for or suggested, in one place. New ideas go at the bottom of "
 
 ## Next
 
+- [ ] Talk mode: a live spoken conversation with the default agent, all on the phone, without ADB. Hold or tap to talk, the agent answers aloud, then it listens again. English, Hindi, German
+- [ ] `talk` skill: short spoken answers, no code read aloud, confirm before acting
+- [ ] Optional natural voice download: Supertonic 3 (99M parameters, has English, Hindi and German, Open RAIL-M licence, must say it is a machine voice)
 - [ ] Antigravity: list every earlier conversation with its title, not only the latest
 - [ ] Ask "Continue where you left off?" when Infina comes back after Android closed it
 - [ ] Skills screen: see, turn on or off, remove
@@ -18,8 +21,8 @@ Everything asked for or suggested, in one place. New ideas go at the bottom of "
 - [ ] Call helper skill: finds the number and opening hours, writes what to say in German, English or Hindi, puts the number in the dialler
 - [ ] An even more natural voice, as an optional download, for German, English and Hindi
 - [ ] Answer incoming messages from the bar or the parrot, after the user approves the text (needs notification access)
-- [ ] Calls on your own SIM card, beta and GitHub version only. The owner's phone passed the first check (`tools/call/check.sh`). Says it is an AI, asks before recording, reports the answer. The user approves the number and the words before every call
-- [ ] The same through an internet phone service, for phones where that does not work. Costs money per minute
+- [ ] Paused: calls on your own SIM card. Needs ADB, which the owner does not want. First test: dialing worked, but it was a Wi-Fi call and stayed silent (`tools/call`)
+- [ ] AI calls without ADB: Infina as its own internet phone (SIP). It then owns the sound, so an agent can speak and listen. Needs a phone account of the user's own and costs money per minute
 - [ ] Agents that tap inside other apps. GitHub version only, with approval before anything is sent
 
 ## What agents can do on the phone: without and with ADB
