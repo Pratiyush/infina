@@ -70,6 +70,7 @@ class HomeActivity : ComponentActivity() {
                 if (system) window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER) else window.clearFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)
             }
             CompositionLocalProvider(LocalMotion provides (visits >= 0 && ValueAnimator.areAnimatorsEnabled())) { HomeScreen(this) }
+            AskDialog(app)
         }
     }
 

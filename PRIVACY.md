@@ -29,8 +29,9 @@ Programs you install inside Infina, including AI agents, share one home folder a
 | Run in the background | Keeps your open terminals alive, with a visible notification |
 | Start after reboot | Sets your reminders again |
 | Set alarms | When you ask for a timer or alarm |
+| Contacts | Only if you turn on "Contacts for agents". Off until then. Agents can look up one name at a time, and what they find goes to the company behind that agent |
 
-Infina does not ask for your contacts, location, messages, files outside the app, or accessibility access.
+Infina does not ask for your location, messages, files outside the app, or accessibility access.
 
 ## The website
 

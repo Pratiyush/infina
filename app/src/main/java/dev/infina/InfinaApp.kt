@@ -27,6 +27,8 @@ class InfinaApp : Application() {
     val alerts by lazy { Alerts(this) }
     val pet by lazy { Pet(this) }
     val voice by lazy { Voice(this) }
+    val contacts by lazy { Contacts(this) }
+    val asker = Asker()
     val themes by lazy { Themes(this, File(filesDir, "home")) { sessions.recolour(); if (started) runHidden("infina", "hook", "theme-set", Palette.theme.id) } }
     val fonts by lazy { Fonts(this, File(filesDir, "home")) { runHidden("infina", "hook", "font-set", it) } }
     val wallpaper by lazy { Wallpaper(this, File(filesDir, "home")) }
@@ -122,9 +124,15 @@ class InfinaApp : Application() {
         override fun reminders() = this@InfinaApp.reminders.list.sortedBy { it.at }.map { it.at to it.text }
         override fun phone(action: PhoneAction): String? {
             if (action is PhoneAction.App && launcher.known.isEmpty()) launcher.load()
-            return action.run(this@InfinaApp, this@InfinaApp)
+            val task = java.util.concurrent.FutureTask { action.run(this@InfinaApp, this@InfinaApp) }
+            Handler(Looper.getMainLooper()).post(task)
+            return task.get(10, java.util.concurrent.TimeUnit.SECONDS)
         }
+        override val contactsAllowed get() = this@InfinaApp.contacts.enabled
         override val onScreen get() = alerts.appVisible || alerts.homeVisible
+        override fun ask(action: PhoneAction): Boolean = action.question(this@InfinaApp).let { (title, detail) -> asker.ask(title, detail) }
+        override fun askContact(name: String): Boolean = asker.ask(getString(R.string.ask_contact), name)
+        override fun contacts(name: String): List<ContactEntry>? = this@InfinaApp.contacts.find(name)
         override fun reloadWebApps() = webApps.reload()
         override fun petSay(text: String) = pet.hear(text)
         override fun petName(name: String) = pet.rename(name)

@@ -45,6 +45,9 @@
     <string name="projects_running">运行中的项目</string>
     <string name="channel_alerts">完成提醒</string>
     <string name="bell">%1$s 需要你注意</string>
+    <string name="contacts_on">智能体联系人：已开启</string>
+    <string name="contacts_off">智能体联系人：已关闭</string>
+    <string name="contacts_note">允许智能体逐个查询联系人。查询结果将同步至智能体所属公司。</string>
     <string name="alerts_on">完成提醒：开启</string>
     <string name="alerts_off">完成提醒：关闭</string>
     <string name="alerts_detail">当你在其他应用时，通知你长命令或代理已完成。</string>
@@ -121,6 +124,10 @@
     <string name="pet_quiet">没有正在运行的进程。我的栖木上一片宁静！</string>
     <string name="pet_mute">关闭语音</string>
     <string name="pet_talk">开启语音</string>
+    <string name="voice_next">试试其他声音</string>
+    <string name="voice_sample">你好！我是 %1$s。你喜欢这个声音吗？</string>
+    <string name="voice_place">第 %1$d 个声音，共 %2$d 个</string>
+    <string name="voice_none">此语言没有可用的语音。请在手机的文本转语音设置中添加。</string>
     <string name="terminal_widget_hint">点击打开一个。它会实时显示在这里，你可以滑动切换所有已打开的终端。</string>
     <string name="full_screen">全屏</string>
     <string name="no_projects_open">未打开项目</string>
@@ -183,6 +190,16 @@
     <string name="no_title">最新对话</string>
     <string name="conversations_show">显示对话</string>
     <string name="conversations_hide">隐藏对话</string>
+    <string name="did_pick">我不确定 %1$s 是谁，请在此选择。</string>
+    <string name="ask_yes">是</string>
+    <string name="ask_no">不</string>
+    <string name="ask_dial">你的代理想拨打这个号码。你按下呼叫按钮。</string>
+    <string name="ask_email">你的代理写了这封邮件。你按下发送按钮。</string>
+    <string name="ask_sms">你的代理写了这条短信。你按下发送按钮。</string>
+    <string name="ask_whatsapp">你的代理写了这条 WhatsApp 消息。你按下发送按钮。</string>
+    <string name="ask_share">你的代理想分享这段文字。</string>
+    <string name="ask_event">你的代理想启动这个日历条目。</string>
+    <string name="ask_contact">你的代理想在你的联系人中查找这个人。</string>
     <string name="did_event">在日历中完成此条目。</string>
     <string name="did_share">选择分享位置。</string>
     <string name="do_phone">立即执行：“%1$s”</string>

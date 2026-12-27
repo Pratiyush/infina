@@ -26,8 +26,14 @@ interface ControlTarget {
     fun remind(at: Long, text: String)
     fun reminders(): List<Pair<Long, String>>
     fun reloadWebApps()
+    /** Shows the user what an agent wants to do, and waits for their tap. Blocking, off the main thread. */
+    fun ask(action: PhoneAction): Boolean
+    fun askContact(name: String): Boolean
     /** What was done, or null when the phone cannot. */
     fun phone(action: PhoneAction): String?
+    val contactsAllowed: Boolean
+    /** People with that name, or null when the user has not allowed looking them up. */
+    fun contacts(name: String): List<ContactEntry>?
     /** Android only lets an app that is on screen open things. */
     val onScreen: Boolean
     fun petSay(text: String)
@@ -72,9 +78,19 @@ fun control(args: List<String>, target: ControlTarget): Reply {
         "wallpaper" -> if (target.setWallpaper(rest.firstOrNull().orEmpty())) ok() else bad("usage: infina wallpaper ${Wallpaper.CHOICES.joinToString("|")}")
         "phone" -> {
             val action = parsePhoneCommand(rest)
-            if (action == null) bad("usage: infina phone timer 10m|alarm 07:30|open ADDRESS or APP|search TEXT|map PLACE|dial NUMBER|event TITLE|share TEXT|email ADDRESS SUBJECT TEXT|sms NUMBER TEXT|settings ${SETTINGS_PAGES.keys.joinToString("|")}")
+            if (action == null) bad("usage: infina phone timer 10m|alarm 07:30|open ADDRESS or APP|search TEXT|map PLACE|dial NUMBER|event TITLE|share TEXT|email ADDRESS SUBJECT TEXT|sms NUMBER TEXT|whatsapp NUMBER TEXT|settings ${SETTINGS_PAGES.keys.joinToString("|")}")
             else if (!target.onScreen) Reply(1, "Infina is not on screen, and Android only lets apps on screen open things. Use infina notify to tell the user.\n")
+            else if (action.reachesSomeone() && !target.ask(action)) Reply(1, REFUSED)
             else target.phone(action)?.let { ok(it) } ?: Reply(1, "The phone has nothing that can do that\n")
+        }
+        "contacts" -> {
+            val name = rest.drop(1).joinToString(" ")
+            if (rest.firstOrNull() != "find" || contactQuery(name) == null) bad("usage: infina contacts find NAME (two letters or more)")
+            else if (!target.contactsAllowed) Reply(1, "Looking up contacts is off. The user can turn it on in Infina: menu, System, \"Contacts for agents\".\n")
+            else if (!target.onScreen) Reply(1, "Infina is not on screen, so the user cannot be asked. Use infina notify to tell them.\n")
+            else if (!target.askContact(name)) Reply(1, REFUSED)
+            else target.contacts(name)?.let { found -> if (found.isEmpty()) Reply(1, "Nobody called \"$name\"\n") else ok(found.joinToString("\n") { "${it.name}\t${it.kind}\t${it.value}" }) }
+                ?: Reply(1, "Looking up contacts is off\n")
         }
         "webapps" -> { target.reloadWebApps(); ok() }
         "remind" -> if (rest.isEmpty() || rest[0] == "list") ok(target.reminders().joinToString("\n") { (at, text) -> "%tF %<tR  %s".format(at, text) }.ifEmpty { "No reminders" })
@@ -109,3 +125,5 @@ fun control(args: List<String>, target: ControlTarget): Reply {
         else -> bad("Unknown request")
     }
 }
+
+private const val REFUSED = "The user said no, or did not answer. Do not try again or find another way. Ask what they would like instead.\n"

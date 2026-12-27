@@ -8,11 +8,14 @@ What each version brought, newest first. Versions before 0.8.0 were private buil
 - Earlier conversations open like a folder on the agent page. Tap one, and you are back in exactly that conversation.
 - Messages from the home screen, typed or spoken, go to your default agent and carry on the current conversation. "In a new conversation" starts fresh.
 - One skills folder, `~/.skills`, for all agents. A skill you add there works in Claude Code, Codex, OpenCode and Antigravity.
-- Five starter skills: phone, message, settings, infina, and one that makes new skills.
-- Agents can write an email or text message for you. You press send.
+- Six starter skills: phone, message, contact-grab, settings, infina, and one that makes new skills.
+- Agents can write an email, text or WhatsApp message for you, also to numbers without a country code. You press send.
+- Agents can look up one contact by name, if you turn on "Contacts for agents" in System. It is off until you do.
 - `infina agent conversations` and `infina skill`.
+- The parrot uses the most natural voice on your phone, and you can try others under Appearance.
 
 **Safe by design**
+- Before an agent opens a call, message, email or contact, Infina shows you exactly who and what, and waits for your tap. Agents cannot press it.
 - A message from the home screen is never typed into an agent that is asking a question, so it cannot approve anything by accident. It is copied for you instead.
 
 **Fixed**

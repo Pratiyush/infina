@@ -42,7 +42,8 @@ Infina: control this phone's Linux environment
   infina update                   Linux, agents and themes together
   infina phone timer 10m [LABEL] | alarm 07:30 [LABEL] | open ADDRESS or APP | search TEXT
                map PLACE | dial NUMBER | event TITLE | share TEXT | settings wifi
-               email ADDRESS SUBJECT TEXT | sms NUMBER TEXT
+               email ADDRESS SUBJECT TEXT | sms NUMBER TEXT | whatsapp NUMBER TEXT
+  infina contacts find NAME       Look someone up, if the user allowed it
   infina remind 20m|18:30 TEXT | list
   infina webapp add NAME ADDRESS | list | remove NAME
   infina pet say TEXT|name NAME|show|hide|talk|mute    The parrot on the home screen
@@ -57,7 +58,7 @@ U
 cmd="${1:-help}"; [ $# -gt 0 ] && shift
 case "$cmd" in
   help|-h|--help) usage ;;
-  status|tab|font|show|notify|pet|remind|wallpaper|phone) app "$cmd" "$@" ;;
+  status|tab|font|show|notify|pet|remind|wallpaper|phone|contacts) app "$cmd" "$@" ;;
   copy) head -c 1000000 | app_stdin copy ;;
   tools) . "$ROOT/lib/tools.sh"; tools_list "$@" ;;
   install) . "$ROOT/lib/tools.sh"; tools_install "$@" ;;

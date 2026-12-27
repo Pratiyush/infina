@@ -47,6 +47,9 @@ Your home folder (/root) is kept: projects, SSH keys, settings and agent logins.
     <string name="projects_running">Projects running</string>
     <string name="channel_alerts">Finished alerts</string>
     <string name="bell">%1$s wants your attention</string>
+    <string name="contacts_on">Contacts for agents: on</string>
+    <string name="contacts_off">Contacts for agents: off</string>
+    <string name="contacts_note">Lets agents look up one name at a time. What they find goes to the company behind the agent.</string>
     <string name="alerts_on">Finished alerts: on</string>
     <string name="alerts_off">Finished alerts: off</string>
     <string name="alerts_detail">Tells you when a long command or an agent finishes while you are in another app.</string>
@@ -123,6 +126,10 @@ Your home folder (/root) is kept: projects, SSH keys, settings and agent logins.
     <string name="pet_quiet">Nothing is running. All quiet on my perch!</string>
     <string name="pet_mute">Turn the voice off</string>
     <string name="pet_talk">Turn the voice on</string>
+    <string name="voice_next">Try another voice</string>
+    <string name="voice_sample">Hello! I am %1$s. Do you like this voice?</string>
+    <string name="voice_place">Voice %1$d of %2$d</string>
+    <string name="voice_none">No other voice for this language on the phone. Add some in the phone settings, under text-to-speech.</string>
     <string-array name="pet_woken">
         <item>Ouch! Why did you wake me up?</item>
         <item>Hey! I was dreaming about mangoes.</item>
@@ -208,6 +215,16 @@ Your home folder (/root) is kept: projects, SSH keys, settings and agent logins.
         <item quantity="one">%1$d conversation</item>
         <item quantity="other">%1$d conversations</item>
     </plurals>
+    <string name="did_pick">I am not sure who %1$s is. Pick them here.</string>
+    <string name="ask_yes">Yes</string>
+    <string name="ask_no">No</string>
+    <string name="ask_dial">Your agent wants to call this number. You press call afterwards.</string>
+    <string name="ask_email">Your agent wrote this email. You press send afterwards.</string>
+    <string name="ask_sms">Your agent wrote this text message. You press send afterwards.</string>
+    <string name="ask_whatsapp">Your agent wrote this WhatsApp message. You press send afterwards.</string>
+    <string name="ask_share">Your agent wants to share this text.</string>
+    <string name="ask_event">Your agent wants to start this calendar entry.</string>
+    <string name="ask_contact">Your agent wants to look up this person in your contacts.</string>
     <string name="did_event">Finish the entry in your calendar.</string>
     <string name="did_share">Choose where to share it.</string>
     <string name="do_phone">Do it now: “%1$s”</string>

@@ -45,6 +45,9 @@
     <string name="projects_running">Proyectos en ejecución</string>
     <string name="channel_alerts">Alertas finalizadas</string>
     <string name="bell">%1$s quiere tu atención</string>
+    <string name="contacts_on">Contactos para agentes: activados</string>
+    <string name="contacts_off">Contactos para agentes: desactivados</string>
+    <string name="contacts_note">Permite a los agentes buscar un nombre a la vez. Lo que encuentren se envía a la empresa detrás del agente.</string>
     <string name="alerts_on">Alertas finalizadas: activadas</string>
     <string name="alerts_off">Alertas finalizadas: desactivadas</string>
     <string name="alerts_detail">Te avisa cuando un comando largo o un agente termina mientras estás en otra aplicación.</string>
@@ -121,6 +124,10 @@
     <string name="pet_quiet">Nada en ejecución. Todo tranquilo en mi posadero.</string>
     <string name="pet_mute">Silenciar la voz</string>
     <string name="pet_talk">Activar la voz</string>
+    <string name="voice_next">Prueba otra voz</string>
+    <string name="voice_sample">¡Hola! Soy %1$s. ¿Te gusta esta voz?</string>
+    <string name="voice_place">Voz %1$d de %2$d</string>
+    <string name="voice_none">No hay otra voz para este idioma en el teléfono. Añade algunas en la configuración del teléfono, bajo texto a voz.</string>
     <string name="terminal_widget_hint">Toca para abrir uno. Se muestra aquí en vivo y puedes deslizar entre todas las abiertas.</string>
     <string name="full_screen">Pantalla completa</string>
     <string name="no_projects_open">No hay proyectos abiertos</string>
@@ -183,6 +190,16 @@
     <string name="no_title">Última conversación</string>
     <string name="conversations_show">Mostrar conversaciones</string>
     <string name="conversations_hide">Ocultar conversaciones</string>
+    <string name="did_pick">No estoy seguro de quién es %1$s. Selecciónalo aquí.</string>
+    <string name="ask_yes">Sí</string>
+    <string name="ask_no">No</string>
+    <string name="ask_dial">Tu agente quiere llamar a este número. Presiona llamar después.</string>
+    <string name="ask_email">Tu agente escribió este correo. Presiona enviar después.</string>
+    <string name="ask_sms">Tu agente escribió este mensaje de texto. Presiona enviar después.</string>
+    <string name="ask_whatsapp">Tu agente escribió este mensaje de WhatsApp. Presiona enviar después.</string>
+    <string name="ask_share">Tu agente quiere compartir este texto.</string>
+    <string name="ask_event">Tu agente quiere iniciar esta entrada del calendario.</string>
+    <string name="ask_contact">Tu agente quiere buscar a esta persona en tus contactos.</string>
     <string name="did_event">Finaliza la entrada en tu calendario.</string>
     <string name="did_share">Elige dónde compartirlo.</string>
     <string name="do_phone">Hazlo ahora: “%1$s”</string>

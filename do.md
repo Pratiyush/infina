@@ -16,11 +16,27 @@ Everything asked for or suggested, in one place. New ideas go at the bottom of "
 ## Ideas: calls and messages (exploring, nothing decided)
 
 - [ ] Call helper skill: finds the number and opening hours, writes what to say in German, English or Hindi, puts the number in the dialler
-- [ ] WhatsApp drafts: opens the chat with the text written, the user presses send
-- [ ] Better voices for the parrot and for reading aloud, in German, English and Hindi
+- [ ] An even more natural voice, as an optional download, for German, English and Hindi
 - [ ] Answer incoming messages from the bar or the parrot, after the user approves the text (needs notification access)
-- [ ] Automatic calls through an internet phone service: says it is an AI, asks before recording, reports back with a translation. Needs an account and costs money per minute
+- [ ] Calls on your own SIM card, beta and GitHub version only. The owner's phone passed the first check (`tools/call-check`). Says it is an AI, asks before recording, reports the answer. The user approves the number and the words before every call
+- [ ] The same through an internet phone service, for phones where that does not work. Costs money per minute
 - [ ] Agents that tap inside other apps. GitHub version only, with approval before anything is sent
+
+## What agents can do on the phone: without and with ADB
+
+ADB is Android's debugging access. The user has to switch it on, and after a restart again. It is far more powerful, so it stays off unless the user wants it, and never goes in the Google Play version.
+
+| Ability | Without ADB (now) | With ADB (planned) |
+|---|---|---|
+| Timer, alarm, reminder, open apps and pages | Yes | Yes |
+| Look up a contact by name | Yes, if allowed | Yes |
+| Write a text, WhatsApp or email | Yes, the user presses send | Same |
+| Call someone | Opens the dialler, the user presses call | Places the call after a yes |
+| Speak and listen in a normal call | No | Yes, on phones that pass the check |
+| Switch Wi-Fi, Bluetooth, brightness | Opens the settings page | Switches it directly |
+| Tap inside other apps | No | Possible, not planned |
+
+- [ ] A switch "Phone control (ADB)" in System, off by default, with a clear warning. Open question: programs in Infina are not walled off from each other, so an agent could use that access without asking. It must be limited to a short list of actions inside the app first.
 
 ## Before a wide launch
 
@@ -28,7 +44,7 @@ Everything asked for or suggested, in one place. New ideas go at the bottom of "
 - [ ] Security review
 - [ ] Other phones, Android 11 to 16, a full day on battery, TalkBack
 - [ ] Final signing key, kept and backed up by the owner
-- [ ] Google Play version
+- [ ] Google Play version, without the contacts permission
 - [ ] Check that the name "Infina" is free to use (owner)
 - [ ] Crash reports, sent only if the user chooses
 
@@ -47,6 +63,9 @@ Everything asked for or suggested, in one place. New ideas go at the bottom of "
 
 ## Done
 
+- [x] 0.9.0 WhatsApp and text drafts to a number, with the country code added
+- [x] 0.9.0 `contact-grab` skill: agents find one person by name, off until allowed
+- [x] 0.9.0 Better parrot voice, with a button to try others
 - [x] 0.9.0 Earlier conversations: open the list, tap one, carry on exactly there
 - [x] 0.9.0 Messages from the home screen continue with the default agent
 - [x] 0.9.0 One skills folder for all agents, with five starter skills, and email and text drafts

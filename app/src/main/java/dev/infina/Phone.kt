@@ -8,6 +8,8 @@ import android.net.Uri
 import android.provider.AlarmClock
 import android.provider.CalendarContract
 import android.provider.Settings
+import android.telephony.PhoneNumberUtils
+import android.telephony.TelephonyManager
 import java.util.Calendar
 
 /**
@@ -32,6 +34,7 @@ sealed interface PhoneAction {
     /** Opens it written out. The user presses send. */
     class Email(val to: String, val subject: String, val text: String) : PhoneAction
     class Sms(val number: String, val text: String) : PhoneAction
+    class WhatsApp(val number: String, val text: String) : PhoneAction
 }
 
 private const val SPAN = """(\d{1,4}\s*(?:hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)(?:\s*(?:and\s*)?\d{1,2}\s*(?:minutes?|mins?|m|seconds?|secs?|s))?)"""
@@ -125,6 +128,7 @@ fun parsePhoneCommand(args: List<String>): PhoneAction? {
         "dial" -> if (NUMBER.matches(all)) PhoneAction.Dial(all) else null
         "email" -> if (first.isEmpty() || EMAIL.matches(first)) PhoneAction.Email(first, rest.getOrElse(1) { "" }.take(300), rest.drop(2).joinToString(" ")) else null
         "sms" -> if (NUMBER.matches(first)) PhoneAction.Sms(first, rest.drop(1).joinToString(" ")) else null
+        "whatsapp" -> if (NUMBER.matches(first)) PhoneAction.WhatsApp(first, rest.drop(1).joinToString(" ")) else null
         "event" -> PhoneAction.Event(all.take(200))
         "share" -> PhoneAction.Share(all)
         "settings" -> if (first in SETTINGS_PAGES) PhoneAction.Page(first) else null
@@ -146,9 +150,16 @@ fun PhoneAction.run(app: InfinaApp, context: Context): String? {
         is PhoneAction.Event -> Intent(Intent.ACTION_INSERT, CalendarContract.Events.CONTENT_URI).putExtra(CalendarContract.Events.TITLE, title) to s(R.string.did_event)
         is PhoneAction.Share -> Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null) to s(R.string.did_share)
         is PhoneAction.Email -> Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + Uri.encode(to, "@"))).putExtra(Intent.EXTRA_SUBJECT, subject).putExtra(Intent.EXTRA_TEXT, text) to s(R.string.did_message)
-        is PhoneAction.Sms -> Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", number, null)).putExtra("sms_body", text) to s(R.string.did_message)
+        is PhoneAction.WhatsApp -> {
+            // WhatsApp needs the country code. Without one, the number is not opened, so it cannot reach a stranger.
+            val full = international(number, homeCountry(context)) ?: return null
+            view(Uri.parse("https://wa.me/" + full.drop(1)).buildUpon().appendQueryParameter("text", text).build()) to s(R.string.did_message)
+        }
+        is PhoneAction.Sms -> Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", international(number, homeCountry(context)) ?: number, null)).putExtra("sms_body", text) to s(R.string.did_message)
         is PhoneAction.Page -> Intent(SETTINGS_PAGES.getValue(name)) to s(R.string.did_open, name)
-        is PhoneAction.Contact -> Intent(Intent.ACTION_VIEW, android.provider.ContactsContract.Contacts.CONTENT_URI) to s(R.string.did_contact, name)
+        is PhoneAction.Contact -> app.contacts.find(name.replace(Regex("^my ", RegexOption.IGNORE_CASE), ""))?.filter { it.kind == "phone" }?.takeIf { l -> l.map { it.name }.distinct().size == 1 }?.first()
+            ?.let { Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", it.value, null)) to s(R.string.did_dial, it.name) }
+            ?: if (app.contacts.enabled) Intent(Intent.ACTION_VIEW, android.provider.ContactsContract.Contacts.CONTENT_URI) to s(R.string.did_pick, name) else Intent(Intent.ACTION_VIEW, android.provider.ContactsContract.Contacts.CONTENT_URI) to s(R.string.did_contact, name)
         is PhoneAction.Clock -> Intent(AlarmClock.ACTION_SHOW_ALARMS) to s(R.string.did_clock)
         is PhoneAction.App -> {
             val entry = named(app.launcher.known, name) { it.label } ?: return null
@@ -157,3 +168,12 @@ fun PhoneAction.run(app: InfinaApp, context: Context): String? {
     }
     return try { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); done } catch (e: ActivityNotFoundException) { null } catch (e: SecurityException) { null }
 }
+
+/** The SIM card's country, or the network's, or the language's. Needs no permission. */
+private fun homeCountry(context: Context): String {
+    val t = context.getSystemService(TelephonyManager::class.java)
+    return listOf(t?.simCountryIso, t?.networkCountryIso, context.resources.configuration.locales[0].country).firstOrNull { !it.isNullOrBlank() }.orEmpty().uppercase()
+}
+
+/** "0151 2345678" in Germany is "+491512345678". Null when it is not a complete number there. */
+private fun international(number: String, country: String): String? = PhoneNumberUtils.formatNumberToE164(number, country)

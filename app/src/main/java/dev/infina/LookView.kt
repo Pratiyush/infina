@@ -41,6 +41,13 @@ internal fun LookView(app: InfinaApp) {
                         Label(app.pet.name, Palette.text, 17, bold = true)
                         TextButton(stringResource(if (app.pet.enabled) R.string.pet_hide else R.string.pet_show)) { app.pet.enable(!app.pet.enabled) }
                         if (app.pet.enabled) TextButton(stringResource(if (app.pet.talks) R.string.pet_mute else R.string.pet_talk)) { app.pet.letTalk(!app.pet.talks) }
+                        if (app.pet.enabled && app.pet.talks) {
+                            val sample = stringResource(R.string.voice_sample, app.pet.name)
+                            var place by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+                            DisposableEffect(Unit) { onDispose { app.voice.close() } }
+                            TextButton(stringResource(R.string.voice_next)) { app.voice.next(sample) { at, of -> place = at to of } }
+                            place?.let { (at, of) -> Label(if (of == 0) stringResource(R.string.voice_none) else stringResource(R.string.voice_place, at, of), Palette.dim, 12) }
+                        }
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {

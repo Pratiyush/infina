@@ -212,6 +212,8 @@ private fun SystemView(activity: MainActivity, app: InfinaApp, ask: (Confirm) ->
         Card {
             TextButton(stringResource(if (activity.isHome) R.string.home_on else R.string.home_off)) { activity.toggleHome() }
             Note(stringResource(R.string.home_detail), Palette.dim, 13)
+            TextButton(stringResource(if (app.contacts.enabled) R.string.contacts_on else R.string.contacts_off)) { activity.toggleContacts() }
+            Note(stringResource(R.string.contacts_note), Palette.dim, 13)
             TextButton(stringResource(if (app.alerts.enabled) R.string.alerts_on else R.string.alerts_off)) { activity.toggleAlerts() }
             Note(stringResource(R.string.alerts_detail), Palette.dim, 13)
         }

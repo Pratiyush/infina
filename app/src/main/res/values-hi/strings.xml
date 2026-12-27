@@ -44,6 +44,9 @@
     <string name="projects_running">प्रोजेक्ट चल रहे हैं</string>
     <string name="channel_alerts">काम पूरा होने की सूचना</string>
     <string name="bell">%1$s आपका ध्यान चाहता है</string>
+    <string name="contacts_on">एजेंट के लिए संपर्क: चालू</string>
+    <string name="contacts_off">एजेंट के लिए संपर्क: बंद</string>
+    <string name="contacts_note">एजेंट एक बार में एक नाम खोज सकते हैं। जो मिलता है वह एजेंट बनाने वाली कंपनी तक जाता है।</string>
     <string name="alerts_on">पूरा होने की सूचना: चालू</string>
     <string name="alerts_off">पूरा होने की सूचना: बंद</string>
     <string name="alerts_detail">जब आप किसी और ऐप में हों और कोई लंबा कमांड या एजेंट पूरा हो, तब बताता है।</string>
@@ -120,6 +123,10 @@
     <string name="pet_quiet">कुछ नहीं चल रहा। मेरी डाल पर शांति है!</string>
     <string name="pet_mute">आवाज़ बंद करें</string>
     <string name="pet_talk">आवाज़ चालू करें</string>
+    <string name="voice_next">दूसरी आवाज़ सुनें</string>
+    <string name="voice_sample">नमस्ते! मैं %1$s हूँ। क्या यह आवाज़ अच्छी लगी?</string>
+    <string name="voice_place">आवाज़ %1$d / %2$d</string>
+    <string name="voice_none">इस भाषा की दूसरी आवाज़ फ़ोन में नहीं है। Android की टेक्स्ट-टू-स्पीच सेटिंग में जोड़ सकते हैं।</string>
     <string name="terminal_widget_hint">खोलने के लिए दबाएँ। यह यहाँ लाइव दिखेगा, और खुले टर्मिनल के बीच स्वाइप कर सकते हैं।</string>
     <string name="full_screen">पूरी स्क्रीन</string>
     <string name="no_projects_open">कोई प्रोजेक्ट खुला नहीं</string>
@@ -182,6 +189,16 @@
     <string name="no_title">पिछली बातचीत</string>
     <string name="conversations_show">बातचीत दिखाएँ</string>
     <string name="conversations_hide">बातचीत छिपाएँ</string>
+    <string name="did_pick">%1$s कौन है, पक्का नहीं पता। यहाँ चुनें।</string>
+    <string name="ask_yes">हाँ</string>
+    <string name="ask_no">नहीं</string>
+    <string name="ask_dial">एजेंट इस नंबर पर कॉल करना चाहता है। कॉल आप खुद दबाएँगे।</string>
+    <string name="ask_email">एजेंट ने यह ईमेल लिखा है। भेजें आप खुद दबाएँगे।</string>
+    <string name="ask_sms">एजेंट ने यह संदेश लिखा है। भेजें आप खुद दबाएँगे।</string>
+    <string name="ask_whatsapp">एजेंट ने यह WhatsApp संदेश लिखा है। भेजें आप खुद दबाएँगे।</string>
+    <string name="ask_share">एजेंट यह टेक्स्ट साझा करना चाहता है।</string>
+    <string name="ask_event">एजेंट यह कैलेंडर एंट्री शुरू करना चाहता है।</string>
+    <string name="ask_contact">एजेंट इस व्यक्ति को आपके संपर्कों में खोजना चाहता है।</string>
     <string name="did_event">कैलेंडर में बाकी भर दें।</string>
     <string name="did_share">चुनें कि कहाँ भेजना है।</string>
     <string name="do_phone">अभी करें: “%1$s”</string>

@@ -44,6 +44,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             LaunchedEffect(Palette.theme.isLight) { styleBars() }
             InfinaScreen(this, app)
+            AskDialog(app)
         }
     }
 
@@ -106,6 +107,8 @@ class MainActivity : ComponentActivity() {
     }
     override fun onStop() { app.alerts.appVisible = false; super.onStop() }
 
+    private val askContacts = registerForActivityResult(ActivityResultContracts.RequestPermission()) { app.contacts.enable(it) }
+    fun toggleContacts() { if (app.contacts.enabled) app.contacts.enable(false) else if (app.contacts.allowed()) app.contacts.enable(true) else askContacts.launch(Manifest.permission.READ_CONTACTS) }
     private val askNotifications = registerForActivityResult(ActivityResultContracts.RequestPermission()) { app.alerts.enable(it) }
     fun toggleAlerts() {
         if (app.alerts.enabled) app.alerts.enable(false)

@@ -29,6 +29,11 @@ class ControlTest {
         override fun remind(at: Long, text: String) { asked += at to text }
         override fun reminders() = asked
         override fun reloadWebApps() {}
+        var yes = true; var asked2 = 0
+        override fun ask(action: PhoneAction): Boolean { asked2++; return yes }
+        override fun askContact(name: String): Boolean { asked2++; return yes }
+        override var contactsAllowed = false
+        override fun contacts(name: String): List<ContactEntry>? = listOf(ContactEntry("Anna", "phone", "0151 2345678"))
         var did: PhoneAction? = null; override var onScreen = true
         override fun phone(action: PhoneAction): String? { did = action; return "done" }
         var said = ""; var called = ""; var visible = true
@@ -126,5 +131,20 @@ class ControlTest {
         assertEquals(listOf("git", "codex"), t.map { it.id })
         assertTrue(t[0].installed); assertEquals("1:2.47", t[0].version); assertFalse(t[1].installed)
         assertEquals(417, t[1].sizeMb); assertEquals("Careful", t[1].note)
+    }
+
+    /** An agent may prepare a call or message, but only the user's own tap lets it through. */
+    @Test fun nothingReachesAPersonWithoutAYes() {
+        for (c in listOf(listOf("dial", "030 1234567"), listOf("sms", "0151 2345678", "hi"), listOf("whatsapp", "0151 2345678", "hi"), listOf("email", "a@b.cc", "s", "t"), listOf("share", "x"), listOf("event", "x"))) {
+            val t = Fake().apply { yes = false }
+            assertEquals(c.toString(), 1, control(listOf("phone") + c, t).code); assertNull(c.toString(), t.did); assertEquals(1, t.asked2)
+            t.yes = true; assertEquals(0, control(listOf("phone") + c, t).code); assertNotNull(t.did)
+        }
+        val t = Fake(); control(listOf("phone", "timer", "5m"), t); assertEquals("a timer needs no question", 0, t.asked2)
+    }
+    @Test fun contactsNeedTheSwitchAndAYes() {
+        val t = Fake(); assertEquals(1, control(listOf("contacts", "find", "Anna"), t).code); assertEquals("off means no question either", 0, t.asked2)
+        t.contactsAllowed = true; t.yes = false; assertEquals(1, control(listOf("contacts", "find", "Anna"), t).code)
+        t.yes = true; assertTrue(control(listOf("contacts", "find", "Anna"), t).text.contains("0151")); assertEquals(2, control(listOf("contacts", "list"), t).code); assertEquals(2, control(listOf("contacts", "find", "%"), t).code)
     }
 }

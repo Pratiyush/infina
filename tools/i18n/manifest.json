@@ -56,6 +56,22 @@
 "52bf20d5a1",
 "Frag deinen Agenten: „%1$s“"
 ],
+"ask_contact": [
+"79b05495aa",
+"Dein Agent möchte diese Person in deinen Kontakten suchen."
+],
+"ask_dial": [
+"d2fcf9e9f9",
+"Dein Agent möchte diese Nummer anrufen. Du drückst danach auf Anrufen."
+],
+"ask_email": [
+"60a6480e16",
+"Dein Agent hat diese E-Mail geschrieben. Du drückst danach auf Senden."
+],
+"ask_event": [
+"69d987279b",
+"Dein Agent möchte diesen Kalendereintrag starten."
+],
 "ask_hint": [
 "4486a8cea3",
 "Öffne eine App oder frage %1$s…"
@@ -63,6 +79,26 @@
 "ask_new": [
 "61d6492cec",
 "In einem neuen Gespräch"
+],
+"ask_no": [
+"1ea442a134",
+"Nein"
+],
+"ask_share": [
+"37be2ede29",
+"Dein Agent möchte diesen Text teilen."
+],
+"ask_sms": [
+"3ae2ef2567",
+"Dein Agent hat diese SMS geschrieben. Du drückst danach auf Senden."
+],
+"ask_whatsapp": [
+"62fb240a02",
+"Dein Agent hat diese WhatsApp-Nachricht geschrieben. Du drückst danach auf Senden."
+],
+"ask_yes": [
+"85a39ab345",
+"Ja"
 ],
 "back": [
 "4fa0834d68",
@@ -131,6 +167,18 @@
 "close_terminal": [
 "0d863226d9",
 "Terminal %1$d schließen"
+],
+"contacts_note": [
+"9e2508accc",
+"Lässt Agenten einen Namen nach dem anderen nachschauen. Das Ergebnis geht an das Unternehmen hinter dem Agenten."
+],
+"contacts_off": [
+"78178a270e",
+"Kontakte für Agenten: aus"
+],
+"contacts_on": [
+"99a413b7ad",
+"Kontakte für Agenten: an"
 ],
 "continue_last": [
 "78959290e1",
@@ -207,6 +255,10 @@
 "did_open": [
 "1fb17b9bb5",
 "Öffne %1$s"
+],
+"did_pick": [
+"72dd677f4b",
+"Ich bin mir nicht sicher, wer %1$s ist. Wähle ihn hier aus."
 ],
 "did_search": [
 "b6349949f8",
@@ -892,6 +944,22 @@
 "393a0dd194",
 "%1$s: wird %2$s zurückgesetzt"
 ],
+"voice_next": [
+"9471902580",
+"Andere Stimme ausprobieren"
+],
+"voice_none": [
+"d7229f86bb",
+"Keine andere Stimme für diese Sprache auf dem Telefon. Fügen Sie einige in den Telefoneinstellungen unter Text-zu-Sprache hinzu."
+],
+"voice_place": [
+"96fe796bc9",
+"Stimme %1$d von %2$d"
+],
+"voice_sample": [
+"2f0049f8b1",
+"Hallo! Ich bin %1$s. Gefällt dir diese Stimme?"
+],
 "wall_jungle": [
 "30d7c19562",
 "Mondheller Dschungel"
@@ -994,6 +1062,22 @@
 "52bf20d5a1",
 "Pregúntale a tu agente: “%1$s”"
 ],
+"ask_contact": [
+"79b05495aa",
+"Tu agente quiere buscar a esta persona en tus contactos."
+],
+"ask_dial": [
+"d2fcf9e9f9",
+"Tu agente quiere llamar a este número. Presiona llamar después."
+],
+"ask_email": [
+"60a6480e16",
+"Tu agente escribió este correo. Presiona enviar después."
+],
+"ask_event": [
+"69d987279b",
+"Tu agente quiere iniciar esta entrada del calendario."
+],
 "ask_hint": [
 "4486a8cea3",
 "Abre una app o pregúntale a %1$s…"
@@ -1001,6 +1085,26 @@
 "ask_new": [
 "61d6492cec",
 "En una nueva conversación"
+],
+"ask_no": [
+"1ea442a134",
+"No"
+],
+"ask_share": [
+"37be2ede29",
+"Tu agente quiere compartir este texto."
+],
+"ask_sms": [
+"3ae2ef2567",
+"Tu agente escribió este mensaje de texto. Presiona enviar después."
+],
+"ask_whatsapp": [
+"62fb240a02",
+"Tu agente escribió este mensaje de WhatsApp. Presiona enviar después."
+],
+"ask_yes": [
+"85a39ab345",
+"Sí"
 ],
 "back": [
 "4fa0834d68",
@@ -1069,6 +1173,18 @@
 "close_terminal": [
 "0d863226d9",
 "Cerrar terminal %1$d"
+],
+"contacts_note": [
+"9e2508accc",
+"Permite a los agentes buscar un nombre a la vez. Lo que encuentren se envía a la empresa detrás del agente."
+],
+"contacts_off": [
+"78178a270e",
+"Contactos para agentes: desactivados"
+],
+"contacts_on": [
+"99a413b7ad",
+"Contactos para agentes: activados"
 ],
 "continue_last": [
 "78959290e1",
@@ -1145,6 +1261,10 @@
 "did_open": [
 "1fb17b9bb5",
 "Abriendo %1$s"
+],
+"did_pick": [
+"72dd677f4b",
+"No estoy seguro de quién es %1$s. Selecciónalo aquí."
 ],
 "did_search": [
 "b6349949f8",
@@ -1830,6 +1950,22 @@
 "393a0dd194",
 "%1$s: se reinicia %2$s"
 ],
+"voice_next": [
+"9471902580",
+"Prueba otra voz"
+],
+"voice_none": [
+"d7229f86bb",
+"No hay otra voz para este idioma en el teléfono. Añade algunas en la configuración del teléfono, bajo texto a voz."
+],
+"voice_place": [
+"96fe796bc9",
+"Voz %1$d de %2$d"
+],
+"voice_sample": [
+"2f0049f8b1",
+"¡Hola! Soy %1$s. ¿Te gusta esta voz?"
+],
 "wall_jungle": [
 "30d7c19562",
 "Selva iluminada por la luna"
@@ -1932,6 +2068,22 @@
 "52bf20d5a1",
 "Demander à votre agent : « %1$s »"
 ],
+"ask_contact": [
+"79b05495aa",
+"Ton agent veut rechercher cette personne dans tes contacts."
+],
+"ask_dial": [
+"d2fcf9e9f9",
+"Ton agent veut appeler ce numéro. Tu appuies sur appeler ensuite."
+],
+"ask_email": [
+"60a6480e16",
+"Ton agent a rédigé cet e-mail. Tu appuies sur envoyer ensuite."
+],
+"ask_event": [
+"69d987279b",
+"Ton agent veut démarrer cette entrée de calendrier."
+],
 "ask_hint": [
 "4486a8cea3",
 "Ouvrir une app ou demander à %1$s…"
@@ -1939,6 +2091,26 @@
 "ask_new": [
 "61d6492cec",
 "Dans une nouvelle conversation"
+],
+"ask_no": [
+"1ea442a134",
+"Non"
+],
+"ask_share": [
+"37be2ede29",
+"Ton agent veut partager ce texte."
+],
+"ask_sms": [
+"3ae2ef2567",
+"Ton agent a rédigé ce SMS. Tu appuies sur envoyer ensuite."
+],
+"ask_whatsapp": [
+"62fb240a02",
+"Ton agent a rédigé ce message WhatsApp. Tu appuies sur envoyer ensuite."
+],
+"ask_yes": [
+"85a39ab345",
+"Oui"
 ],
 "back": [
 "4fa0834d68",
@@ -2007,6 +2179,18 @@
 "close_terminal": [
 "0d863226d9",
 "Fermer le terminal %1$d"
+],
+"contacts_note": [
+"9e2508accc",
+"Permet aux agents de rechercher un nom à la fois. Ce qu'ils trouvent est envoyé à l'entreprise derrière l'agent."
+],
+"contacts_off": [
+"78178a270e",
+"Contacts des agents : désactivés"
+],
+"contacts_on": [
+"99a413b7ad",
+"Contacts des agents : activés"
 ],
 "continue_last": [
 "78959290e1",
@@ -2083,6 +2267,10 @@
 "did_open": [
 "1fb17b9bb5",
 "Ouverture de %1$s"
+],
+"did_pick": [
+"72dd677f4b",
+"Je ne suis pas sûr de qui %1$s est. Choisissez-le ici."
 ],
 "did_search": [
 "b6349949f8",
@@ -2768,6 +2956,22 @@
 "393a0dd194",
 "%1$s : réinitialisation %2$s"
 ],
+"voice_next": [
+"9471902580",
+"Essayer une autre voix"
+],
+"voice_none": [
+"d7229f86bb",
+"Aucune autre voix pour cette langue sur le téléphone. Ajoutez-en dans les paramètres du téléphone, sous synthèse vocale."
+],
+"voice_place": [
+"96fe796bc9",
+"Voix %1$d sur %2$d"
+],
+"voice_sample": [
+"2f0049f8b1",
+"Bonjour ! Je suis %1$s. Tu aimes cette voix ?"
+],
 "wall_jungle": [
 "30d7c19562",
 "Jungle en pleine lune"
@@ -2870,6 +3074,22 @@
 "52bf20d5a1",
 "एजेंट से पूछें: “%1$s”"
 ],
+"ask_contact": [
+"79b05495aa",
+"एजेंट इस व्यक्ति को आपके संपर्कों में खोजना चाहता है।"
+],
+"ask_dial": [
+"d2fcf9e9f9",
+"एजेंट इस नंबर पर कॉल करना चाहता है। कॉल आप खुद दबाएँगे।"
+],
+"ask_email": [
+"60a6480e16",
+"एजेंट ने यह ईमेल लिखा है। भेजें आप खुद दबाएँगे।"
+],
+"ask_event": [
+"69d987279b",
+"एजेंट यह कैलेंडर एंट्री शुरू करना चाहता है।"
+],
 "ask_hint": [
 "4486a8cea3",
 "ऐप खोलें या %1$s से पूछें…"
@@ -2877,6 +3097,26 @@
 "ask_new": [
 "61d6492cec",
 "नई बातचीत में"
+],
+"ask_no": [
+"1ea442a134",
+"नहीं"
+],
+"ask_share": [
+"37be2ede29",
+"एजेंट यह टेक्स्ट साझा करना चाहता है।"
+],
+"ask_sms": [
+"3ae2ef2567",
+"एजेंट ने यह संदेश लिखा है। भेजें आप खुद दबाएँगे।"
+],
+"ask_whatsapp": [
+"62fb240a02",
+"एजेंट ने यह WhatsApp संदेश लिखा है। भेजें आप खुद दबाएँगे।"
+],
+"ask_yes": [
+"85a39ab345",
+"हाँ"
 ],
 "back": [
 "4fa0834d68",
@@ -2946,6 +3186,18 @@
 "0d863226d9",
 "टर्मिनल %1$d बंद करें"
 ],
+"contacts_note": [
+"9e2508accc",
+"एजेंट एक बार में एक नाम खोज सकते हैं। जो मिलता है वह एजेंट बनाने वाली कंपनी तक जाता है।"
+],
+"contacts_off": [
+"78178a270e",
+"एजेंट के लिए संपर्क: बंद"
+],
+"contacts_on": [
+"99a413b7ad",
+"एजेंट के लिए संपर्क: चालू"
+],
 "continue_last": [
 "78959290e1",
 "पिछला जारी रखें"
@@ -3013,6 +3265,10 @@
 "did_open": [
 "1fb17b9bb5",
 "%1$s खोल रहा हूँ"
+],
+"did_pick": [
+"72dd677f4b",
+"%1$s कौन है, पक्का नहीं पता। यहाँ चुनें।"
 ],
 "did_search": [
 "b6349949f8",
@@ -3626,6 +3882,22 @@
 "393a0dd194",
 "%1$s: %2$s को रीसेट"
 ],
+"voice_next": [
+"9471902580",
+"दूसरी आवाज़ सुनें"
+],
+"voice_none": [
+"d7229f86bb",
+"इस भाषा की दूसरी आवाज़ फ़ोन में नहीं है। Android की टेक्स्ट-टू-स्पीच सेटिंग में जोड़ सकते हैं।"
+],
+"voice_place": [
+"96fe796bc9",
+"आवाज़ %1$d / %2$d"
+],
+"voice_sample": [
+"2f0049f8b1",
+"नमस्ते! मैं %1$s हूँ। क्या यह आवाज़ अच्छी लगी?"
+],
 "wall_jungle": [
 "30d7c19562",
 "चाँदनी जंगल"
@@ -3728,6 +4000,22 @@
 "52bf20d5a1",
 "Pergunte ao seu agente: “%1$s”"
 ],
+"ask_contact": [
+"79b05495aa",
+"Seu agente quer procurar esta pessoa nos seus contatos."
+],
+"ask_dial": [
+"d2fcf9e9f9",
+"Seu agente quer ligar para este número. Você pressiona ligar depois."
+],
+"ask_email": [
+"60a6480e16",
+"Seu agente escreveu este e-mail. Você pressiona enviar depois."
+],
+"ask_event": [
+"69d987279b",
+"Seu agente quer iniciar esta entrada de calendário."
+],
 "ask_hint": [
 "4486a8cea3",
 "Abra um app ou pergunte ao %1$s…"
@@ -3735,6 +4023,26 @@
 "ask_new": [
 "61d6492cec",
 "Em uma nova conversa"
+],
+"ask_no": [
+"1ea442a134",
+"Não"
+],
+"ask_share": [
+"37be2ede29",
+"Seu agente quer compartilhar este texto."
+],
+"ask_sms": [
+"3ae2ef2567",
+"Seu agente escreveu esta mensagem de texto. Você pressiona enviar depois."
+],
+"ask_whatsapp": [
+"62fb240a02",
+"Seu agente escreveu esta mensagem do WhatsApp. Você pressiona enviar depois."
+],
+"ask_yes": [
+"85a39ab345",
+"Sim"
 ],
 "back": [
 "4fa0834d68",
@@ -3803,6 +4111,18 @@
 "close_terminal": [
 "0d863226d9",
 "Fechar terminal %1$d"
+],
+"contacts_note": [
+"9e2508accc",
+"Permite que os agentes busquem um nome por vez. O que eles encontrarem vai para a empresa por trás do agente."
+],
+"contacts_off": [
+"78178a270e",
+"Contatos para agentes: desativado"
+],
+"contacts_on": [
+"99a413b7ad",
+"Contatos para agentes: ativado"
 ],
 "continue_last": [
 "78959290e1",
@@ -3879,6 +4199,10 @@
 "did_open": [
 "1fb17b9bb5",
 "Abrindo %1$s"
+],
+"did_pick": [
+"72dd677f4b",
+"Não tenho certeza de quem é %1$s. Escolha-o aqui."
 ],
 "did_search": [
 "b6349949f8",
@@ -4560,6 +4884,22 @@
 "393a0dd194",
 "%1$s: redefine %2$s"
 ],
+"voice_next": [
+"9471902580",
+"Tente outra voz"
+],
+"voice_none": [
+"d7229f86bb",
+"Nenhuma outra voz disponível para este idioma no celular. Adicione algumas nas configurações do celular, em texto-para-fala."
+],
+"voice_place": [
+"96fe796bc9",
+"Voz %1$d de %2$d"
+],
+"voice_sample": [
+"2f0049f8b1",
+"Olá! Eu sou %1$s. Gostou dessa voz?"
+],
 "wall_jungle": [
 "30d7c19562",
 "Selva iluminada pela lua"
@@ -4662,6 +5002,22 @@
 "52bf20d5a1",
 "询问你的助手：“%1$s”"
 ],
+"ask_contact": [
+"79b05495aa",
+"你的代理想在你的联系人中查找这个人。"
+],
+"ask_dial": [
+"d2fcf9e9f9",
+"你的代理想拨打这个号码。你按下呼叫按钮。"
+],
+"ask_email": [
+"60a6480e16",
+"你的代理写了这封邮件。你按下发送按钮。"
+],
+"ask_event": [
+"69d987279b",
+"你的代理想启动这个日历条目。"
+],
 "ask_hint": [
 "4486a8cea3",
 "打开应用或询问 %1$s…"
@@ -4669,6 +5025,26 @@
 "ask_new": [
 "61d6492cec",
 "开启新对话"
+],
+"ask_no": [
+"1ea442a134",
+"不"
+],
+"ask_share": [
+"37be2ede29",
+"你的代理想分享这段文字。"
+],
+"ask_sms": [
+"3ae2ef2567",
+"你的代理写了这条短信。你按下发送按钮。"
+],
+"ask_whatsapp": [
+"62fb240a02",
+"你的代理写了这条 WhatsApp 消息。你按下发送按钮。"
+],
+"ask_yes": [
+"85a39ab345",
+"是"
 ],
 "back": [
 "4fa0834d68",
@@ -4737,6 +5113,18 @@
 "close_terminal": [
 "0d863226d9",
 "关闭终端 %1$d"
+],
+"contacts_note": [
+"9e2508accc",
+"允许智能体逐个查询联系人。查询结果将同步至智能体所属公司。"
+],
+"contacts_off": [
+"78178a270e",
+"智能体联系人：已关闭"
+],
+"contacts_on": [
+"99a413b7ad",
+"智能体联系人：已开启"
 ],
 "continue_last": [
 "78959290e1",
@@ -4813,6 +5201,10 @@
 "did_open": [
 "1fb17b9bb5",
 "正在打开 %1$s"
+],
+"did_pick": [
+"72dd677f4b",
+"我不确定 %1$s 是谁，请在此选择。"
 ],
 "did_search": [
 "b6349949f8",
@@ -5517,6 +5909,22 @@
 "usage_resets": [
 "393a0dd194",
 "%1$s：将于 %2$s 重置"
+],
+"voice_next": [
+"9471902580",
+"试试其他声音"
+],
+"voice_none": [
+"d7229f86bb",
+"此语言没有可用的语音。请在手机的文本转语音设置中添加。"
+],
+"voice_place": [
+"96fe796bc9",
+"第 %1$d 个声音，共 %2$d 个"
+],
+"voice_sample": [
+"2f0049f8b1",
+"你好！我是 %1$s。你喜欢这个声音吗？"
 ],
 "wall_jungle": [
 "30d7c19562",

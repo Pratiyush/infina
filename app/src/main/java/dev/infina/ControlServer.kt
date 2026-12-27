@@ -71,6 +71,6 @@ class ControlServer(private val socketFile: File, private val target: ControlTar
     private companion object {
         const val MAX_REQUEST = 1_100_000
         /** These block, so they must not hold up the interface. */
-        val OFF_MAIN = setOf("status", "tmux-host")
+        val OFF_MAIN = setOf("status", "tmux-host", "phone", "contacts")
     }
 }
