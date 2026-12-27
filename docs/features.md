@@ -34,7 +34,7 @@ Starter skills: `infina`, `phone`, `ask-someone`, `message`, `contact-grab`, `se
 | "Remind me in half an hour to stretch" | The parrot tells you | Emulator |
 | "Open google dot com", "open WhatsApp", "take me home" | Opens it | Emulator |
 | "Call my wife" | After your yes, calls on loudspeaker | Emulator |
-| "Where is my wife?", "ask my wife where she is" | After your yes, asks by text and tells you the answer | Phone: the question was sent. The answer came as an RCS chat, which Infina cannot see yet |
+| "Where is my wife?", "ask my wife where she is" | After your yes, asks by text and tells you the answer | Phone, for sending. Answers are seen as plain SMS (emulator), not yet as RCS chat |
 | "Message my wife I am late" | After your yes, sends the text | Emulator |
 | Agents: contact lookup, WhatsApp and email drafts | After your yes. You press send | Emulator |
 

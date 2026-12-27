@@ -14,6 +14,8 @@
 - **Agents:** Claude Code, Codex, OpenCode and Antigravity in their own real interface. Start, stop, resume.
 - **Home screen:** your apps, projects and running terminals in one place. Optional.
 - **Say it:** "set a timer for ten minutes", "open google.com". Harder requests go to your agent.
+- **Reach people:** "call my wife", "where is my wife?", "message my wife I am late". You tap yes before anything goes out. Agents can prepare the same.
+- **Skills:** one folder, `~/.skills`, for all agents.
 - **Themes:** eleven, in [Omarchy](https://github.com/omacom/omarchy)'s format, across app and terminals.
 - **Mithu:** a parrot who tells you when work is done.
 
@@ -33,6 +35,9 @@ Needs Android 11 or newer and a 64-bit ARM phone. The app is 36 MB. Linux unpack
 - No Docker, systemd or real root.
 - Android allows about 32 background processes and can close the app. Infina saves what it can and offers to resume.
 - Tested on one phone, a Galaxy S23 Ultra with Android 17, and an emulator.
+- Calls and texts need Android's permission, asked for the first time you use them. If Android refuses, open Infina in the phone settings, tap the three dots, then **Allow restricted settings**.
+- Answers to your questions are only seen when they come as plain SMS, not as RCS chat or WhatsApp.
+- An agent cannot speak in a phone call. Android does not allow it.
 - "Set a timer" and similar requests are understood in English only.
 
 ## Build it
